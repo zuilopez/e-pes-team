@@ -166,5 +166,11 @@
   "label": "v.1.3w",
   "date": "17/11/2026",
   "note": "Thanh kéo lọc sao ở mép ngoài cùng (rê chuột tới mới hiện, chỉnh xong tự ẩn): trên = 3 sao, dưới = 5 sao, kéo xuống bỏ dần đội yếu; mặc định ≥ 3.5 sao"
+ },
+ {
+  "id": "v1.3x",
+  "label": "v.1.3x",
+  "date": "17/11/2026",
+  "note": "Hiệu ứng echo về như ban đầu: chỉ còn ripple liền nét; bỏ tab chọn hiệu ứng, Beat, vòng echo xoay 90° và mã thừa của anim zoom blur; giữ nguyên việc dịch khung ở layout dọc"
  }
 ]
