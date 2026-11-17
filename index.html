@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.3v</title>
+<title>e-pes-team v.1.3w</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -98,6 +98,11 @@ body[data-port="1"] .lab{z-index:3;background:var(--bg);padding:.15em .4em}
 .bgl .gl{filter:blur(22px) saturate(1.5);opacity:.7;transform:scale(1.16)}
 .plogo{filter:drop-shadow(0 4px 7px rgba(0,0,0,.13))}
 body.vo #hist{width:var(--hxw,calc(20vw - 28px));z-index:31}
+#stf{position:absolute;right:6px;top:var(--cy);height:calc(var(--M)*.42);width:44px;transform:translateY(-50%);z-index:6;touch-action:none;opacity:0;transition:opacity .25s;cursor:ns-resize}
+#stf.on,#stf.hov{opacity:1}body:not([data-ph=idle]) #stf{display:none}
+#stf .trk{position:absolute;right:16px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(128,128,128,.3) var(--p,25%),var(--sec) var(--p,25%))}
+#stf .kb{position:absolute;left:50%;top:var(--p,25%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sec)}
+#stf .lbl{position:absolute;right:14px;top:var(--p,25%);transform:translateY(-50%);white-space:nowrap;font:600 11px/1 Inter,sans-serif;color:var(--sec);letter-spacing:.04em}
 .arw{position:absolute;transform:translate(-50%,-50%);z-index:4;line-height:0;padding:5px;cursor:pointer;transition:opacity .2s}
 .arw svg{width:11px;height:14px;fill:var(--sec);display:block}.arw[data-dir=l] svg{transform:scaleX(-1)}
 .arw.in{pointer-events:none;opacity:.9}
@@ -350,6 +355,7 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
 </header>
 <main id="main">
   <div class="stage" id="stage">
+    <div id="stf" aria-label="min stars"><div class="trk"><i class="kb"></i><b class="lbl"></b></div></div>
     <div id="echoW"><svg id="echoSvg" aria-hidden="true"></svg><svg id="echoLit" aria-hidden="true"><circle id="lit" cx="0" cy="0" r="0"/></svg></div>
     <div class="bgl" id="bgL"></div><div class="bgl" id="bgR"></div>
     <div id="mv"></div>
@@ -426,7 +432,7 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.3v</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.3w</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -437,8 +443,9 @@ const STAR_AT = [[74, 5], [72, 4.5], [70, 4], [68.5, 3.5], [67, 3], [65.5, 2.5],
 const starsOf = o => { for (const [v, n] of STAR_AT) if (o >= v) return n; return 1.5 };
 const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
+const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.3v';
+const CUR = 'v1.3w';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -466,7 +473,8 @@ const VERSIONS = [
  {id:'v1.3s',label:'v.1.3s',date:'13/11/2026',note:'Bỏ FX 3; sửa lỗi trang tự trượt xuống (transition hàng grid chỉ còn áp dụng khi vào/ra trận ở layout dọc); ẩn vòng ripple vàng khi chưa chạy đồng hồ'},
  {id:'v1.3t',label:'v.1.3t',date:'13/11/2026',note:'Sửa: bỏ đổi chiều cao header ở layout dọc (tiêu đề không tụt khỏi since, dịch sân bằng offset stage+footer); ripple liền nét như cũ; zoom blur lúc vào trận chỉnh được trong VAR (mức + thời gian), bớt tối ở mức cao'},
  {id:'v1.3u',label:'v.1.3u',date:'13/11/2026',note:'Footer/VAR không dịch khi dời sân ở layout dọc; Heartbeat đổi thành Beat: mỗi nhịp vòng zoom vào 1 lần rồi giãn ra, xong thì ripple nhảy 1 vòng; zoom blur nhẹ hơn khi chạy anim, chỉnh mức vào trận có hiệu lực ngay'},
- {id:'v1.3v',label:'v.1.3v',date:'13/11/2026',note:'PM đứng yên khi khung giữa dịch ở layout dọc (không đè lên VAR nữa); bỏ anim zoom blur khi vào trận, trả zoom blur về chỉnh bằng thanh kéo như cũ'}
+ {id:'v1.3v',label:'v.1.3v',date:'13/11/2026',note:'PM đứng yên khi khung giữa dịch ở layout dọc (không đè lên VAR nữa); bỏ anim zoom blur khi vào trận, trả zoom blur về chỉnh bằng thanh kéo như cũ'},
+ {id:'v1.3w',label:'v.1.3w',date:'17/11/2026',note:'Thanh kéo lọc sao ở mép ngoài cùng (rê chuột tới mới hiện, chỉnh xong tự ẩn): trên = 3 sao, dưới = 5 sao, kéo xuống bỏ dần đội yếu; mặc định ≥ 3.5 sao'}
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -508,7 +516,7 @@ const S = {
   fx: {n:Object.assign({}, FXD.n, fx0.n), s:Object.assign({}, FXD.s, fx0.s), c:Object.assign({}, FXD.c, fx0.c), d:Object.assign({}, FXD.d, fx0.d)}, tgt:'n',
   seed: store.get('ef5_seed', 1), sub: store.get('ef5_sub', 'Champion of NTF'),
   hist: store.get('ef5_hist', []), zf: Object.assign({t:'zoom', a:35, c:55, v:60, o:85}, store.get('ef20_zf', {})), wd: 0, hmax: 3, mins: store.get('ef9_mins', 10),
-  fx2: Math.min(2, store.get('ef21_efx', 1)), hb: store.get('ef21_hb', 2), ec: store.get('ef10_ec', 'theme'), es: store.get('ef14_es', 210), pace: store.get('ef11_pace', 3), tl: store.get('ef10_tl', 86), nl: store.get('ef18_nl', 2),
+  stars: store.get('ef22_stars', 3.5), fx2: Math.min(2, store.get('ef21_efx', 1)), hb: store.get('ef21_hb', 2), ec: store.get('ef10_ec', 'theme'), es: store.get('ef14_es', 210), pace: store.get('ef11_pace', 3), tl: store.get('ef10_tl', 86), nl: store.get('ef18_nl', 2),
   hl: store.get('ef13_hl', 'row'), phase: 'idle', sa: '', sb: ''
 };
 if (!Array.isArray(S.hist)) S.hist = [];
@@ -571,9 +579,16 @@ renderVersions(VERSIONS);
 fetch(ROOT + 'versions.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => { if (Array.isArray(j) && j.length) renderVersions(j) }).catch(() => {});
 
 /* ---------- data ---------- */
-const MODES = {c: {get name(){return t('clubs')}, groups: D.c}, n: {get name(){return t('nations')}, groups: D.n}};
-for (const m of ['c','n']) MODES[m].groups.forEach((g, gi) => g.t.forEach((t, ti) => { t.mode = m; t.gi = gi; t.ti = ti; t.g = g.g; }));
-const ALL = {c: MODES.c.groups.flatMap(g => g.t), n: MODES.n.groups.flatMap(g => g.t)};
+const GR = {c: [], n: []}, ALL = {c: [], n: []};
+const MODES = {c: {get name(){return t('clubs')}, groups: GR.c}, n: {get name(){return t('nations')}, groups: GR.n}};
+function applyStars(min){      // rebuild groups + flat lists in place (same arrays, so everything holding them stays valid)
+  for (const m of ['c', 'n']){
+    GR[m].length = 0; ALL[m].length = 0;
+    POOL[m].forEach(g => { const tt = g.t.filter(x => starsOf(x.o) >= min); if (tt.length) GR[m].push(Object.assign({}, g, {t: tt})) });
+    GR[m].forEach((g, gi) => g.t.forEach((x, ti) => { x.mode = m; x.gi = gi; x.ti = ti; x.g = g.g; ALL[m].push(x) }));
+  }
+}
+applyStars(S.stars);
 const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 };
 const fontOf = t => S.fx.s.f === 'random' ? FONTS[hash(t.n + ':' + S.seed) % FONTS.length] : S.fx.s.f;
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -975,6 +990,29 @@ function randomBoth(){
   SD.L.show(a); SD.R.show(b);
   S.phase = 'idle'; S.scoring = false; S.sa = S.sb = ''; clkStop(); renderPitch();
 }
+
+/* min-stars slider (outer edge, appears on hover; top = lowest, bottom = highest) */
+(function(){
+  const z = $('stf'), tr = z.querySelector('.trk'), lb = z.querySelector('.lbl'), LV = [3, 3.5, 4, 4.5, 5];
+  const draw = () => { tr.style.setProperty('--p', (S.stars - 3) / 2 * 100 + '%'); lb.textContent = '\u2265' + S.stars + '\u2605 \u00b7 ' + (ALL.c.length + ALL.n.length) };
+  function setStars(v){
+    S.stars = v; store.set('ef22_stars', v); applyStars(v);
+    const had = {L: !!team.L, R: !!team.R};
+    for (const sd of ['L', 'R']){ if (team[sd] && starsOf(team[sd].o) < v) team[sd] = null }
+    for (const sd of ['L', 'R']) if (had[sd] && !team[sd]) team[sd] = drawFor(sd, null);
+    for (const sd of ['L', 'R']){ if (team[sd]) SD[sd].show(team[sd]); else { SD[sd].depth = 0; SD[sd].mode = null; SD[sd].cols[1].hi = -1; SD[sd].cols[2].hi = -1; SD[sd].rebuild() } }
+    renderPitch(); draw();
+  }
+  let drag = false;
+  const at = e => { const r = tr.getBoundingClientRect(), v = LV[Math.round(Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) * 4)]; if (v !== S.stars) setStars(v) };
+  z.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !z.classList.contains('done')) z.classList.add('hov') });
+  z.addEventListener('pointerleave', () => { if (!drag){ z.classList.remove('hov', 'done') } });
+  z.addEventListener('pointerdown', e => { drag = true; z.classList.add('on'); try{ z.setPointerCapture(e.pointerId) }catch(_){} at(e); e.preventDefault() });
+  z.addEventListener('pointermove', e => { if (drag) at(e) });
+  const end = () => { if (!drag) return; drag = false; z.classList.remove('on', 'hov'); z.classList.add('done') };
+  z.addEventListener('pointerup', end); z.addEventListener('pointercancel', end);
+  draw();
+})();
 
 /* ---------- pitch ---------- */
 const fakeLogo = tm => tm.f ? tm.l : (tm.h ? tm.l : (tm.r || tm.l));   // clubs without a fake crest use the real one
