@@ -172,5 +172,11 @@
   "label": "v.1.3x",
   "date": "17/11/2026",
   "note": "Hiệu ứng echo về như ban đầu: chỉ còn ripple liền nét; bỏ tab chọn hiệu ứng, Beat, vòng echo xoay 90° và mã thừa của anim zoom blur; giữ nguyên việc dịch khung ở layout dọc"
+ },
+ {
+  "id": "v1.3y",
+  "label": "v.1.3y",
+  "date": "17/11/2026",
+  "note": "Thanh lọc sao xoay ngang, đặt giữa sân dưới PICK TEAMS, dài bằng chữ đó (trái = 3 sao, phải = 5 sao); vẫn rê chuột mới hiện, chỉnh xong tự ẩn"
  }
 ]

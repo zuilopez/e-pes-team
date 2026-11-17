@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.3x</title>
+<title>e-pes-team v.1.3y</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -98,11 +98,11 @@ body[data-port="1"] .lab{z-index:3;background:var(--bg);padding:.15em .4em}
 .bgl .gl{filter:blur(22px) saturate(1.5);opacity:.7;transform:scale(1.16)}
 .plogo{filter:drop-shadow(0 4px 7px rgba(0,0,0,.13))}
 body.vo #hist{width:var(--hxw,calc(20vw - 28px));z-index:31}
-#stf{position:absolute;right:6px;top:var(--cy);height:calc(var(--M)*.42);width:44px;transform:translateY(-50%);z-index:6;touch-action:none;opacity:0;transition:opacity .25s;cursor:ns-resize}
+#stf{position:absolute;left:50%;top:calc(var(--cy) + var(--sgo,36px));width:var(--sgw,200px);height:30px;transform:translate(-50%,-50%);z-index:6;touch-action:none;opacity:0;transition:opacity .25s;cursor:ew-resize}
 #stf.on,#stf.hov{opacity:1}body:not([data-ph=idle]) #stf{display:none}
-#stf .trk{position:absolute;right:16px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(128,128,128,.3) var(--p,25%),var(--sec) var(--p,25%))}
-#stf .kb{position:absolute;left:50%;top:var(--p,25%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sec)}
-#stf .lbl{position:absolute;right:14px;top:var(--p,25%);transform:translateY(-50%);white-space:nowrap;font:600 11px/1 Inter,sans-serif;color:var(--sec);letter-spacing:.04em}
+#stf .trk{position:absolute;left:0;right:0;top:8px;height:2px;background:linear-gradient(to right,rgba(128,128,128,.3) var(--p,25%),var(--sec) var(--p,25%))}
+#stf .kb{position:absolute;top:50%;left:var(--p,25%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sec)}
+#stf .lbl{position:absolute;left:50%;top:14px;transform:translateX(-50%);white-space:nowrap;font:600 11px/1 Inter,sans-serif;color:var(--sec);letter-spacing:.04em}
 .arw{position:absolute;transform:translate(-50%,-50%);z-index:4;line-height:0;padding:5px;cursor:pointer;transition:opacity .2s}
 .arw svg{width:11px;height:14px;fill:var(--sec);display:block}.arw[data-dir=l] svg{transform:scaleX(-1)}
 .arw.in{pointer-events:none;opacity:.9}
@@ -428,7 +428,7 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.3x</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.3y</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -441,7 +441,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.3x';
+const CUR = 'v1.3y';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -471,7 +471,8 @@ const VERSIONS = [
  {id:'v1.3u',label:'v.1.3u',date:'13/11/2026',note:'Footer/VAR không dịch khi dời sân ở layout dọc; Heartbeat đổi thành Beat: mỗi nhịp vòng zoom vào 1 lần rồi giãn ra, xong thì ripple nhảy 1 vòng; zoom blur nhẹ hơn khi chạy anim, chỉnh mức vào trận có hiệu lực ngay'},
  {id:'v1.3v',label:'v.1.3v',date:'13/11/2026',note:'PM đứng yên khi khung giữa dịch ở layout dọc (không đè lên VAR nữa); bỏ anim zoom blur khi vào trận, trả zoom blur về chỉnh bằng thanh kéo như cũ'},
  {id:'v1.3w',label:'v.1.3w',date:'17/11/2026',note:'Thanh kéo lọc sao ở mép ngoài cùng (rê chuột tới mới hiện, chỉnh xong tự ẩn): trên = 3 sao, dưới = 5 sao, kéo xuống bỏ dần đội yếu; mặc định ≥ 3.5 sao'},
- {id:'v1.3x',label:'v.1.3x',date:'17/11/2026',note:'Hiệu ứng echo về như ban đầu: chỉ còn ripple liền nét; bỏ tab chọn hiệu ứng, Beat, vòng echo xoay 90° và mã thừa của anim zoom blur; giữ nguyên việc dịch khung ở layout dọc'}
+ {id:'v1.3x',label:'v.1.3x',date:'17/11/2026',note:'Hiệu ứng echo về như ban đầu: chỉ còn ripple liền nét; bỏ tab chọn hiệu ứng, Beat, vòng echo xoay 90° và mã thừa của anim zoom blur; giữ nguyên việc dịch khung ở layout dọc'},
+ {id:'v1.3y',label:'v.1.3y',date:'17/11/2026',note:'Thanh lọc sao xoay ngang, đặt giữa sân dưới PICK TEAMS, dài bằng chữ đó (trái = 3 sao, phải = 5 sao); vẫn rê chuột mới hiện, chỉnh xong tự ẩn'}
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -987,7 +988,7 @@ function randomBoth(){
   S.phase = 'idle'; S.scoring = false; S.sa = S.sb = ''; clkStop(); renderPitch();
 }
 
-/* min-stars slider (outer edge, appears on hover; top = lowest, bottom = highest) */
+/* min-stars slider (under "pick teams", same width, appears on hover; left = 3 stars, right = 5) */
 (function(){
   const z = $('stf'), tr = z.querySelector('.trk'), lb = z.querySelector('.lbl'), LV = [3, 3.5, 4, 4.5, 5];
   const draw = () => { tr.style.setProperty('--p', (S.stars - 3) / 2 * 100 + '%'); lb.textContent = '\u2265' + S.stars + '\u2605 \u00b7 ' + (ALL.c.length + ALL.n.length) };
@@ -1000,13 +1001,15 @@ function randomBoth(){
     renderPitch(); draw();
   }
   let drag = false;
-  const at = e => { const r = tr.getBoundingClientRect(), v = LV[Math.round(Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) * 4)]; if (v !== S.stars) setStars(v) };
+  const at = e => { const r = tr.getBoundingClientRect(), v = LV[Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 4)]; if (v !== S.stars) setStars(v) };
   z.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !z.classList.contains('done')) z.classList.add('hov') });
   z.addEventListener('pointerleave', () => { if (!drag){ z.classList.remove('hov', 'done') } });
   z.addEventListener('pointerdown', e => { drag = true; z.classList.add('on'); try{ z.setPointerCapture(e.pointerId) }catch(_){} at(e); e.preventDefault() });
   z.addEventListener('pointermove', e => { if (drag) at(e) });
   const end = () => { if (!drag) return; drag = false; z.classList.remove('on', 'hov'); z.classList.add('done') };
   z.addEventListener('pointerup', end); z.addEventListener('pointercancel', end);
+  const fit = () => { const r = $('rnd'); if (!r.offsetWidth) return; z.style.setProperty('--sgw', r.offsetWidth + 'px'); z.style.setProperty('--sgo', (r.offsetHeight / 2 + 16) + 'px') };      // as long as the "pick teams" text
+  if (window.ResizeObserver) new ResizeObserver(fit).observe($('rnd')); addEventListener('resize', fit); fit();
   draw();
 })();
 
