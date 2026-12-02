@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.3y</title>
+<title>e-pes-team v.1.3z</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -428,7 +428,7 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.3y</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.3z</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -441,7 +441,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.3y';
+const CUR = 'v1.3z';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -472,7 +472,8 @@ const VERSIONS = [
  {id:'v1.3v',label:'v.1.3v',date:'13/11/2026',note:'PM đứng yên khi khung giữa dịch ở layout dọc (không đè lên VAR nữa); bỏ anim zoom blur khi vào trận, trả zoom blur về chỉnh bằng thanh kéo như cũ'},
  {id:'v1.3w',label:'v.1.3w',date:'17/11/2026',note:'Thanh kéo lọc sao ở mép ngoài cùng (rê chuột tới mới hiện, chỉnh xong tự ẩn): trên = 3 sao, dưới = 5 sao, kéo xuống bỏ dần đội yếu; mặc định ≥ 3.5 sao'},
  {id:'v1.3x',label:'v.1.3x',date:'17/11/2026',note:'Hiệu ứng echo về như ban đầu: chỉ còn ripple liền nét; bỏ tab chọn hiệu ứng, Beat, vòng echo xoay 90° và mã thừa của anim zoom blur; giữ nguyên việc dịch khung ở layout dọc'},
- {id:'v1.3y',label:'v.1.3y',date:'17/11/2026',note:'Thanh lọc sao xoay ngang, đặt giữa sân dưới PICK TEAMS, dài bằng chữ đó (trái = 3 sao, phải = 5 sao); vẫn rê chuột mới hiện, chỉnh xong tự ẩn'}
+ {id:'v1.3y',label:'v.1.3y',date:'17/11/2026',note:'Thanh lọc sao xoay ngang, đặt giữa sân dưới PICK TEAMS, dài bằng chữ đó (trái = 3 sao, phải = 5 sao); vẫn rê chuột mới hiện, chỉnh xong tự ẩn'},
+ {id:'v1.3z',label:'v.1.3z',date:'02/12/2026',note:'Thêm 4 font vào thư viện (Zalando Sans Expanded, Firjar, Xmind, Geomini); thư viện font xếp theo ngày ra mắt trên Google Fonts, mới nhất lên đầu'}
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -592,19 +593,19 @@ const fontOf = t => S.fx.s.f === 'random' ? FONTS[hash(t.n + ':' + S.seed) % FON
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 // real weights per family (Google Fonts). Optimistic until the stylesheet request is refused, then falls back to 400 only.
-const FW = {'Inter':[100,900],'Familjen Grotesk':[400,700],'Archivo':[100,900],'Space Grotesk':[300,700],'Bebas Neue':[400,400],'Anton':[400,400],'Helvetica Neue':[400,700],'Akt':[400,400],'Stack Sans Notch':[200,700],'Stack Sans Headline':[200,700],'Special Gothic':[400,700],'Special Gothic Expanded One':[400,400],'Special Gothic Condensed One':[400,400],'Cossette Texte':[400,700],'Cossette Titre':[400,700],'Google Sans Flex':[100,900],'TikTok Sans':[300,900],'Boldonse':[400,400],'Big Shoulders Stencil':[100,900],'Host Grotesk':[300,800],'Funnel Sans':[300,800],'Funnel Display':[300,800],'Mona Sans':[200,900],'Hubot Sans':[200,900]};
+const FW = {'Inter':[100,900],'Familjen Grotesk':[400,700],'Archivo':[100,900],'Space Grotesk':[300,700],'Bebas Neue':[400,400],'Anton':[400,400],'Helvetica Neue':[400,700],'Akt':[400,400],'Stack Sans Notch':[200,700],'Stack Sans Headline':[200,700],'Special Gothic':[400,700],'Special Gothic Expanded One':[400,400],'Special Gothic Condensed One':[400,400],'Cossette Texte':[400,700],'Cossette Titre':[400,700],'Google Sans Flex':[100,900],'TikTok Sans':[300,900],'Boldonse':[400,400],'Big Shoulders Stencil':[100,900],'Host Grotesk':[300,800],'Funnel Sans':[300,800],'Funnel Display':[300,800],'Mona Sans':[200,900],'Hubot Sans':[200,900],'Zalando Sans Expanded':[200,900],'Firjar':[100,800],'Xmind':[100,900],'Geomini':[200,800]};
 const FW_STEP = {'Cossette Texte':300,'Cossette Titre':300,'Helvetica Neue':300,'Familjen Grotesk':100};
 const fwOf = n => FW[n] || [400, 400];
 const fwClamp = (n, w) => { const [a, b] = fwOf(n), st = FW_STEP[n] || 100; w = Math.max(a, Math.min(b, +w || 400)); return a === b ? a : a + Math.round((w - a) / st) * st };
 (function loadFonts(){      // one stylesheet per family so a refused range only affects that family
-  const R = {'Archivo':'100..900','Space Grotesk':'300..700','Familjen Grotesk':'400..700','Stack Sans Notch':'200..700','Stack Sans Headline':'200..700','Special Gothic':'400..700','Cossette Texte':'400;700','Cossette Titre':'400;700','Google Sans Flex':'100..900','TikTok Sans':'300..900','Big Shoulders Stencil':'100..900','Host Grotesk':'300..800','Funnel Sans':'300..800','Funnel Display':'300..800','Mona Sans':'200..900','Hubot Sans':'200..900'};
+  const R = {'Archivo':'100..900','Space Grotesk':'300..700','Familjen Grotesk':'400..700','Stack Sans Notch':'200..700','Stack Sans Headline':'200..700','Special Gothic':'400..700','Cossette Texte':'400;700','Cossette Titre':'400;700','Google Sans Flex':'100..900','TikTok Sans':'300..900','Big Shoulders Stencil':'100..900','Host Grotesk':'300..800','Funnel Sans':'300..800','Funnel Display':'300..800','Mona Sans':'200..900','Hubot Sans':'200..900','Zalando Sans Expanded':'200..900','Firjar':'100..800','Xmind':'100..900','Geomini':'200..800'};
   for (const [n, r] of Object.entries(R)){
     const q = n.replace(/ /g, '+'), l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${q}:wght@${r}&display=swap`;
     l.onerror = () => { FW[n] = [400, 400]; const f = document.createElement('link'); f.rel = 'stylesheet'; f.href = `https://fonts.googleapis.com/css2?family=${q}&display=swap`; document.head.appendChild(f); try{ applyFonts(); syncFont() }catch(e){} };
     document.head.appendChild(l);
   }
 })();
-const SANS = ['Inter','Familjen Grotesk','Archivo','Space Grotesk','Bebas Neue','Anton','Helvetica Neue','Akt','Stack Sans Notch','Stack Sans Headline','Special Gothic','Special Gothic Expanded One','Special Gothic Condensed One','Cossette Texte','Cossette Titre','Google Sans Flex','TikTok Sans','Boldonse','Big Shoulders Stencil','Host Grotesk','Funnel Sans','Funnel Display','Mona Sans','Hubot Sans'];
+const SANS = ['Inter','Familjen Grotesk','Archivo','Space Grotesk','Bebas Neue','Anton','Helvetica Neue','Akt','Stack Sans Notch','Stack Sans Headline','Special Gothic','Special Gothic Expanded One','Special Gothic Condensed One','Cossette Texte','Cossette Titre','Google Sans Flex','TikTok Sans','Boldonse','Big Shoulders Stencil','Host Grotesk','Funnel Sans','Funnel Display','Mona Sans','Hubot Sans','Zalando Sans Expanded','Firjar','Xmind','Geomini'];
 const stackOf = n => FONTS.includes(n) ? `'${n}',cursive` : `'${n}','Helvetica Neue',Arial,sans-serif`;
 function applyFonts(){
   const r = document.documentElement.style, n = S.fx.n, s = S.fx.s, c = S.fx.c;
@@ -1243,7 +1244,9 @@ function livePreview(f){
   if (!prevQ) prevQ = requestAnimationFrame(() => { prevQ = 0; applyFonts(); fit() });
 }
 function endPreview(){ if (PREV !== null){ S.fx[S.tgt].f = PREV; PREV = null; applyFonts(); fit() } }
-const alpha = a => a.slice().sort((x, y) => x.localeCompare(y));
+// Google Fonts release dates (date_added); newest first in the library. Helvetica Neue is a system font (no date) -> last.
+const FD = {'Firjar':'2026-10-15','Xmind':'2026-09-10','Geomini':'2026-05-13','Akt':'2026-04-24','Stack Sans Notch':'2025-10-16','Stack Sans Headline':'2025-10-03','Cossette Texte':'2025-07-29','Cossette Titre':'2025-07-29','Zalando Sans Expanded':'2025-07-23','TikTok Sans':'2025-07-09','Special Gothic Expanded One':'2025-03-07','Special Gothic':'2025-03-06','Special Gothic Condensed One':'2025-03-06','Boldonse':'2025-02-19','Big Shoulders Stencil':'2025-02-06','Google Sans Flex':'2024-11-21','Hubot Sans':'2024-10-04','Host Grotesk':'2024-10-03','Funnel Sans':'2024-09-27','Funnel Display':'2024-09-25','Mona Sans':'2024-06-28','Familjen Grotesk':'2022-03-02','Space Grotesk':'2020-10-07','Inter':'2020-01-24','Bebas Neue':'2019-10-16','Archivo':'2016-12-03','Anton':'2011-02-23','Square Peg':'2022-03-24','Yuji Boku':'2021-09-27','Seaweed Script':'2012-02-29','Mr De Haviland':'2011-11-30','Nothing You Could Do':'2011-05-11','Waiting for the Sunrise':'2011-04-14','Homemade Apple':'2011-01-06','Rock Salt':'2011-01-06'};
+const alpha = a => a.slice().sort((x, y) => (FD[y] || '').localeCompare(FD[x] || '') || x.localeCompare(y));
 function buildFlist(){
   const cur = PREV !== null ? PREV : S.fx[S.tgt].f, fl = $('flist');
   const item = (f, label) => `<div class="fi${f === cur ? ' on' : ''}" data-f="${f}" style="font-family:${f === 'random' ? 'inherit' : stackOf(f)}">${esc(label || f)}</div>`;
