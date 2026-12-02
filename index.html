@@ -1433,9 +1433,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     });
   }
   function springKF(from){                            // damped spring: starts at `from`, passes 0, overshoots, settles at 0
-    const kf = [], n = 28; for (let i = 0; i <= n; i++){ const t = i / n; kf.push({translate: `${(from * Math.exp(-4.2 * t) * Math.cos(2 * Math.PI * 1.15 * t)).toFixed(2)}px 0px`}) } kf[n].translate = '0px 0px'; return kf;
+    const kf = [], n = 28; for (let i = 0; i <= n; i++){ const t = i / n; kf.push({translate: `${(from * Math.exp(-4.4 * t) * Math.cos(2 * Math.PI * .8 * t)).toFixed(2)}px 0px`}) } kf[n].translate = '0px 0px'; return kf;
   }
-  const AMP = 78, NB = 26;                 // push of the moving arc, shove of its neighbour, spring duration (ms)
+  const AMP = 64, NB = 20;                 // push of the moving arc, shove of its neighbour, spring duration (ms)
   async function kick(side, moving, neighbours, tok, dir){   // dir +1 = going deeper (pushed inward), -1 = going back (pushed outward)
     const s = side.sd === 'L' ? 1 : -1;
     const put = (c, amp, d) => c.nodes.forEach((n, q) => { if (n.style.display !== 'none' && n.isConnected) n.animate(springKF(-dir * s * amp), {duration: SPR(), delay: d + q * 8, easing: 'linear', fill: 'backwards'}) });
