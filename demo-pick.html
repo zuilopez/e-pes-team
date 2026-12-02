@@ -1480,32 +1480,24 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
   const arrowPt = side => { const a = side.ar.getBoundingClientRect(); return {x: a.left + a.width / 2, y: a.top + a.height / 2} };
   function pulse(side, delay){ side.ar.animate([{scale: 1}, {scale: 1.8}, {scale: 1}], {duration: PER * .9, delay, easing: 'ease-in-out'}) }
   const byDist = (items, A) => items.sort((a, b) => Math.hypot(a.r.left + a.r.width / 2 - A.x, a.r.top + a.r.height / 2 - A.y) - Math.hypot(b.r.left + b.r.width / 2 - A.x, b.r.top + b.r.height / 2 - A.y));
-  async function morph(side, cols, tok, mode){       // light version: each name shrinks into the arrow / grows out of it (GPU only, no capture, no particles)
-    const A = arrowPt(side); LOG(side.sd, mode === 'in' ? 'suck start' : 'release start');
-    const items = byDist(cols.flatMap(c => c.nodes.filter(n => n.style.display !== 'none' && n.isConnected).map(n => ({n, r: n.getBoundingClientRect()}))), A);
-    const D = PER * 1.0;
-    items.forEach((o, q) => {
-      const dx = A.x - (o.r.left + o.r.width / 2), dy = A.y - (o.r.top + o.r.height / 2), d = q * GAP;
-      const away = {translate: `${dx}px ${dy}px`, scale: '.08', opacity: 0, filter: 'blur(6px)'}, home = {translate: '0px 0px', scale: '1', opacity: 1, filter: 'blur(0px)'};
-      if (mode === 'in') o.n.animate([home, away], {duration: D, delay: d, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards'});
-      else o.n.animate([away, home], {duration: D, delay: d, easing: 'cubic-bezier(.1,.6,.3,1)', fill: 'backwards'});
-    });
-    pulse(side, mode === 'in' ? D * .3 : 0);
-    await sleep(items.length ? (items.length - 1) * GAP + D : 0); LOG(side.sd, (mode === 'in' ? 'suck' : 'release') + ' end'); return side._tok === tok;
+  function springKF(from){                            // damped spring: starts at `from`, passes 0, overshoots, settles at 0
+    const kf = [], n = 28; for (let i = 0; i <= n; i++){ const t = i / n; kf.push({translate: `${(from * Math.exp(-4.2 * t) * Math.cos(2 * Math.PI * 1.15 * t)).toFixed(2)}px 0px`}) } kf[n].translate = '0px 0px'; return kf;
   }
-  const suck = (side, cols, tok) => morph(side, cols, tok, 'in');
-  const release = (side, cols, tok) => morph(side, cols, tok, 'out');
-  async function back(side, tok){                    // inner arc is sucked into the arrow as dust, the outer arc condenses out of it into the inner slot
-    const c = side.cols[side.depth];
-    if (!await suck(side, [c], tok)) return false;
-    side.depth--; side.layoutCols(); c.nodes.forEach(n => n.getAnimations().forEach(a => a.cancel()));
-    return release(side, [side.cols[side.depth]], tok);
+  const AMP = 78, NB = 26, SPR = 800;                 // push of the moving arc, shove of its neighbour, spring duration (ms)
+  async function kick(side, moving, neighbours, tok, dir){   // dir +1 = going deeper (pushed inward), -1 = going back (pushed outward)
+    const s = side.sd === 'L' ? 1 : -1; LOG(side.sd, 'spring start');
+    const put = (c, amp, d) => c.nodes.forEach((n, q) => { if (n.style.display !== 'none' && n.isConnected) n.animate(springKF(-dir * s * amp), {duration: SPR, delay: d + q * 8, easing: 'linear', fill: 'backwards'}) });
+    neighbours.forEach(c => put(c, NB, 40)); put(moving, AMP, 0);
+    side.ar.animate([{scale: 1}, {scale: 1.5}, {scale: 1}], {duration: 450, easing: 'ease-in-out'});
+    await sleep(SPR * .8); LOG(side.sd, 'spring end'); return side._tok === tok;
   }
-  async function fwd(side, tok, prep){               // chosen arc is sucked in, then both arcs condense out of the arrow
-    const a = side.cols[side.depth];
-    if (!await suck(side, [a], tok)) return false;
-    prep(); side.depth++; side.layoutCols();
-    return release(side, [side.cols[side.depth - 1], side.cols[side.depth]], tok);
+  async function back(side, tok){                    // inner arc is pushed back out: the outer slot takes over with an elastic shove
+    side.depth--; side.layoutCols(); const C = side.cols;
+    return kick(side, C[side.depth], side.depth >= 1 ? [C[side.depth - 1]] : [], tok, -1);
+  }
+  async function fwd(side, tok, prep){               // chosen arc drops inward: elastic push, then settles
+    prep(); side.depth++; side.layoutCols(); const C = side.cols;
+    return kick(side, C[side.depth], [C[side.depth - 1]], tok, 1);
   }
   function setState(side, o){                        // rebuild the previous visual state (same tick as the pick, so nothing flashes)
     side.mode = o.mode; side.gi = o.gi; side.depth = o.depth;
