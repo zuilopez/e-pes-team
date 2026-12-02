@@ -244,5 +244,11 @@
   "label": "v.1.4j",
   "date": "02/12/2026",
   "note": "Logo nhỏ hai bên sân: bỏ viền sticker, dùng drop-shadow trắng để tách logo tối màu khỏi nền đen (glow màu vẫn tắt)"
+ },
+ {
+  "id": "v1.4k",
+  "label": "v.1.4k",
+  "date": "02/12/2026",
+  "note": "Bỏ toàn bộ viền/bóng trắng. Chỉ logo tối màu (Al Hilal, Juventus, Nottingham Forest, Tottenham, PSG, Everton, Lecce, Le Mans, Milan, Bournemouth, Inter, và logo giải Eredivisie, Liga Portugal, Ligue 1, Bundesliga, Süper Lig) có nền sticker trắng liền khối, các khoảng trống được nối lại"
  }
 ]
