@@ -238,5 +238,11 @@
   "label": "v.1.4i",
   "date": "02/12/2026",
   "note": "Cung chọn giải chỉ hiện tên giải, bỏ ảnh logo giải (logo giải vẫn hiện lớn khi lùi ra). Logo nhỏ hai bên sân: tắt glow mờ, thay bằng viền trắng dày kiểu sticker"
+ },
+ {
+  "id": "v1.4j",
+  "label": "v.1.4j",
+  "date": "02/12/2026",
+  "note": "Logo nhỏ hai bên sân: bỏ viền sticker, dùng drop-shadow trắng để tách logo tối màu khỏi nền đen (glow màu vẫn tắt)"
  }
 ]

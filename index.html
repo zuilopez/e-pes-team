@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4i</title>
+<title>e-pes-team v.1.4j</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -97,7 +97,7 @@ body[data-port="1"] .lab{z-index:3;background:var(--bg);padding:.15em .4em}
 .bgl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .bgl .gl{filter:blur(22px) saturate(1.5);opacity:.7;transform:scale(1.16)}
 .pl .gi{display:none}
-.plogo{--sk:calc(var(--ls)*.022);filter:drop-shadow(var(--sk) 0 0 #fff) drop-shadow(calc(var(--sk)*-1) 0 0 #fff) drop-shadow(0 var(--sk) 0 #fff) drop-shadow(0 calc(var(--sk)*-1) 0 #fff) drop-shadow(0 calc(var(--sk)*.6) calc(var(--sk)*.9) rgba(0,0,0,.35))}   /* sticker: thick white stroke */
+.plogo{filter:drop-shadow(0 3px 6px rgba(255,255,255,.8)) drop-shadow(0 0 3px rgba(255,255,255,.45))}   /* white drop shadow: separates dark logos from the black background */
 .bgl .tl{filter:drop-shadow(0 6px 14px rgba(255,255,255,.8))}
 body.vo #hist{width:var(--hxw,calc(20vw - 28px));z-index:31}
 #stf{position:absolute;left:50%;top:calc(var(--cy) + var(--sgo,36px));width:var(--sgw,200px);height:30px;transform:translate(-50%,-50%);z-index:6;touch-action:none;opacity:0;transition:opacity .25s;cursor:ew-resize}
@@ -449,7 +449,7 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4i</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4j</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -462,7 +462,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4i';
+const CUR = 'v1.4j';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -504,6 +504,7 @@ const VERSIONS = [
  {id:'v1.4g',label:'v.1.4g',date:'02/12/2026',note:'Crest hi-res thêm Deportivo Alavés, Club América, Al Sadd (tổng 102 đội) và logo 12 giải (Premier League, Serie A, La Liga, Ligue 1, Bundesliga, Süper Lig, Eredivisie, Liga Portugal, Brasileirão, Liga Argentina, Liga MX, AFC Champions League Elite), nền trong suốt. Logo đội và logo giải có drop-shadow trắng nên đọc được trên mọi nền'},
  {id:'v1.4h',label:'v.1.4h',date:'02/12/2026',note:'Zoom blur: Motion bật mặc định (ô tick để tắt/bật, nhớ lại lần sau). Amount và Convergence cùng chạy từ 0 lên mức trên thanh trượt rồi về 0, chu kỳ mặc định 30 s (chỉnh 1–30 s). Tạm dừng khi đang pick/trận, tự chạy lại khi về màn chờ; thu gọn nhóm FX không còn tắt Motion'},
  {id:'v1.4i',label:'v.1.4i',date:'02/12/2026',note:'Cung chọn giải chỉ hiện tên giải, bỏ ảnh logo giải (logo giải vẫn hiện lớn khi lùi ra). Logo nhỏ hai bên sân: tắt glow mờ, thay bằng viền trắng dày kiểu sticker'},
+ {id:'v1.4j',label:'v.1.4j',date:'02/12/2026',note:'Logo nhỏ hai bên sân: bỏ viền sticker, dùng drop-shadow trắng để tách logo tối màu khỏi nền đen (glow màu vẫn tắt)'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
