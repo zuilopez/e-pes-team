@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4d</title>
+<title>e-pes-team v.1.4e</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -253,9 +253,10 @@ body.vo .vbg{display:block}
 #flist.on{display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px;align-items:start}
 #flist .fw{grid-column:1/-1}#flist .fi{font-size:30px;padding:3px 6px;white-space:normal;line-height:1.05;overflow:visible;overflow-wrap:anywhere}
 .fg{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding:12px 0 4px;font-family:var(--g)}
-#panel .fxh{display:block;width:100%;padding:12px 8px 6px;font-family:var(--fD);font-size:13.8px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--ink);opacity:.65;text-align:center;cursor:pointer}
-#panel .fxh::after{content:'+';display:inline-block;margin-left:.6em;transition:transform .25s}
-#panel .fxg.on .fxh{opacity:1;color:var(--sec)}#panel .fxg.on .fxh::after{transform:rotate(45deg)}
+#panel .fxh{display:block;width:100%;padding:12px 8px 16px;font-family:var(--fD);font-size:13.8px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--ink);opacity:.65;text-align:center;cursor:pointer}
+#panel .fxh small{display:block;height:0;font-family:var(--fD);font-size:10px;letter-spacing:.04em;text-transform:none;font-weight:400;opacity:0;transition:opacity .15s;pointer-events:none}
+#panel .fxh:hover small{opacity:.5}
+#panel .fxg.on .fxh{opacity:1;color:var(--sec)}@media(min-width:601px){#fxg-w>.fxh{display:none}}
 #panel .fxb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1)}#panel .fxg.on .fxb{grid-template-rows:1fr}
 #panel .fxb>.in{overflow:hidden;min-height:0}
 .fi{padding:4px 10px;font-size:17.25px;cursor:pointer;border-radius:12px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -332,7 +333,7 @@ body[data-ph=match] #vig{opacity:1}
 #vig{clip-path:inset(0 0 82px 0)}
 #pp .lr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;justify-items:stretch}
 #pp .lr label{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:.86em;min-width:0}
-@media(max-width:600px){.vp[data-s=e],.vp[data-s=p],.vp[data-s=h]{display:none!important}.fcols>div:nth-child(2){display:none}.fcols>div:first-child>:not(.hk){display:none!important}}
+@media(max-width:600px){.vp[data-s=e],.vp[data-s=p],.vp[data-s=h]{display:none!important}.fcols>div:first-child>:not(.hk):not(.keep){display:none!important}}
 .lab{z-index:4}
 #t1,#since{transition:translate 5s cubic-bezier(.65,0,.25,1),scale 5s cubic-bezier(.65,0,.25,1),color .25s}
 footer{z-index:5}
@@ -389,10 +390,11 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
       <div class="row" id="nlt"><button class="pill" data-v="1" data-i="n1">1 line</button><button class="pill" data-v="2" data-i="n2">2 lines</button></div>
       <h4 class="hk"><span data-i="tline">T-line height</span><b id="tlv"></b></h4>
       <input type="range" class="hk" id="tlr" min="70" max="90" step="1">
-      <div class="capw"><div class="sw" id="tg"><button class="pill" data-v="n" data-i="pn">Page name</button><button class="pill" data-v="s" data-i="sl">Slogan</button><button class="pill" data-v="c" data-i="lc">Labels</button><button class="pill" data-v="d" data-i="ld">Lv D</button></div><div class="cap" id="capt"></div></div>
-      <h4 data-i="fam">Typeface</h4>
-      <button class="pill" id="fbtn"></button>
+      <div class="capw keep"><div class="sw" id="tg"><button class="pill" data-v="n" data-i="pn">Page name</button><button class="pill" data-v="s" data-i="sl">Slogan</button><button class="pill" data-v="c" data-i="lc">Labels</button><button class="pill" data-v="d" data-i="ld">Lv D</button></div><div class="cap" id="capt"></div></div>
+      <h4 class="keep" data-i="fam">Typeface</h4>
+      <button class="pill keep" id="fbtn"></button>
     </div><div>
+      <div class="fxg on" id="fxg-w"><button class="fxh" data-g="w"><span data-i="tAdj">Weight · size · spacing</span><small data-i="fxTip">click to collapse / expand</small></button><div class="fxb"><div class="in">
       <h4><span data-i="wt">Weight</span><b id="wtv"></b></h4>
       <input type="range" id="wt" min="100" max="900" step="100">
       <h4><span data-i="sz">Size</span><b id="szv"></b></h4>
@@ -403,9 +405,10 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
         <h4 data-i="slt">Slogan text</h4>
         <div class="row"><input type="text" id="subin" maxlength="40"><button class="pill" id="shuf" data-i="shuf">shuffle</button></div>
       </div>
+      </div></div></div>
     </div></div><div id="flist"></div></section></div></div>
   <div class="vp" data-s="e"><div class="vh" data-i="tEcho">FX</div><div class="pbody"><section data-s="e">
-      <div class="fxg" id="fxg-r"><button class="fxh" data-g="r"><span data-i="gRip">Ripple</span></button><div class="fxb"><div class="in">
+      <div class="fxg on" id="fxg-r"><button class="fxh" data-g="r"><span data-i="gRip">Ripple</span><small data-i="fxTip">click to collapse / expand</small></button><div class="fxb"><div class="in">
       <h4 data-i="ec">Ripple colour</h4>
       <div class="row" id="ecr"><button class="pill" data-v="theme" data-i="eTheme">Theme colour</button><button class="pill" data-v="sec" data-i="eSec">Secondary colour</button></div>
       <h4><span data-i="pace">Pace</span><b id="pcv"></b></h4>
@@ -413,7 +416,7 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
       <h4><span data-i="esp">Ring spacing</span><b id="espv"></b></h4>
       <input type="range" id="esp" min="30" max="300" step="5">
       </div></div></div>
-      <div class="fxg" id="fxg-z"><button class="fxh" data-g="z"><span data-i="zf">Zoom blur</span></button><div class="fxb"><div class="in">
+      <div class="fxg on" id="fxg-z"><button class="fxh" data-g="z"><span data-i="zf">Zoom blur</span><small data-i="fxTip">click to collapse / expand</small></button><div class="fxb"><div class="in">
       <h4><span data-i="zfa">Amount</span><b id="zfav"></b></h4>
       <input type="range" id="zfa" min="0" max="100" step="1">
       <h4><span data-i="zfc">Sharp centre</span><b id="zfcv"></b></h4>
@@ -439,7 +442,7 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4d</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4e</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -452,7 +455,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4d';
+const CUR = 'v1.4e';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -488,7 +491,8 @@ const VERSIONS = [
  {id:'v1.4a',label:'v.1.4a',date:'02/12/2026',note:'Tab FX gom thành 2 nhóm Ripple và Zoom blur bấm để mở/đóng; thêm công tắc Chuyển động cho Zoom blur (nhòe lên xuống liên tục tới mức Cường độ, chỉnh chu kỳ 1–10s, hiện ms mỗi khung)'},
  {id:'v1.4b',label:'v.1.4b',date:'02/12/2026',note:'Bỏ mục Matches shown ở tab Trận trước; lịch sử luôn hiện 3 trận'},
  {id:'v1.4c',label:'v.1.4c',date:'02/12/2026',note:'Thêm nút re-pick trong đồng hồ (dưới số, trên END MATCH): bấm để quay lại chọn đội, hai đội đang chọn được giữ nguyên'},
- {id:'v1.4d',label:'v.1.4d',date:'02/12/2026',note:'Bỏ hẳn việc vòng echo bị ngắt quãng khi gặp chữ/logo/PM; thay bằng làm vạch echo nền tối đi 50%'}
+ {id:'v1.4d',label:'v.1.4d',date:'02/12/2026',note:'Bỏ hẳn việc vòng echo bị ngắt quãng khi gặp chữ/logo/PM; thay bằng làm vạch echo nền tối đi 50%'},
+ {id:'v1.4e',label:'v.1.4e',date:'02/12/2026',note:'Layout dọc: hiện lại cột chỉnh font (độ đậm/cỡ/giãn chữ, chọn đối tượng, typeface), thu/mở được như FX. FX: mặc định mở cả hai nhóm, bấm tiêu đề để thu/mở độc lập, bỏ dấu +, hover hiện gợi ý nhỏ'}
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -515,8 +519,8 @@ function eff(){      // accent colours must never equal the background
 const saved = store.get('ef8_def', null);
 const P = {white:(saved && saved.white) || FACT.white, black:(saved && saved.black) || FACT.black, theme:(saved && saved.theme) || FACT.theme, sec:(saved && saved.sec) || FACT.sec, roles:Object.assign({}, (saved && saved.roles) || FACT.roles)};
 const T = {
- en:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'pick teams',spc:'space to play',tEcho:'FX',rep:'re-pick',gRip:'Ripple',zm:'Motion',zmp:'Motion period',tHist:'Previous matches',tPal:'Palette',esp:'Ring spacing',zf:'Zoom blur',zfa:'Amount',zfc:'Sharp centre',wtone:'Darken white',zfv:'Convergence',zfo:'Opacity',spp:'space to pause',endm:'end match',newm:'new match',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · real club names',caps:'Slogan · in-game names · kick-off · VAR · history score',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · date/time · tabs · this panel · history title + date',fam:'Typeface',wt:'Weight',sz:'Size',ls:'Letter spacing',sh:'Tilt',hlh:'Header layout',hlr:'Side by side',hlc:'Stacked',green:'Green',pink:'Pink',slt:'Slogan text',tline:'T-line height',ec:'Ripple colour',pace:'Pace',h7:'Match time limit (minutes)',h8:'Score history',shuf:'shuffle',eTheme:'Theme colour',eSec:'Secondary colour',clr:'clear history',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLUBS',nations:'NATIONS',same:'Both sides cannot pick the same team',needScore:'Enter both scores',saved:'Score saved',none:'no matches yet',rand:'Random (one font per club)',gHand:'Script',gSans:'Grotesk',mode:'Mode',themeSec:'Theme · secondary colour',usedBy:'Colour used by',light:'White',dark:'Black',rBg:'Background',rName:'Page-name colour',rSub:'Slogan colour',save:'Save as default',reset:'Reset',theme:'Theme',sec:'Secondary'},
- vi:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'chọn đội',spc:'space để chơi',tEcho:'FX',rep:'chọn lại',gRip:'Ripple',zm:'Chuyển động',zmp:'Chu kỳ chuyển động',tHist:'Trận trước',tPal:'Bảng màu',esp:'Khoảng cách vòng',zf:'Zoom blur',zfa:'Cường độ',zfc:'Tâm nét',wtone:'Làm tối nền trắng',zfv:'Điểm tụ',zfo:'Độ mờ',spp:'space để dừng',endm:'kết thúc trận',newm:'trận mới',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · tên thật CLB',caps:'Khẩu hiệu · tên fake · kick-off · VAR · tỉ số lịch sử',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · ngày giờ · tab · bảng VAR này · tiêu đề + ngày lịch sử',fam:'Typeface',wt:'Độ đậm',sz:'Kích thước',ls:'Giãn chữ',sh:'Xoay (tilt)',hlh:'Bố cục header',hlr:'Ngang trái – phải',hlc:'Dọc trên – dưới',green:'Green',pink:'Pink',slt:'Dòng khẩu hiệu',tline:'Độ cao vạch T',ec:'Màu loang',pace:'Tốc độ',h7:'Giới hạn thời gian trận (phút)',h8:'Lịch sử tỉ số',shuf:'shuffle',eTheme:'Màu theme',eSec:'Màu phụ',clr:'xoá lịch sử',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLB',nations:'QUỐC GIA',same:'Hai bên không thể chọn cùng một đội',needScore:'Nhập tỉ số hai bên',saved:'Đã lưu tỉ số',none:'chưa có trận nào',rand:'Random (mỗi CLB một font)',gHand:'Script',gSans:'Grotesk',mode:'Chế độ',themeSec:'Màu theme · màu phụ',usedBy:'Mục dùng màu nào',light:'White',dark:'Black',rBg:'Nền',rName:'Màu pagename',rSub:'Màu khẩu hiệu',save:'Lưu làm mặc định',reset:'Reset',theme:'Theme',sec:'Phụ'}
+ en:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'pick teams',spc:'space to play',tEcho:'FX',rep:'re-pick',gRip:'Ripple',zm:'Motion',zmp:'Motion period',tHist:'Previous matches',tPal:'Palette',esp:'Ring spacing',zf:'Zoom blur',fxTip:'click to collapse / expand',tAdj:'Weight · size · spacing',zfa:'Amount',zfc:'Sharp centre',wtone:'Darken white',zfv:'Convergence',zfo:'Opacity',spp:'space to pause',endm:'end match',newm:'new match',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · real club names',caps:'Slogan · in-game names · kick-off · VAR · history score',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · date/time · tabs · this panel · history title + date',fam:'Typeface',wt:'Weight',sz:'Size',ls:'Letter spacing',sh:'Tilt',hlh:'Header layout',hlr:'Side by side',hlc:'Stacked',green:'Green',pink:'Pink',slt:'Slogan text',tline:'T-line height',ec:'Ripple colour',pace:'Pace',h7:'Match time limit (minutes)',h8:'Score history',shuf:'shuffle',eTheme:'Theme colour',eSec:'Secondary colour',clr:'clear history',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLUBS',nations:'NATIONS',same:'Both sides cannot pick the same team',needScore:'Enter both scores',saved:'Score saved',none:'no matches yet',rand:'Random (one font per club)',gHand:'Script',gSans:'Grotesk',mode:'Mode',themeSec:'Theme · secondary colour',usedBy:'Colour used by',light:'White',dark:'Black',rBg:'Background',rName:'Page-name colour',rSub:'Slogan colour',save:'Save as default',reset:'Reset',theme:'Theme',sec:'Secondary'},
+ vi:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'chọn đội',spc:'space để chơi',tEcho:'FX',rep:'chọn lại',gRip:'Ripple',zm:'Chuyển động',zmp:'Chu kỳ chuyển động',tHist:'Trận trước',tPal:'Bảng màu',esp:'Khoảng cách vòng',zf:'Zoom blur',fxTip:'bấm để thu gọn / mở',tAdj:'Độ đậm · cỡ · giãn chữ',zfa:'Cường độ',zfc:'Tâm nét',wtone:'Làm tối nền trắng',zfv:'Điểm tụ',zfo:'Độ mờ',spp:'space để dừng',endm:'kết thúc trận',newm:'trận mới',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · tên thật CLB',caps:'Khẩu hiệu · tên fake · kick-off · VAR · tỉ số lịch sử',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · ngày giờ · tab · bảng VAR này · tiêu đề + ngày lịch sử',fam:'Typeface',wt:'Độ đậm',sz:'Kích thước',ls:'Giãn chữ',sh:'Xoay (tilt)',hlh:'Bố cục header',hlr:'Ngang trái – phải',hlc:'Dọc trên – dưới',green:'Green',pink:'Pink',slt:'Dòng khẩu hiệu',tline:'Độ cao vạch T',ec:'Màu loang',pace:'Tốc độ',h7:'Giới hạn thời gian trận (phút)',h8:'Lịch sử tỉ số',shuf:'shuffle',eTheme:'Màu theme',eSec:'Màu phụ',clr:'xoá lịch sử',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLB',nations:'QUỐC GIA',same:'Hai bên không thể chọn cùng một đội',needScore:'Nhập tỉ số hai bên',saved:'Đã lưu tỉ số',none:'chưa có trận nào',rand:'Random (mỗi CLB một font)',gHand:'Script',gSans:'Grotesk',mode:'Chế độ',themeSec:'Màu theme · màu phụ',usedBy:'Mục dùng màu nào',light:'White',dark:'Black',rBg:'Nền',rName:'Màu pagename',rSub:'Màu khẩu hiệu',save:'Lưu làm mặc định',reset:'Reset',theme:'Theme',sec:'Phụ'}
 };
 let LANG = store.get('ef9_lang', 'en'); if (!T[LANG]) LANG = 'en';
 const t = k => T[LANG][k];
@@ -1304,8 +1308,8 @@ $('zmp').value = S.zmp; $('zmpv').textContent = S.zmp + ' s';
 $('zmp').oninput = e => { S.zmp = +e.target.value; store.set('ef23_zmp', S.zmp); $('zmpv').textContent = S.zmp + ' s'; ZM.t0 = performance.now() };
 document.querySelectorAll('.fxh').forEach(b => b.onclick = () => {
   const g = b.parentElement, open = !g.classList.contains('on');
-  document.querySelectorAll('.fxg').forEach(x => x.classList.remove('on')); g.classList.toggle('on', open);
-  if (!(open && b.dataset.g === 'z') && ZM.on) zmSet(false);
+  g.classList.toggle('on', open);
+  if (b.dataset.g === 'z' && !open && ZM.on) zmSet(false);
 });
 $('ecr').onclick = e => { const b = e.target.closest('.pill'); if (!b) return; S.ec = b.dataset.v; store.set('ef10_ec', S.ec); pillSet('ecr', S.ec); echoDraw() };
 $('esp').oninput = e => { S.es = S.esEff = +e.target.value; store.set('ef14_es', S.es); $('espv').textContent = S.es + ' px'; if (ECHO.args) buildEcho(...ECHO.args) };

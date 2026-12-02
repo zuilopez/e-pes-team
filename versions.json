@@ -208,5 +208,11 @@
   "label": "v.1.4d",
   "date": "02/12/2026",
   "note": "Bỏ hẳn việc vòng echo bị ngắt quãng khi gặp chữ/logo/PM; thay bằng làm vạch echo nền tối đi 50%"
+ },
+ {
+  "id": "v1.4e",
+  "label": "v.1.4e",
+  "date": "02/12/2026",
+  "note": "Layout dọc: hiện lại cột chỉnh font (độ đậm/cỡ/giãn chữ, chọn đối tượng, typeface), thu/mở được như FX. FX: mặc định mở cả hai nhóm, bấm tiêu đề để thu/mở độc lập, bỏ dấu +, hover hiện gợi ý nhỏ"
  }
 ]
