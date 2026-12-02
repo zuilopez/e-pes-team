@@ -1418,32 +1418,57 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
       })(t0);
     });
   }
-  function genie(c, side, dir, delay){               // macOS-style genie: the arc is squeezed into the arrow ('in') or grows out of it ('out')
-    const r = c.el.getBoundingClientRect(), a = side.ar.getBoundingClientRect();
-    let ox = a.left + a.width / 2 - r.left, oy = a.top + a.height / 2 - r.top; if (!isFinite(ox) || !a.width){ ox = r.width / 2; oy = r.height / 2 }
-    c.el.style.transformOrigin = ox + 'px ' + oy + 'px';
-    const sk = side.sd === 'L' ? -1 : 1;
-    let kf = [{transform: 'scale(1,1) skewY(0deg)', opacity: 1, filter: 'blur(0px)'},
-              {offset: .5, transform: `scale(.34,.8) skewY(${sk * 9}deg)`, opacity: .9, filter: 'blur(1.5px)'},
-              {transform: 'scale(.015,.02) skewY(0deg)', opacity: 0, filter: 'blur(5px)'}];
-    if (dir === 'out') kf = kf.slice().reverse().map((f, n) => Object.assign({}, f, {offset: [0, .5, 1][n]}));
-    const an = c.el.animate(kf, {duration: dir === 'in' ? STEP * .85 : STEP * 1.15, delay: delay || 0, easing: dir === 'in' ? 'cubic-bezier(.55,0,.9,.45)' : 'cubic-bezier(.1,.6,.2,1)', fill: dir === 'in' ? 'forwards' : 'backwards'});
-    side.ar.animate([{scale: 1}, {scale: 1.9}, {scale: 1}], {duration: STEP * 1.2, delay: dir === 'in' ? 0 : STEP * .3, easing: 'ease-in-out'});
-    return an.finished.catch(() => {});
+  /* ---- magnet: every name is pulled toward the arrow, breaks into particles (sucked in); on release particles stream out of the arrow and condense into the names ---- */
+  const PER = 200, GAP = 42;                          // ms per name, stagger between names (nearest to the arrow first)
+  let pcv = null, pcx = null, parts = [], praf = 0;
+  function pinit(){ if (pcv) return; pcv = document.createElement('canvas'); pcv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:61;pointer-events:none'; document.body.appendChild(pcv); pcx = pcv.getContext('2d');
+    const rs = () => { const d = devicePixelRatio || 1; pcv.width = innerWidth * d; pcv.height = innerHeight * d; pcx.setTransform(d, 0, 0, d, 0, 0) }; rs(); addEventListener('resize', rs) }
+  function pdraw(now){
+    pcx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => { const u = (now - p.t0) / p.dur; if (u > 1) return false; if (u < 0) return true;
+      const e = p.mode === 'in' ? u * u : 1 - (1 - u) * (1 - u), m = 1 - e, x = m * m * p.x0 + 2 * m * e * p.cx + e * e * p.x1, y = m * m * p.y0 + 2 * m * e * p.cy + e * e * p.y1;
+      pcx.globalAlpha = (p.mode === 'in' ? 1 - u * u : Math.min(1, u * 2.2)) * .95; pcx.fillStyle = p.col; const z = p.z * (p.mode === 'in' ? 1 - u * .6 : .5 + u * .5); pcx.fillRect(x - z / 2, y - z / 2, z, z); return true });
+    pcx.globalAlpha = 1; praf = parts.length ? requestAnimationFrame(pdraw) : 0;
   }
-  async function back(side, tok){                    // inner arc is sucked into the arrow, the outer arc grows out of it into the inner slot
+  function emit(r, A, mode, delay, col){             // particles sampled inside a name's box <-> the arrow
+    pinit(); const n = Math.max(22, Math.min(46, Math.round(r.width * r.height / 130))), t0 = performance.now() + delay, th = getComputedStyle(document.documentElement).getPropertyValue('--theme').trim() || '#d6f33a';
+    for (let q = 0; q < n; q++){
+      const px = r.left + Math.random() * r.width, py = r.top + Math.random() * r.height, sc = (Math.random() - .5) * 90;
+      const a = mode === 'in' ? [px, py, A.x, A.y] : [A.x, A.y, px, py];
+      parts.push({mode, x0: a[0], y0: a[1], x1: a[2], y1: a[3], cx: (a[0] + a[2]) / 2 + sc * .3, cy: (a[1] + a[3]) / 2 + sc, t0: t0 + Math.random() * PER * .45, dur: PER * (.62 + Math.random() * .38), z: 1.6 + Math.random() * 2.6, col: Math.random() < .3 ? th : col });
+    }
+    if (!praf) praf = requestAnimationFrame(pdraw);
+  }
+  const arrowPt = side => { const a = side.ar.getBoundingClientRect(); return {x: a.left + a.width / 2, y: a.top + a.height / 2} };
+  const visNodes = cols => cols.flatMap(c => c.nodes.filter(n => n.style.display !== 'none' && n.isConnected));
+  function pulse(side, delay){ side.ar.animate([{scale: 1}, {scale: 1.8}, {scale: 1}], {duration: PER * 1.4, delay, easing: 'ease-in-out'}) }
+  async function suck(side, cols, tok){
+    const A = arrowPt(side), items = visNodes(cols).map(n => ({n, r: n.getBoundingClientRect()})).sort((a, b) => Math.hypot(a.r.left + a.r.width / 2 - A.x, a.r.top + a.r.height / 2 - A.y) - Math.hypot(b.r.left + b.r.width / 2 - A.x, b.r.top + b.r.height / 2 - A.y));
+    items.forEach((o, q) => { const d = q * GAP, cx = o.r.left + o.r.width / 2, cy = o.r.top + o.r.height / 2, col = getComputedStyle(o.n).color;
+      o.n.animate([{translate: '0 0', scale: '1 1', opacity: 1, filter: 'blur(0px)'}, {offset: .55, translate: `${(A.x - cx) * .3}px ${(A.y - cy) * .3}px`, scale: '1.35 .6', opacity: .75, filter: 'blur(1.5px)'}, {translate: `${(A.x - cx) * .55}px ${(A.y - cy) * .55}px`, scale: '.3 .12', opacity: 0, filter: 'blur(5px)'}], {duration: PER, delay: d, easing: 'cubic-bezier(.5,0,.9,.55)', fill: 'forwards'});
+      emit(o.r, A, 'in', d + PER * .18, col) });
+    pulse(side, PER * .5);
+    await sleep(items.length ? (items.length - 1) * GAP + PER * 1.25 : 0); return side._tok === tok;
+  }
+  async function release(side, cols, tok){
+    const A = arrowPt(side), items = visNodes(cols).map(n => ({n, r: n.getBoundingClientRect()})).sort((a, b) => Math.hypot(a.r.left + a.r.width / 2 - A.x, a.r.top + a.r.height / 2 - A.y) - Math.hypot(b.r.left + b.r.width / 2 - A.x, b.r.top + b.r.height / 2 - A.y));
+    items.forEach((o, q) => { const d = q * GAP, col = getComputedStyle(o.n).color;
+      o.n.animate([{opacity: 0, scale: '.5 .5', filter: 'blur(5px)'}, {offset: .55, opacity: 0, scale: '.7 .7', filter: 'blur(4px)'}, {opacity: 1, scale: '1 1', filter: 'blur(0px)'}], {duration: PER * 1.3, delay: d, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'});
+      emit(o.r, A, 'out', d, col) });
+    pulse(side, 0);
+    await sleep(items.length ? (items.length - 1) * GAP + PER * 1.3 : 0); return side._tok === tok;
+  }
+  async function back(side, tok){                    // inner arc is sucked into the arrow as dust, the outer arc condenses out of it into the inner slot
     const c = side.cols[side.depth];
-    await genie(c, side, 'in'); if (side._tok !== tok) return false;
-    side.depth--; side.layoutCols(); c.el.getAnimations().forEach(a => a.cancel()); c.el.style.transformOrigin = '';
-    genie(side.cols[side.depth], side, 'out');
-    await sleep(STEP * .9); return side._tok === tok;
+    if (!await suck(side, [c], tok)) return false;
+    side.depth--; side.layoutCols(); c.nodes.forEach(n => n.getAnimations().forEach(a => a.cancel()));
+    return release(side, [side.cols[side.depth]], tok);
   }
-  async function fwd(side, tok, prep){               // chosen arc is sucked into the arrow, then both arcs grow out of it (previous one outer, next one inner)
+  async function fwd(side, tok, prep){               // chosen arc is sucked in, then both arcs condense out of the arrow
     const a = side.cols[side.depth];
-    await genie(a, side, 'in'); if (side._tok !== tok) return false;
-    prep(); side.depth++; side.layoutCols(); a.el.getAnimations().forEach(x => x.cancel());
-    genie(side.cols[side.depth - 1], side, 'out'); genie(side.cols[side.depth], side, 'out', STEP * .22);
-    await sleep(STEP * 1.1); return side._tok === tok;
+    if (!await suck(side, [a], tok)) return false;
+    prep(); side.depth++; side.layoutCols();
+    return release(side, [side.cols[side.depth - 1], side.cols[side.depth]], tok);
   }
   function setState(side, o){                        // rebuild the previous visual state (same tick as the pick, so nothing flashes)
     side.mode = o.mode; side.gi = o.gi; side.depth = o.depth;
