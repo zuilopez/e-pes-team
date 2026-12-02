@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4g</title>
+<title>e-pes-team v.1.4h</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -426,9 +426,9 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
       <input type="range" id="zfv" min="0" max="100" step="1">
       <h4><span data-i="zfo">Opacity</span><b id="zfov"></b></h4>
       <input type="range" id="zfo" min="10" max="100" step="1">
-      <div class="row" style="margin-top:12px"><button class="pill" id="zmb" data-i="zm">Motion</button></div>
+      <div class="row" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="zmb" style="width:18px;height:18px;margin:0"><span data-i="zm">Motion</span></label></div>
       <h4><span data-i="zmp">Motion period</span><b id="zmpv"></b></h4>
-      <input type="range" id="zmp" min="1" max="10" step=".5">
+      <input type="range" id="zmp" min="1" max="30" step=".5">
       </div></div></div>
       <div class="fxg on" id="fxg-p"><button class="fxh" data-g="p"><span data-i="gPick">Pick animation</span><small data-i="fxTip">click to collapse / expand</small></button><div class="fxb"><div class="in">
       <h4><span data-i="pkd">Pace (full change)</span><b id="pkpv"></b></h4>
@@ -448,7 +448,7 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4g</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4h</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -461,7 +461,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4g';
+const CUR = 'v1.4h';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -501,6 +501,7 @@ const VERSIONS = [
  {id:'v1.4e',label:'v.1.4e',date:'02/12/2026',note:'Layout dọc: hiện lại cột chỉnh font (độ đậm/cỡ/giãn chữ, chọn đối tượng, typeface), thu/mở được như FX. FX: mặc định mở cả hai nhóm, bấm tiêu đề để thu/mở độc lập, bỏ dấu +, hover hiện gợi ý nhỏ'},
  {id:'v1.4f',label:'v.1.4f',date:'02/12/2026',note:'Crest độ phân giải cao 512px cho 99 đội (nguồn football-logos.cc, có ghi nguồn trong FX). Hiệu ứng pick mới (logo đội chạy theo khi cuộn, lùi ra hiện emblem giải/khu vực, mũi tên xoay theo: lùi hướng ra, tiến hướng vào): đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)'},
  {id:'v1.4g',label:'v.1.4g',date:'02/12/2026',note:'Crest hi-res thêm Deportivo Alavés, Club América, Al Sadd (tổng 102 đội) và logo 12 giải (Premier League, Serie A, La Liga, Ligue 1, Bundesliga, Süper Lig, Eredivisie, Liga Portugal, Brasileirão, Liga Argentina, Liga MX, AFC Champions League Elite), nền trong suốt. Logo đội và logo giải có drop-shadow trắng nên đọc được trên mọi nền'},
+ {id:'v1.4h',label:'v.1.4h',date:'02/12/2026',note:'Zoom blur: Motion bật mặc định (ô tick để tắt/bật, nhớ lại lần sau). Amount và Convergence cùng chạy từ 0 lên mức trên thanh trượt rồi về 0, chu kỳ mặc định 30 s (chỉnh 1–30 s). Tạm dừng khi đang pick/trận, tự chạy lại khi về màn chờ; thu gọn nhóm FX không còn tắt Motion'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -542,7 +543,7 @@ const S = {
   fx: {n:Object.assign({}, FXD.n, fx0.n), s:Object.assign({}, FXD.s, fx0.s), c:Object.assign({}, FXD.c, fx0.c), d:Object.assign({}, FXD.d, fx0.d)}, tgt:'n',
   seed: store.get('ef5_seed', 1), sub: store.get('ef5_sub', 'Champion of NTF'),
   hist: store.get('ef5_hist', []), zf: Object.assign({t:'zoom', a:35, c:55, v:60, o:85}, store.get('ef20_zf', {})), wd: 0, hmax: 3, mins: store.get('ef9_mins', 10),
-  stars: store.get('ef22_stars', 3.5), zmp: store.get('ef23_zmp', 3), pkp: store.get('ef24_pkp', 5.5), ec: store.get('ef10_ec', 'theme'), es: store.get('ef14_es', 210), pace: store.get('ef11_pace', 3), tl: store.get('ef10_tl', 86), nl: store.get('ef18_nl', 2),
+  stars: store.get('ef22_stars', 3.5), zmp: store.get('ef25_zmp', 30), zmon: store.get('ef25_zmon', true), pkp: store.get('ef24_pkp', 5.5), ec: store.get('ef10_ec', 'theme'), es: store.get('ef14_es', 210), pace: store.get('ef11_pace', 3), tl: store.get('ef10_tl', 86), nl: store.get('ef18_nl', 2),
   hl: store.get('ef13_hl', 'row'), phase: 'idle', sa: '', sb: ''
 };
 if (!Array.isArray(S.hist)) S.hist = [];
@@ -616,7 +617,7 @@ function applyStars(min){      // rebuild groups + flat lists in place (same arr
 }
 applyStars(S.stars);
 (window.requestIdleCallback || setTimeout)(() => { for (const m of ['c', 'n']) for (const g of D[m]) for (const t of g.t) if (t.r && t.r.startsWith('crests/')) zsImg(t.r, () => {}) });      // warm the hi-res crests so the logo follows the scroll without pop-in
-const ZM = {on:false, a:null, raf:0, last:0, t0:0, cost:30, shown:0};      // zoom-blur motion demo (animated amount overrides the slider while on)
+const ZM = {on:false, a:null, v:null, raf:0, last:0, t0:0, cost:30, shown:0};      // zoom-blur motion demo (animated amount overrides the slider while on)
 const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 };
 const fontOf = t => S.fx.s.f === 'random' ? FONTS[hash(t.n + ':' + S.seed) % FONTS.length] : S.fx.s.f;
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -1067,7 +1068,7 @@ function zsDraw(cv){      // radial zoom / spin blur of the crest (like imageonl
     const f = Math.min(w / im.naturalWidth, w / im.naturalHeight), dw = im.naturalWidth * f, dh = im.naturalHeight * f;
     const draw = (g, sc, rot) => { g.save(); g.translate(N / 2, N / 2); g.rotate(rot); g.scale(sc, sc); g.drawImage(im, -dw / 2, -dh / 2, dw, dh); g.restore() };
     const a = (ZM.a == null ? S.zf.a : ZM.a) / 100, M = 36;
-    let cum = 0; const ex = S.zf.v / 22;
+    let cum = 0; const ex = (ZM.v == null ? S.zf.v : ZM.v) / 22;
     for (let i = 0; i < M && a > 0; i++){ const k = i / (M - 1), wt = Math.pow(1 - k * .97, ex); cum += wt; c.globalAlpha = wt / cum; draw(c, 1 + a * 1.5 * k, 0) }
     cv.style.opacity = S.zf.o / 100;
     c.globalAlpha = 1;
@@ -1305,28 +1306,28 @@ $('subin').oninput = e => { S.sub = e.target.value.trim() || 'Champion of NTF'; 
 $('tlr').oninput = e => { S.tl = +e.target.value; store.set('ef10_tl', S.tl); $('tlv').textContent = S.tl + '%'; fit() };
 for (const [id, key] of [['zfa', 'a'], ['zfc', 'c'], ['zfv', 'v'], ['zfo', 'o']]) $(id).oninput = e => { S.zf[key] = +e.target.value; $(id + 'v').textContent = S.zf[key]; store.set('ef20_zf', S.zf); zsAll() };
 function zmSet(on){
-  ZM.on = on; $('zmb').classList.toggle('on', on); cancelAnimationFrame(ZM.raf);
-  if (on){ ZM.t0 = performance.now(); ZM.last = 0; ZM.raf = requestAnimationFrame(zmStep) } else { ZM.a = null; zsAll() }
+  ZM.on = on; $('zmb').checked = on; S.zmon = on; store.set('ef25_zmon', on); cancelAnimationFrame(ZM.raf);
+  if (on){ ZM.t0 = performance.now(); ZM.last = 0; ZM.raf = requestAnimationFrame(zmStep) } else { ZM.a = null; ZM.v = null; zsAll() }
 }
 function zmStep(now){
   if (!ZM.on) return;
   ZM.raf = requestAnimationFrame(zmStep);
-  if (document.body.dataset.ph !== 'idle'){ zmSet(false); return }
+  if (document.body.dataset.ph !== 'idle') return;      // paused while a match / pick runs, resumes when idle again
   if (now - ZM.last < Math.max(33, ZM.cost * 1.4)) return;      // adapt to how long one frame takes on this machine
   ZM.last = now;
   const per = S.zmp * 1000, k = (1 - Math.cos(2 * Math.PI * ((now - ZM.t0) % per) / per)) / 2;
-  ZM.a = S.zf.a * k; zsAll();
+  ZM.a = S.zf.a * k; ZM.v = S.zf.v * k; zsAll();
   if (now - ZM.shown > 500){ ZM.shown = now; $('zmpv').textContent = S.zmp + ' s \u00b7 ' + Math.round(ZM.cost) + ' ms' }
 }
-$('zmb').onclick = () => zmSet(!ZM.on);
+$('zmb').onchange = e => zmSet(e.target.checked);
 $('pkp').value = S.pkp; $('pkpv').textContent = S.pkp + ' s';
 $('pkp').oninput = e => { S.pkp = +e.target.value; store.set('ef24_pkp', S.pkp); $('pkpv').textContent = S.pkp + ' s' };
 $('zmp').value = S.zmp; $('zmpv').textContent = S.zmp + ' s';
-$('zmp').oninput = e => { S.zmp = +e.target.value; store.set('ef23_zmp', S.zmp); $('zmpv').textContent = S.zmp + ' s'; ZM.t0 = performance.now() };
+$('zmp').oninput = e => { S.zmp = +e.target.value; store.set('ef25_zmp', S.zmp); $('zmpv').textContent = S.zmp + ' s'; ZM.t0 = performance.now() };
+if (S.zmon) zmSet(true);
 document.querySelectorAll('.fxh').forEach(b => b.onclick = () => {
   const g = b.parentElement, open = !g.classList.contains('on');
   g.classList.toggle('on', open);
-  if (b.dataset.g === 'z' && !open && ZM.on) zmSet(false);
 });
 $('ecr').onclick = e => { const b = e.target.closest('.pill'); if (!b) return; S.ec = b.dataset.v; store.set('ef10_ec', S.ec); pillSet('ecr', S.ec); echoDraw() };
 $('esp').oninput = e => { S.es = S.esEff = +e.target.value; store.set('ef14_es', S.es); $('espv').textContent = S.es + ' px'; if (ECHO.args) buildEcho(...ECHO.args) };
