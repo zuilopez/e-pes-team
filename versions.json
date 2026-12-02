@@ -219,6 +219,6 @@
   "id": "v1.4f",
   "label": "v.1.4f",
   "date": "02/12/2026",
-  "note": "Hiệu ứng pick mới (logo đội chạy theo khi cuộn, mũi tên xoay theo: lùi hướng ra, tiến hướng vào): đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)"
+  "note": "Hiệu ứng pick mới (logo đội chạy theo khi cuộn, lùi ra hiện emblem giải/khu vực, mũi tên xoay theo: lùi hướng ra, tiến hướng vào): đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)"
  }
 ]

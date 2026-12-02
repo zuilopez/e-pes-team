@@ -497,7 +497,7 @@ const VERSIONS = [
  {id:'v1.4c',label:'v.1.4c',date:'02/12/2026',note:'Thêm nút re-pick trong đồng hồ (dưới số, trên END MATCH): bấm để quay lại chọn đội, hai đội đang chọn được giữ nguyên'},
  {id:'v1.4d',label:'v.1.4d',date:'02/12/2026',note:'Bỏ hẳn việc vòng echo bị ngắt quãng khi gặp chữ/logo/PM; thay bằng làm vạch echo nền tối đi 50%'},
  {id:'v1.4e',label:'v.1.4e',date:'02/12/2026',note:'Layout dọc: hiện lại cột chỉnh font (độ đậm/cỡ/giãn chữ, chọn đối tượng, typeface), thu/mở được như FX. FX: mặc định mở cả hai nhóm, bấm tiêu đề để thu/mở độc lập, bỏ dấu +, hover hiện gợi ý nhỏ'},
- {id:'v1.4f',label:'v.1.4f',date:'02/12/2026',note:'Hiệu ứng pick mới (logo đội chạy theo khi cuộn, mũi tên xoay theo: lùi hướng ra, tiến hướng vào): đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)'}
+ {id:'v1.4f',label:'v.1.4f',date:'02/12/2026',note:'Hiệu ứng pick mới (logo đội chạy theo khi cuộn, lùi ra hiện emblem giải/khu vực, mũi tên xoay theo: lùi hướng ra, tiến hướng vào): đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)'}
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -1413,6 +1413,22 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
   const from = (to, len) => len < 3 ? to : (to >= N ? to - N : Math.min(len - 1, to + N));
   const snap = sd => { const s = SD[sd], c = s.cols; return {tm: team[sd], has: !!team[sd], depth: s.depth, mode: s.mode, gi: s.gi, i0: c[0].hi, i1: c[1].hi, i2: c[2].hi} };
   const showLogo = (sd, tm) => { $(sd === 'L' ? 'pa' : 'pb').innerHTML = sideHtml(tm, sd === 'L' ? 'sa' : 'sb'); bigFill($(sd === 'L' ? 'bgL' : 'bgR'), tm); SD[sd]._lt = tm };      // visual only: team[] keeps the final pick
+  const svgURI = x => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(x);
+  const secCol = () => (getComputedStyle(document.documentElement).getPropertyValue('--sec') || '').trim() || '#d6f33a';
+  function emblem(side){           // logo shown while the arcs are backed out: league crest / region globe (group level), mode icon (top level)
+    const d = side.depth, W = 'width="480" height="480" xmlns="http://www.w3.org/2000/svg"';
+    if (d === 1){
+      const it = side.cols[1].items[side.cols[1].hi >= 0 ? side.cols[1].hi : side.gi]; if (!it) return null;
+      if (it.sym) return {f: true, l: it.sym};
+      if (it.cont){
+        const k = it.cont, cx = WCX[k], polys = Object.entries(WORLD).map(([n, p]) => `<polygon fill="${n === k ? secCol() : '#fff'}" fill-opacity="${n === k ? 1 : .22}" points="${p.map(q => q.join(',')).join(' ')}"/>`).join('');
+        return {f: true, l: svgURI(`<svg ${W} viewBox="${cx - 52} -2 104 104"><defs><clipPath id="c"><circle cx="${cx}" cy="50" r="46"/></clipPath></defs><g clip-path="url(#c)">${polys}</g><g fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".9"><circle cx="${cx}" cy="50" r="46"/><ellipse cx="${cx}" cy="50" rx="18" ry="46"/><path d="M${cx - 46} 50h92"/></g></svg>`)};
+      }
+    } else if (d === 0 && side.mode && ICONS[side.mode]){
+      return {f: true, l: svgURI(ICONS[side.mode].replace('<svg class="ic"', `<svg ${W} fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`))};
+    }
+    return null;
+  }
   const mbF = {};                                     // vertical-only gaussian blur per arc, strength follows the scroll speed (motion blur)
   function mb(side, c, std){
     const id = 'mb' + side.sd + c.k; let f = mbF[id];
@@ -1448,7 +1464,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     await sleep(SPR() * .8); if (side._tok === tok){ side._ao = dir < 0 ? 1 : 0; side.updArrow() } return side._tok === tok;
   }
   async function back(side, tok){                    // inner arc is pushed back out: the outer slot takes over with an elastic shove
-    side.depth--; side.layoutCols(); const C = side.cols;
+    side.depth--; side.layoutCols(); const C = side.cols; const em = emblem(side); if (em) showLogo(side.sd, em);
     return kick(side, C[side.depth], side.depth >= 1 ? [C[side.depth - 1]] : [], tok, -1);
   }
   async function fwd(side, tok, prep){               // chosen arc drops inward: elastic push, then settles
