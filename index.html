@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4c</title>
+<title>e-pes-team v.1.4d</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -74,7 +74,7 @@ body[data-port="1"][data-ph=match] .stage{top:var(--shy,0px);bottom:calc(var(--s
 #echoW{position:absolute;inset:0;pointer-events:none;overflow:visible;clip-path:inset(0);transition:clip-path 5s cubic-bezier(.65,0,.25,1)}
 body[data-ph=match] #echoW{clip-path:inset(calc(var(--hh,100px)*-1) 0 0 0)}
 #echoSvg,#echoLit{position:absolute;inset:0;width:100%;height:100%;fill:none;overflow:visible}
-#echoSvg{stroke:var(--ink);stroke-width:1.5}
+#echoSvg{stroke:var(--ink);stroke-width:1.5;opacity:.5}
 #echoLit{display:none}#echoLit circle{stroke-width:3;fill:none}
 .stem{position:absolute;left:50%;top:0;height:min(calc(var(--cy)*2),100%);width:1.5px;margin-left:-.75px;background:var(--ink);opacity:.35}
 .ring{position:absolute;left:50%;top:var(--cy);width:calc(45cqw + 3px);height:calc(45cqw + 3px);transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--ink) 42%,transparent)}
@@ -439,7 +439,7 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4c</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4d</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -452,7 +452,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4c';
+const CUR = 'v1.4d';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -487,7 +487,8 @@ const VERSIONS = [
  {id:'v1.3z',label:'v.1.3z',date:'02/12/2026',note:'Thêm 4 font vào thư viện (Zalando Sans Expanded, Firjar, Xmind, Geomini); thư viện font xếp theo ngày ra mắt trên Google Fonts, mới nhất lên đầu'},
  {id:'v1.4a',label:'v.1.4a',date:'02/12/2026',note:'Tab FX gom thành 2 nhóm Ripple và Zoom blur bấm để mở/đóng; thêm công tắc Chuyển động cho Zoom blur (nhòe lên xuống liên tục tới mức Cường độ, chỉnh chu kỳ 1–10s, hiện ms mỗi khung)'},
  {id:'v1.4b',label:'v.1.4b',date:'02/12/2026',note:'Bỏ mục Matches shown ở tab Trận trước; lịch sử luôn hiện 3 trận'},
- {id:'v1.4c',label:'v.1.4c',date:'02/12/2026',note:'Thêm nút re-pick trong đồng hồ (dưới số, trên END MATCH): bấm để quay lại chọn đội, hai đội đang chọn được giữ nguyên'}
+ {id:'v1.4c',label:'v.1.4c',date:'02/12/2026',note:'Thêm nút re-pick trong đồng hồ (dưới số, trên END MATCH): bấm để quay lại chọn đội, hai đội đang chọn được giữ nguyên'},
+ {id:'v1.4d',label:'v.1.4d',date:'02/12/2026',note:'Bỏ hẳn việc vòng echo bị ngắt quãng khi gặp chữ/logo/PM; thay bằng làm vạch echo nền tối đi 50%'}
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -1090,50 +1091,12 @@ function buildEcho(lx, rw, cw, cy){
   const lit = $('lit'); lit.setAttribute('cx', cx); lit.setAttribute('cy', cy);
   ECHO = {w, h, cx, cy, rc, rs, args:[lx, rw, cw, cy]};
   $('echoW').style.webkitMaskImage = 'none'; $('echoW').style.maskImage = 'none';
-  ECHO.circ = [...svg.children]; ECHO.da = []; ECHO.nb = Math.floor(L / Math.max(8, S.esEff || S.es)) + 1;
-  echoGaps();
+  ECHO.circ = [...svg.children]; ECHO.nb = Math.floor(L / Math.max(8, S.esEff || S.es)) + 1;
   echoDraw();
 }
 
 
 
-/* ---------- echo breaks: a ring is cut where it meets text / a logo (gap = the item + 1/4 of its width each side); PM counts as one block ---------- */
-function echoGaps(){
-  if (!ECHO.rs || !ECHO.circ) return;
-  const st = $('stage').getBoundingClientRect(), cx = ECHO.cx, cy = ECHO.cy, TAU = Math.PI * 2, rects = [];
-  const op = e => { let o = 1; for (let n = e, k = 0; n && k < 3; n = n.parentElement, k++) o *= +getComputedStyle(n).opacity; return o };
-  document.querySelectorAll('.r .re,.r .ig,.r .sy,.side,.bgl,.lab,#hist').forEach(e => {
-    if (e.id !== 'hist' && e.closest('#hist')) return;
-    const b = e.getBoundingClientRect(); if (b.width < 2 || b.height < 2 || op(e) < .08) return;
-    const px = b.width * .25, x0 = b.left - st.left - px, x1 = b.right - st.left + px, y0 = b.top - st.top - 3, y1 = b.bottom - st.top + 3;
-    if (cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1) return;
-    const dx = Math.max(x0 - cx, 0, cx - x1), dy = Math.max(y0 - cy, 0, cy - y1), dmin = Math.hypot(dx, dy);
-    const cs = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]], dmax = Math.max(...cs.map(([x, y]) => Math.hypot(x - cx, y - cy)));
-    const am = Math.atan2((y0 + y1) / 2 - cy, (x0 + x1) / 2 - cx), ds = cs.map(([x, y]) => { let d = Math.atan2(y - cy, x - cx) - am; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; return d });
-    rects.push({x0, x1, y0, y1, dmin, dmax, am, lo: Math.min(...ds), hi: Math.max(...ds)});
-  });
-  ECHO.rs.forEach((r, i) => {
-    const gp = [];
-    for (const q of rects){
-      if (r < q.dmin - 1 || r > q.dmax + 1) continue;
-      const step = Math.max(.0015, 2 / r); let a0 = null;
-      for (let d = q.lo - step; d <= q.hi + step; d += step){
-        const x = cx + r * Math.cos(q.am + d), y = cy + r * Math.sin(q.am + d), inn = x >= q.x0 && x <= q.x1 && y >= q.y0 && y <= q.y1;
-        if (inn && a0 === null) a0 = d; else if (!inn && a0 !== null){ gp.push([q.am + a0 - step, q.am + d]); a0 = null }
-      }
-      if (a0 !== null) gp.push([q.am + a0 - step, q.am + q.hi + step]);
-    }
-    let da = '';
-    if (gp.length){
-      const seg = []; for (const [a0, b0] of gp){ const a = a0, b = b0; let A = ((a % TAU) + TAU) % TAU, B = A + (b - a); if (B > TAU){ seg.push([A, TAU]); seg.push([0, B - TAU]) } else seg.push([A, B]) }
-      seg.sort((u, v) => u[0] - v[0]); const m = []; for (const q of seg){ const l = m[m.length - 1]; if (l && q[0] <= l[1]) l[1] = Math.max(l[1], q[1]); else m.push(q.slice()) }
-      const parts = []; let at = 0; for (const [a, b] of m){ parts.push(((a - at) * r).toFixed(1), ((b - a) * r).toFixed(1)); at = b } parts.push(((TAU - at) * r).toFixed(1), '0'); da = parts.join(' ');
-    }
-    ECHO.da[i] = da; const c = ECHO.circ[i]; if (c && c.getAttribute('stroke-dasharray') !== (da || null)){ da ? c.setAttribute('stroke-dasharray', da) : c.removeAttribute('stroke-dasharray') }
-  });
-  echoDraw();
-}
-setInterval(() => { if (!document.hidden) echoGaps() }, 140);
 /* ripple: one lit ring that jumps ring to ring, one full outward pass takes "pace" seconds */
 const EA = {p:0, raf:0, last:0};
 function echoDraw(){
