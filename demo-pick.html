@@ -1431,11 +1431,11 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     pcx.globalAlpha = 1; praf = parts.length ? requestAnimationFrame(pdraw) : 0;
   }
   function emit(r, A, mode, delay, col){             // particles sampled inside a name's box <-> the arrow
-    pinit(); const n = Math.max(22, Math.min(46, Math.round(r.width * r.height / 130))), t0 = performance.now() + delay, th = getComputedStyle(document.documentElement).getPropertyValue('--theme').trim() || '#d6f33a';
+    pinit(); const n = Math.max(60, Math.min(120, Math.round(r.width * r.height / 55))), t0 = performance.now() + delay, th = getComputedStyle(document.documentElement).getPropertyValue('--theme').trim() || '#d6f33a';
     for (let q = 0; q < n; q++){
       const px = r.left + Math.random() * r.width, py = r.top + Math.random() * r.height, sc = (Math.random() - .5) * 90;
       const a = mode === 'in' ? [px, py, A.x, A.y] : [A.x, A.y, px, py];
-      parts.push({mode, x0: a[0], y0: a[1], x1: a[2], y1: a[3], cx: (a[0] + a[2]) / 2 + sc * .3, cy: (a[1] + a[3]) / 2 + sc, t0: t0 + Math.random() * PER * .45, dur: PER * (.62 + Math.random() * .38), z: 1.6 + Math.random() * 2.6, col: Math.random() < .3 ? th : col });
+      parts.push({mode, x0: a[0], y0: a[1], x1: a[2], y1: a[3], cx: (a[0] + a[2]) / 2 + sc * .3, cy: (a[1] + a[3]) / 2 + sc, t0: t0 + Math.random() * PER * .4, dur: PER * (.5 + Math.random() * .5), z: 1.8 + Math.random() * 3, col: Math.random() < .3 ? th : col });
     }
     if (!praf) praf = requestAnimationFrame(pdraw);
   }
@@ -1445,8 +1445,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
   async function suck(side, cols, tok){
     const A = arrowPt(side), items = visNodes(cols).map(n => ({n, r: n.getBoundingClientRect()})).sort((a, b) => Math.hypot(a.r.left + a.r.width / 2 - A.x, a.r.top + a.r.height / 2 - A.y) - Math.hypot(b.r.left + b.r.width / 2 - A.x, b.r.top + b.r.height / 2 - A.y));
     items.forEach((o, q) => { const d = q * GAP, cx = o.r.left + o.r.width / 2, cy = o.r.top + o.r.height / 2, col = getComputedStyle(o.n).color;
-      o.n.animate([{translate: '0 0', scale: '1 1', opacity: 1, filter: 'blur(0px)'}, {offset: .55, translate: `${(A.x - cx) * .3}px ${(A.y - cy) * .3}px`, scale: '1.35 .6', opacity: .75, filter: 'blur(1.5px)'}, {translate: `${(A.x - cx) * .55}px ${(A.y - cy) * .55}px`, scale: '.3 .12', opacity: 0, filter: 'blur(5px)'}], {duration: PER, delay: d, easing: 'cubic-bezier(.5,0,.9,.55)', fill: 'forwards'});
-      emit(o.r, A, 'in', d + PER * .18, col) });
+      o.n.animate([{translate: '0 0', scale: '1 1', opacity: 1, filter: 'blur(0px)'}, {offset: .1, translate: '0 0', scale: '1 1', opacity: .95, filter: 'blur(0px)'}, {offset: .45, translate: `${(A.x - cx) * .22}px ${(A.y - cy) * .22}px`, scale: '1.25 .7', opacity: .3, filter: 'blur(2px)'}, {translate: `${(A.x - cx) * .5}px ${(A.y - cy) * .5}px`, scale: '.4 .15', opacity: 0, filter: 'blur(5px)'}], {duration: PER, delay: d, easing: 'cubic-bezier(.5,0,.9,.55)', fill: 'forwards'});
+      emit(o.r, A, 'in', d + PER * .06, col) });
     pulse(side, PER * .5);
     await sleep(items.length ? (items.length - 1) * GAP + PER * 1.25 : 0); return side._tok === tok;
   }
