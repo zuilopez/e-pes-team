@@ -497,7 +497,7 @@ const VERSIONS = [
  {id:'v1.4c',label:'v.1.4c',date:'02/12/2026',note:'Thêm nút re-pick trong đồng hồ (dưới số, trên END MATCH): bấm để quay lại chọn đội, hai đội đang chọn được giữ nguyên'},
  {id:'v1.4d',label:'v.1.4d',date:'02/12/2026',note:'Bỏ hẳn việc vòng echo bị ngắt quãng khi gặp chữ/logo/PM; thay bằng làm vạch echo nền tối đi 50%'},
  {id:'v1.4e',label:'v.1.4e',date:'02/12/2026',note:'Layout dọc: hiện lại cột chỉnh font (độ đậm/cỡ/giãn chữ, chọn đối tượng, typeface), thu/mở được như FX. FX: mặc định mở cả hai nhóm, bấm tiêu đề để thu/mở độc lập, bỏ dấu +, hover hiện gợi ý nhỏ'},
- {id:'v1.4f',label:'v.1.4f',date:'02/12/2026',note:'Hiệu ứng pick mới (mũi tên xoay theo: lùi hướng ra, tiến hướng vào): đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)'}
+ {id:'v1.4f',label:'v.1.4f',date:'02/12/2026',note:'Hiệu ứng pick mới (logo đội chạy theo khi cuộn, mũi tên xoay theo: lùi hướng ra, tiến hướng vào): đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)'}
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -1411,7 +1411,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
   const ease = k => 1 - Math.pow(1 - k, 4.2);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const from = (to, len) => len < 3 ? to : (to >= N ? to - N : Math.min(len - 1, to + N));
-  const snap = sd => { const s = SD[sd], c = s.cols; return {has: !!team[sd], depth: s.depth, mode: s.mode, gi: s.gi, i0: c[0].hi, i1: c[1].hi, i2: c[2].hi} };
+  const snap = sd => { const s = SD[sd], c = s.cols; return {tm: team[sd], has: !!team[sd], depth: s.depth, mode: s.mode, gi: s.gi, i0: c[0].hi, i1: c[1].hi, i2: c[2].hi} };
+  const showLogo = (sd, tm) => { $(sd === 'L' ? 'pa' : 'pb').innerHTML = sideHtml(tm, sd === 'L' ? 'sa' : 'sb'); bigFill($(sd === 'L' ? 'bgL' : 'bgR'), tm); SD[sd]._lt = tm };      // visual only: team[] keeps the final pick
   const mbF = {};                                     // vertical-only gaussian blur per arc, strength follows the scroll speed (motion blur)
   function mb(side, c, std){
     const id = 'mb' + side.sd + c.k; let f = mbF[id];
@@ -1428,6 +1429,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
         if (side._tok !== tok){ c.list_.style.filter = ''; return res(false) }
         const k = Math.min(1, (now - t0) / dur);
         c.cur = a + (b - a) * ease(k); c.place(); side.updArrow();
+        if (c.k === 2 && c.items.length && c.items[0].k === 'team'){ const it = c.items[Math.max(0, Math.min(c.items.length - 1, Math.round(c.cur)))]; if (it && it.t && it.t !== side._lt) showLogo(side.sd, it.t) }      // crest under the centre follows the rotation
         const v = Math.abs(c.cur - pv) / Math.max(1, now - pt) * 1000 * (c.geo.ROW || 50);      // px per second
         mb(side, c, Math.min(14, v * .0105)); pv = c.cur; pt = now;
         if (k < 1) requestAnimationFrame(f); else { c.cur = c.target = b; c.place(); side.updArrow(); c.list_.style.filter = ''; res(true) }
@@ -1461,7 +1463,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     side.layoutCols();
   }
   async function anim(sd, pre, nw, delay){
-    const side = SD[sd], tok = side._tok = (side._tok || 0) + 1, C = side.cols; side._ao = 0; if (!team[sd]) return;
+    const side = SD[sd], tok = side._tok = (side._tok || 0) + 1, C = side.cols; side._ao = 0; showLogo(sd, pre.tm || null); if (!team[sd]) return;
     const fin = {mode: side.mode, gi: side.gi, i0: C[0].hi, i1: C[1].hi, i2: C[2].hi};
     const old = pre.has && pre.depth >= 1 ? pre : null;
     let k = 0;                                                   // deepest arc that has to scroll
@@ -1491,7 +1493,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     } else {
       await go(2, fin.i2, DT(), old.i2 === fin.i2 || old.i2 < 0 ? from(fin.i2, len(2)) : old.i2);
     }
-    side.mode = fin.mode; side.gi = fin.gi; C[0].hi = fin.i0; C[1].hi = fin.i1; C[2].hi = fin.i2; side._ao = 0; side.updArrow();
+    side.mode = fin.mode; side.gi = fin.gi; C[0].hi = fin.i0; C[1].hi = fin.i1; C[2].hi = fin.i2; side._ao = 0; side.updArrow(); showLogo(sd, team[sd]);
   }
   window.animBoth = pre => { pre = pre || {L: snap('L'), R: snap('R')}; anim('L', pre.L, 0, 0); anim('R', pre.R, 0, 150 * PK()) };
   const _rb = window.randomBoth;
