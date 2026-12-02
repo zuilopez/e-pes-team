@@ -1400,7 +1400,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
    Compare the previous path (mode > group > team) with the new one, go back to the deepest common level (the departing arc recedes behind),
    scroll that arc (fast start, long heavy ease-out) to the new item, then bring the next arcs forward one layer at a time. */
 (function(){
-  const DM = 800, DG = 1900, DT = 2100, STEP = 600, N = 12;       // mode / group / team scroll (ms), layer move (ms), names that run past
+  const DM = 700, DG = 1700, DT = 1900, STEP = 480, N = 12;       // mode / group / team scroll (ms), layer move (ms), names that run past
   const ease = k => 1 - Math.pow(1 - k, 4.2);
   const EZ = 'cubic-bezier(.22,.8,.2,1)';
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1418,20 +1418,32 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
       })(t0);
     });
   }
-  async function back(side, tok){                    // innermost arc recedes, the outer arc steps forward and grows
-    const c = side.cols[side.depth], cs = getComputedStyle(c.el);
-    await c.el.animate([{opacity: cs.opacity, transform: 'scale(1)', filter: 'blur(0px)'}, {opacity: 0, transform: 'scale(.78)', filter: 'blur(4px)'}], {duration: STEP * .8, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards'}).finished.catch(() => {});
-    if (side._tok !== tok) return false;
-    side.depth--; side.layoutCols(); c.el.getAnimations().forEach(a => a.cancel());
-    side.cols[side.depth].el.animate([{transform: 'scale(.8)'}], {duration: STEP, easing: EZ});
-    await sleep(STEP * .7); return side._tok === tok;
+  function genie(c, side, dir, delay){               // macOS-style genie: the arc is squeezed into the arrow ('in') or grows out of it ('out')
+    const r = c.el.getBoundingClientRect(), a = side.ar.getBoundingClientRect();
+    let ox = a.left + a.width / 2 - r.left, oy = a.top + a.height / 2 - r.top; if (!isFinite(ox) || !a.width){ ox = r.width / 2; oy = r.height / 2 }
+    c.el.style.transformOrigin = ox + 'px ' + oy + 'px';
+    const sk = side.sd === 'L' ? -1 : 1;
+    let kf = [{transform: 'scale(1,1) skewY(0deg)', opacity: 1, filter: 'blur(0px)'},
+              {offset: .5, transform: `scale(.34,.8) skewY(${sk * 9}deg)`, opacity: .9, filter: 'blur(1.5px)'},
+              {transform: 'scale(.015,.02) skewY(0deg)', opacity: 0, filter: 'blur(5px)'}];
+    if (dir === 'out') kf = kf.slice().reverse().map((f, n) => Object.assign({}, f, {offset: [0, .5, 1][n]}));
+    const an = c.el.animate(kf, {duration: dir === 'in' ? STEP * .85 : STEP * 1.15, delay: delay || 0, easing: dir === 'in' ? 'cubic-bezier(.55,0,.9,.45)' : 'cubic-bezier(.1,.6,.2,1)', fill: dir === 'in' ? 'forwards' : 'backwards'});
+    side.ar.animate([{scale: 1}, {scale: 1.9}, {scale: 1}], {duration: STEP * 1.2, delay: dir === 'in' ? 0 : STEP * .3, easing: 'ease-in-out'});
+    return an.finished.catch(() => {});
   }
-  async function fwd(side, tok, prep){               // next arc comes up from behind, the previous one steps back to its smaller slot
-    prep(); side.depth++; side.layoutCols();
-    const inner = side.cols[side.depth], outer = side.cols[side.depth - 1];
-    inner.el.animate([{opacity: 0, transform: 'scale(.72)', filter: 'blur(5px)'}], {duration: STEP, easing: EZ});
-    outer.el.animate([{transform: 'scale(1.22)'}], {duration: STEP, easing: EZ});
-    await sleep(STEP * .55); return side._tok === tok;
+  async function back(side, tok){                    // inner arc is sucked into the arrow, the outer arc grows out of it into the inner slot
+    const c = side.cols[side.depth];
+    await genie(c, side, 'in'); if (side._tok !== tok) return false;
+    side.depth--; side.layoutCols(); c.el.getAnimations().forEach(a => a.cancel()); c.el.style.transformOrigin = '';
+    genie(side.cols[side.depth], side, 'out');
+    await sleep(STEP * .9); return side._tok === tok;
+  }
+  async function fwd(side, tok, prep){               // chosen arc is sucked into the arrow, then both arcs grow out of it (previous one outer, next one inner)
+    const a = side.cols[side.depth];
+    await genie(a, side, 'in'); if (side._tok !== tok) return false;
+    prep(); side.depth++; side.layoutCols(); a.el.getAnimations().forEach(x => x.cancel());
+    genie(side.cols[side.depth - 1], side, 'out'); genie(side.cols[side.depth], side, 'out', STEP * .22);
+    await sleep(STEP * 1.1); return side._tok === tok;
   }
   function setState(side, o){                        // rebuild the previous visual state (same tick as the pick, so nothing flashes)
     side.mode = o.mode; side.gi = o.gi; side.depth = o.depth;
