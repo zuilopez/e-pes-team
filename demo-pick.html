@@ -1419,7 +1419,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     });
   }
   /* ---- magnet: every name is pulled toward the arrow, breaks into particles (sucked in); on release particles stream out of the arrow and condense into the names ---- */
-  const PER = 200, GAP = 42;                          // ms per name, stagger between names (nearest to the arrow first)
+  const PER = 5000, GAP = 300;                          // SLOW-MO for review: ms per name, stagger between names (nearest to the arrow first)
   let pcv = null, pcx = null, parts = [], praf = 0;
   function pinit(){ if (pcv) return; pcv = document.createElement('canvas'); pcv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:61;pointer-events:none'; document.body.appendChild(pcv); pcx = pcv.getContext('2d');
     const rs = () => { const d = devicePixelRatio || 1; pcv.width = innerWidth * d; pcv.height = innerHeight * d; pcx.setTransform(d, 0, 0, d, 0, 0) }; rs(); addEventListener('resize', rs) }
