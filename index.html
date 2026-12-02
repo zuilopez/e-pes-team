@@ -1415,19 +1415,23 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
   const showLogo = (sd, tm) => { $(sd === 'L' ? 'pa' : 'pb').innerHTML = sideHtml(tm, sd === 'L' ? 'sa' : 'sb'); bigFill($(sd === 'L' ? 'bgL' : 'bgR'), tm); SD[sd]._lt = tm };      // visual only: team[] keeps the final pick
   const svgURI = x => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(x);
   const secCol = () => (getComputedStyle(document.documentElement).getPropertyValue('--sec') || '').trim() || '#d6f33a';
-  function emblem(side){           // logo shown while the arcs are backed out: league crest / region globe (group level), mode icon (top level)
-    const d = side.depth, W = 'width="480" height="480" xmlns="http://www.w3.org/2000/svg"';
-    if (d === 1){
-      const it = side.cols[1].items[side.cols[1].hi >= 0 ? side.cols[1].hi : side.gi]; if (!it) return null;
+  function emblemOf(it){           // crest for a mode / group item: league crest, region globe, or mode icon
+    if (!it) return null; const W = 'width="480" height="480" xmlns="http://www.w3.org/2000/svg"';
+    if (it.k === 'group'){
       if (it.sym) return {f: true, l: it.sym};
       if (it.cont){
         const k = it.cont, cx = WCX[k], polys = Object.entries(WORLD).map(([n, p]) => `<polygon fill="${n === k ? secCol() : '#fff'}" fill-opacity="${n === k ? 1 : .22}" points="${p.map(q => q.join(',')).join(' ')}"/>`).join('');
         return {f: true, l: svgURI(`<svg ${W} viewBox="${cx - 52} -2 104 104"><defs><clipPath id="c"><circle cx="${cx}" cy="50" r="46"/></clipPath></defs><g clip-path="url(#c)">${polys}</g><g fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".9"><circle cx="${cx}" cy="50" r="46"/><ellipse cx="${cx}" cy="50" rx="18" ry="46"/><path d="M${cx - 46} 50h92"/></g></svg>`)};
       }
-    } else if (d === 0 && side.mode && ICONS[side.mode]){
-      return {f: true, l: svgURI(ICONS[side.mode].replace('<svg class="ic"', `<svg ${W} fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`))};
+    } else if (it.k === 'mode' && ICONS[it.m]){
+      return {f: true, l: svgURI(ICONS[it.m].replace('<svg class="ic"', `<svg ${W} fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`))};
     }
     return null;
+  }
+  function crestAt(side, c){       // arc c (mode or group level): crest of the item under the centre, shown in the logo slots
+    if (!c || c.k > 1 || !c.items.length) return;
+    const it = c.items[Math.max(0, Math.min(c.items.length - 1, Math.round(c.cur)))]; if (!it || it === side._li) return;
+    const em = emblemOf(it); side._li = it; if (em) showLogo(side.sd, em);
   }
   const mbF = {};                                     // vertical-only gaussian blur per arc, strength follows the scroll speed (motion blur)
   function mb(side, c, std){
@@ -1446,6 +1450,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
         const k = Math.min(1, (now - t0) / dur);
         c.cur = a + (b - a) * ease(k); c.place(); side.updArrow();
         if (c.k === 2 && c.items.length && c.items[0].k === 'team'){ const it = c.items[Math.max(0, Math.min(c.items.length - 1, Math.round(c.cur)))]; if (it && it.t && it.t !== side._lt) showLogo(side.sd, it.t) }      // crest under the centre follows the rotation
+        crestAt(side, c);
         const v = Math.abs(c.cur - pv) / Math.max(1, now - pt) * 1000 * (c.geo.ROW || 50);      // px per second
         mb(side, c, Math.min(14, v * .0105)); pv = c.cur; pt = now;
         if (k < 1) requestAnimationFrame(f); else { c.cur = c.target = b; c.place(); side.updArrow(); c.list_.style.filter = ''; res(true) }
@@ -1464,7 +1469,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     await sleep(SPR() * .8); if (side._tok === tok){ side._ao = dir < 0 ? 1 : 0; side.updArrow() } return side._tok === tok;
   }
   async function back(side, tok){                    // inner arc is pushed back out: the outer slot takes over with an elastic shove
-    side.depth--; side.layoutCols(); const C = side.cols; const em = emblem(side); if (em) showLogo(side.sd, em);
+    side.depth--; side.layoutCols(); const C = side.cols; const cc = C[side.depth], it0 = cc.items[cc.hi >= 0 ? cc.hi : (side.depth ? side.gi : (side.mode === 'n' ? 1 : 0))]; side._li = null; if (it0){ const em = emblemOf(it0); side._li = it0; if (em) showLogo(side.sd, em) }
     return kick(side, C[side.depth], side.depth >= 1 ? [C[side.depth - 1]] : [], tok, -1);
   }
   async function fwd(side, tok, prep){               // chosen arc drops inward: elastic push, then settles
