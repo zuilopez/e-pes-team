@@ -768,7 +768,7 @@ class Col {
   tick(){
     this.raf = 0; const d = this.target - this.cur;
     if (Math.abs(d) < .003){ this.cur = this.target; this.place(); return }
-    this.cur += d * .22; this.place(); this.preview_(); this.raf = requestAnimationFrame(() => this.tick());
+    this.cur += d * .22; this.place(); this.preview_(); if (this.k < 2 && !this.sd._pa && window.crestAt) crestAt(this.sd, this); this.raf = requestAnimationFrame(() => this.tick());
   }
   place(){
     const g = this.geo, H = this.list_.clientHeight, ROW = g.ROW; if (!H) return;
@@ -816,6 +816,10 @@ class Side {
       c.build();
     });
     this.updArrow();
+    if (!this._pa && window.emblemOf){      // manual navigation: team crest at team level, league / region / mode crest when backed out
+      if (this.depth >= 2) showLogo(this.sd, team[this.sd]);
+      else { let it = null; for (let d = this.depth; d >= 0 && !it; d--){ const c = this.cols[d]; if (c.hi >= 0) it = c.items[c.hi] } this._li = it; const em = emblemOf(it); if (em) showLogo(this.sd, em) }
+    }
   }
   updArrow(){      // centred between the two chosen names, at their height
     const a = this.ar; if (!a) return; const L = this.sd === 'L', d = this.depth;
@@ -1433,6 +1437,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     const it = c.items[Math.max(0, Math.min(c.items.length - 1, Math.round(c.cur)))]; if (!it || it === side._li) return;
     const em = emblemOf(it); side._li = it; if (em) showLogo(side.sd, em);
   }
+  window.showLogo = showLogo; window.emblemOf = emblemOf; window.crestAt = crestAt;
   const mbF = {};                                     // vertical-only gaussian blur per arc, strength follows the scroll speed (motion blur)
   function mb(side, c, std){
     const id = 'mb' + side.sd + c.k; let f = mbF[id];
@@ -1483,7 +1488,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     if (o.depth >= 2){ side.cols[2].items = side.teamItems(); side.cols[2].hi = o.i2 }
     side.layoutCols();
   }
-  async function anim(sd, pre, nw, delay){
+  async function anim(sd, pre, nw, delay){ const sdd = SD[sd], my = sdd._pc = (sdd._pc || 0) + 1; sdd._pa = 1; try{ await anim_(sd, pre, nw, delay) } finally { if (sdd._pc === my) sdd._pa = 0 } }
+  async function anim_(sd, pre, nw, delay){
     const side = SD[sd], tok = side._tok = (side._tok || 0) + 1, C = side.cols; side._ao = 0; showLogo(sd, pre.tm || null); if (!team[sd]) return;
     const fin = {mode: side.mode, gi: side.gi, i0: C[0].hi, i1: C[1].hi, i2: C[2].hi};
     const old = pre.has && pre.depth >= 1 ? pre : null;
