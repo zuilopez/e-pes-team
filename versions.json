@@ -214,5 +214,11 @@
   "label": "v.1.4e",
   "date": "02/12/2026",
   "note": "Layout dọc: hiện lại cột chỉnh font (độ đậm/cỡ/giãn chữ, chọn đối tượng, typeface), thu/mở được như FX. FX: mặc định mở cả hai nhóm, bấm tiêu đề để thu/mở độc lập, bỏ dấu +, hover hiện gợi ý nhỏ"
+ },
+ {
+  "id": "v1.4f",
+  "label": "v.1.4f",
+  "date": "02/12/2026",
+  "note": "Hiệu ứng pick mới: đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)"
  }
 ]
