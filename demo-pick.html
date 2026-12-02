@@ -1420,7 +1420,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
    Compare the previous path (mode > group > team) with the new one, go back to the deepest common level (the departing arc recedes behind),
    scroll that arc (fast start, long heavy ease-out) to the new item, then bring the next arcs forward one layer at a time. */
 (function(){
-  const DM = 500, DG = 1100, DT = 1200, STEP = 480, N = 12;       // mode / group / team scroll (ms), layer move (ms), names that run past
+  const DM = 400, DG = 800, DT = 900, STEP = 480, N = 12;       // mode / group / team scroll (ms), layer move (ms), names that run past
   const ease = k => 1 - Math.pow(1 - k, 4.2);
   const EZ = 'cubic-bezier(.22,.8,.2,1)';
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1451,7 +1451,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
   }
   /* ---- magnet: each name is rasterised, every pixel becomes a particle that keeps its own colour; the particles peel off (near the arrow first) and are pulled into it.
           Release: particles stream out of the arrow and land on their home pixels, re-forming the name. ---- */
-  const PER = 1500, GAP = 120;                        // ms per name, stagger between names (nearest to the arrow first)
+  const PER = 330, GAP = 15;                        // ms per name, stagger between names (nearest to the arrow first)
   const SWEEP = .42, FLY = .55;                       // share of PER used to peel pixels off / for each pixel's flight
   let pcv = null, pcx = null, parts = [], praf = 0;
   function pinit(){ if (pcv) return; pcv = document.createElement('canvas'); pcv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:61;pointer-events:none'; document.body.appendChild(pcv); pcx = pcv.getContext('2d');
@@ -1474,7 +1474,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     parts = keep; pcx.globalAlpha = 1; praf = parts.length ? requestAnimationFrame(pdraw) : 0;
   }
   async function grab(c){                              // rasterise one arc (real pixels of the names)
-    const el = c.el, r = el.getBoundingClientRect(), pad = 220;
+    const el = c.el, r = el.getBoundingClientRect(), pad = 110;
     const cv = await html2canvas(el, {backgroundColor: null, scale: 1, logging: false, x: -pad, y: -60, width: r.width + pad * 2, height: r.height + 120, scrollX: 0, scrollY: 0, onclone: doc => doc.querySelectorAll('[data-mg]').forEach(e => e.style.visibility = 'visible')});
     return {cv, ctx: cv.getContext('2d', {willReadFrequently: true}), ox: r.left - pad, oy: r.top - 60, used: new Uint8Array(cv.width * cv.height)};
   }
@@ -1554,15 +1554,15 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     const len = l => C[l].items.length;
     if (k === 0){
       const a = old && old.i0 >= 0 ? old.i0 : .5;
-      if (!await go(0, fin.i0, DM, a)) return; await sleep(120);
+      if (!await go(0, fin.i0, DM, a)) return; await sleep(40);
       if (!await fwd(side, tok, () => { side.mode = fin.mode; C[1].items = side.groupItems(); C[1].hi = -1; C[1].target = from(fin.i1, C[1].items.length) })) return;
       if (!await go(1, fin.i1, DG, from(fin.i1, len(1)))) return;
-      await sleep(120);
+      await sleep(40);
       if (!await fwd(side, tok, () => { side.gi = fin.gi; C[2].items = side.teamItems(); C[2].hi = -1; C[2].target = from(fin.i2, C[2].items.length) })) return;
       await go(2, fin.i2, DT, from(fin.i2, len(2)));
     } else if (k === 1){
       if (!await go(1, fin.i1, DG, old.i1 >= 0 ? old.i1 : from(fin.i1, len(1)))) return;
-      await sleep(120);
+      await sleep(40);
       if (!await fwd(side, tok, () => { side.gi = fin.gi; C[2].items = side.teamItems(); C[2].hi = -1; C[2].target = from(fin.i2, C[2].items.length) })) return;
       await go(2, fin.i2, DT, from(fin.i2, len(2)));
     } else {
