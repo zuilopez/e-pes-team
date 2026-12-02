@@ -184,5 +184,11 @@
   "label": "v.1.3z",
   "date": "02/12/2026",
   "note": "Thêm 4 font vào thư viện (Zalando Sans Expanded, Firjar, Xmind, Geomini); thư viện font xếp theo ngày ra mắt trên Google Fonts, mới nhất lên đầu"
+ },
+ {
+  "id": "v1.4a",
+  "label": "v.1.4a",
+  "date": "02/12/2026",
+  "note": "Tab FX gom thành 2 nhóm Ripple và Zoom blur bấm để mở/đóng; thêm công tắc Chuyển động cho Zoom blur (nhòe lên xuống liên tục tới mức Cường độ, chỉnh chu kỳ 1–10s, hiện ms mỗi khung)"
  }
 ]

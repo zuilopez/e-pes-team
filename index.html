@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.3z</title>
+<title>e-pes-team v.1.4a</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -251,6 +251,11 @@ body.vo .vbg{display:block}
 #flist.on{display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px;align-items:start}
 #flist .fw{grid-column:1/-1}#flist .fi{font-size:30px;padding:3px 6px;white-space:normal;line-height:1.05;overflow:visible;overflow-wrap:anywhere}
 .fg{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding:12px 0 4px;font-family:var(--g)}
+#panel .fxh{display:block;width:100%;padding:12px 8px 6px;font-family:var(--fD);font-size:13.8px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--ink);opacity:.65;text-align:center;cursor:pointer}
+#panel .fxh::after{content:'+';display:inline-block;margin-left:.6em;transition:transform .25s}
+#panel .fxg.on .fxh{opacity:1;color:var(--sec)}#panel .fxg.on .fxh::after{transform:rotate(45deg)}
+#panel .fxb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1)}#panel .fxg.on .fxb{grid-template-rows:1fr}
+#panel .fxb>.in{overflow:hidden;min-height:0}
 .fi{padding:4px 10px;font-size:17.25px;cursor:pointer;border-radius:12px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fi:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .fi.on{background:var(--theme);color:var(--onTheme)}
@@ -398,14 +403,16 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
       </div>
     </div></div><div id="flist"></div></section></div></div>
   <div class="vp" data-s="e"><div class="vh" data-i="tEcho">FX</div><div class="pbody"><section data-s="e">
+      <div class="fxg" id="fxg-r"><button class="fxh" data-g="r"><span data-i="gRip">Ripple</span></button><div class="fxb"><div class="in">
       <h4 data-i="ec">Ripple colour</h4>
       <div class="row" id="ecr"><button class="pill" data-v="theme" data-i="eTheme">Theme colour</button><button class="pill" data-v="sec" data-i="eSec">Secondary colour</button></div>
       <h4><span data-i="pace">Pace</span><b id="pcv"></b></h4>
       <input type="range" id="pace" min="1" max="60" step="1">
       <h4><span data-i="esp">Ring spacing</span><b id="espv"></b></h4>
       <input type="range" id="esp" min="30" max="300" step="5">
-      <h4 data-i="zf">Zoom blur</h4>
-            <h4><span data-i="zfa">Amount</span><b id="zfav"></b></h4>
+      </div></div></div>
+      <div class="fxg" id="fxg-z"><button class="fxh" data-g="z"><span data-i="zf">Zoom blur</span></button><div class="fxb"><div class="in">
+      <h4><span data-i="zfa">Amount</span><b id="zfav"></b></h4>
       <input type="range" id="zfa" min="0" max="100" step="1">
       <h4><span data-i="zfc">Sharp centre</span><b id="zfcv"></b></h4>
       <input type="range" id="zfc" min="0" max="100" step="1">
@@ -413,6 +420,10 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
       <input type="range" id="zfv" min="0" max="100" step="1">
       <h4><span data-i="zfo">Opacity</span><b id="zfov"></b></h4>
       <input type="range" id="zfo" min="10" max="100" step="1">
+      <div class="row" style="margin-top:12px"><button class="pill" id="zmb" data-i="zm">Motion</button></div>
+      <h4><span data-i="zmp">Motion period</span><b id="zmpv"></b></h4>
+      <input type="range" id="zmp" min="1" max="10" step=".5">
+      </div></div></div>
     </section></div></div>
   <div class="vp" data-s="p"><div class="vh" data-i="tPal">Palette</div><div class="pbody"><section data-s="p"><div id="pp"></div></section></div></div>
   <div class="vp" data-s="h"><div class="vh" data-i="tHist">Previous match</div><div class="pbody"><section data-s="h">
@@ -428,7 +439,7 @@ body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.3z</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4a</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -441,7 +452,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.3z';
+const CUR = 'v1.4a';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -473,7 +484,8 @@ const VERSIONS = [
  {id:'v1.3w',label:'v.1.3w',date:'17/11/2026',note:'Thanh kéo lọc sao ở mép ngoài cùng (rê chuột tới mới hiện, chỉnh xong tự ẩn): trên = 3 sao, dưới = 5 sao, kéo xuống bỏ dần đội yếu; mặc định ≥ 3.5 sao'},
  {id:'v1.3x',label:'v.1.3x',date:'17/11/2026',note:'Hiệu ứng echo về như ban đầu: chỉ còn ripple liền nét; bỏ tab chọn hiệu ứng, Beat, vòng echo xoay 90° và mã thừa của anim zoom blur; giữ nguyên việc dịch khung ở layout dọc'},
  {id:'v1.3y',label:'v.1.3y',date:'17/11/2026',note:'Thanh lọc sao xoay ngang, đặt giữa sân dưới PICK TEAMS, dài bằng chữ đó (trái = 3 sao, phải = 5 sao); vẫn rê chuột mới hiện, chỉnh xong tự ẩn'},
- {id:'v1.3z',label:'v.1.3z',date:'02/12/2026',note:'Thêm 4 font vào thư viện (Zalando Sans Expanded, Firjar, Xmind, Geomini); thư viện font xếp theo ngày ra mắt trên Google Fonts, mới nhất lên đầu'}
+ {id:'v1.3z',label:'v.1.3z',date:'02/12/2026',note:'Thêm 4 font vào thư viện (Zalando Sans Expanded, Firjar, Xmind, Geomini); thư viện font xếp theo ngày ra mắt trên Google Fonts, mới nhất lên đầu'},
+ {id:'v1.4a',label:'v.1.4a',date:'02/12/2026',note:'Tab FX gom thành 2 nhóm Ripple và Zoom blur bấm để mở/đóng; thêm công tắc Chuyển động cho Zoom blur (nhòe lên xuống liên tục tới mức Cường độ, chỉnh chu kỳ 1–10s, hiện ms mỗi khung)'}
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -500,8 +512,8 @@ function eff(){      // accent colours must never equal the background
 const saved = store.get('ef8_def', null);
 const P = {white:(saved && saved.white) || FACT.white, black:(saved && saved.black) || FACT.black, theme:(saved && saved.theme) || FACT.theme, sec:(saved && saved.sec) || FACT.sec, roles:Object.assign({}, (saved && saved.roles) || FACT.roles)};
 const T = {
- en:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'pick teams',spc:'space to play',tEcho:'FX',tHist:'Previous matches',tPal:'Palette',esp:'Ring spacing',zf:'Zoom blur',zfa:'Amount',zfc:'Sharp centre',wtone:'Darken white',zfv:'Convergence',zfo:'Opacity',spp:'space to pause',endm:'end match',newm:'new match',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · real club names',caps:'Slogan · in-game names · kick-off · VAR · history score',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · date/time · tabs · this panel · history title + date',fam:'Typeface',wt:'Weight',sz:'Size',ls:'Letter spacing',sh:'Tilt',hlh:'Header layout',hlr:'Side by side',hlc:'Stacked',green:'Green',pink:'Pink',slt:'Slogan text',tline:'T-line height',ec:'Ripple colour',pace:'Pace',h6:'Matches shown',h7:'Match time limit (minutes)',h8:'Score history',shuf:'shuffle',eTheme:'Theme colour',eSec:'Secondary colour',m3:'3 matches',m5:'5 matches',clr:'clear history',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLUBS',nations:'NATIONS',same:'Both sides cannot pick the same team',needScore:'Enter both scores',saved:'Score saved',none:'no matches yet',rand:'Random (one font per club)',gHand:'Script',gSans:'Grotesk',mode:'Mode',themeSec:'Theme · secondary colour',usedBy:'Colour used by',light:'White',dark:'Black',rBg:'Background',rName:'Page-name colour',rSub:'Slogan colour',save:'Save as default',reset:'Reset',theme:'Theme',sec:'Secondary'},
- vi:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'chọn đội',spc:'space để chơi',tEcho:'FX',tHist:'Trận trước',tPal:'Bảng màu',esp:'Khoảng cách vòng',zf:'Zoom blur',zfa:'Cường độ',zfc:'Tâm nét',wtone:'Làm tối nền trắng',zfv:'Điểm tụ',zfo:'Độ mờ',spp:'space để dừng',endm:'kết thúc trận',newm:'trận mới',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · tên thật CLB',caps:'Khẩu hiệu · tên fake · kick-off · VAR · tỉ số lịch sử',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · ngày giờ · tab · bảng VAR này · tiêu đề + ngày lịch sử',fam:'Typeface',wt:'Độ đậm',sz:'Kích thước',ls:'Giãn chữ',sh:'Xoay (tilt)',hlh:'Bố cục header',hlr:'Ngang trái – phải',hlc:'Dọc trên – dưới',green:'Green',pink:'Pink',slt:'Dòng khẩu hiệu',tline:'Độ cao vạch T',ec:'Màu loang',pace:'Tốc độ',h6:'Số trận hiển thị',h7:'Giới hạn thời gian trận (phút)',h8:'Lịch sử tỉ số',shuf:'shuffle',eTheme:'Màu theme',eSec:'Màu phụ',m3:'3 trận',m5:'5 trận',clr:'xoá lịch sử',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLB',nations:'QUỐC GIA',same:'Hai bên không thể chọn cùng một đội',needScore:'Nhập tỉ số hai bên',saved:'Đã lưu tỉ số',none:'chưa có trận nào',rand:'Random (mỗi CLB một font)',gHand:'Script',gSans:'Grotesk',mode:'Chế độ',themeSec:'Màu theme · màu phụ',usedBy:'Mục dùng màu nào',light:'White',dark:'Black',rBg:'Nền',rName:'Màu pagename',rSub:'Màu khẩu hiệu',save:'Lưu làm mặc định',reset:'Reset',theme:'Theme',sec:'Phụ'}
+ en:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'pick teams',spc:'space to play',tEcho:'FX',gRip:'Ripple',zm:'Motion',zmp:'Motion period',tHist:'Previous matches',tPal:'Palette',esp:'Ring spacing',zf:'Zoom blur',zfa:'Amount',zfc:'Sharp centre',wtone:'Darken white',zfv:'Convergence',zfo:'Opacity',spp:'space to pause',endm:'end match',newm:'new match',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · real club names',caps:'Slogan · in-game names · kick-off · VAR · history score',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · date/time · tabs · this panel · history title + date',fam:'Typeface',wt:'Weight',sz:'Size',ls:'Letter spacing',sh:'Tilt',hlh:'Header layout',hlr:'Side by side',hlc:'Stacked',green:'Green',pink:'Pink',slt:'Slogan text',tline:'T-line height',ec:'Ripple colour',pace:'Pace',h6:'Matches shown',h7:'Match time limit (minutes)',h8:'Score history',shuf:'shuffle',eTheme:'Theme colour',eSec:'Secondary colour',m3:'3 matches',m5:'5 matches',clr:'clear history',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLUBS',nations:'NATIONS',same:'Both sides cannot pick the same team',needScore:'Enter both scores',saved:'Score saved',none:'no matches yet',rand:'Random (one font per club)',gHand:'Script',gSans:'Grotesk',mode:'Mode',themeSec:'Theme · secondary colour',usedBy:'Colour used by',light:'White',dark:'Black',rBg:'Background',rName:'Page-name colour',rSub:'Slogan colour',save:'Save as default',reset:'Reset',theme:'Theme',sec:'Secondary'},
+ vi:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'chọn đội',spc:'space để chơi',tEcho:'FX',gRip:'Ripple',zm:'Chuyển động',zmp:'Chu kỳ chuyển động',tHist:'Trận trước',tPal:'Bảng màu',esp:'Khoảng cách vòng',zf:'Zoom blur',zfa:'Cường độ',zfc:'Tâm nét',wtone:'Làm tối nền trắng',zfv:'Điểm tụ',zfo:'Độ mờ',spp:'space để dừng',endm:'kết thúc trận',newm:'trận mới',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · tên thật CLB',caps:'Khẩu hiệu · tên fake · kick-off · VAR · tỉ số lịch sử',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · ngày giờ · tab · bảng VAR này · tiêu đề + ngày lịch sử',fam:'Typeface',wt:'Độ đậm',sz:'Kích thước',ls:'Giãn chữ',sh:'Xoay (tilt)',hlh:'Bố cục header',hlr:'Ngang trái – phải',hlc:'Dọc trên – dưới',green:'Green',pink:'Pink',slt:'Dòng khẩu hiệu',tline:'Độ cao vạch T',ec:'Màu loang',pace:'Tốc độ',h6:'Số trận hiển thị',h7:'Giới hạn thời gian trận (phút)',h8:'Lịch sử tỉ số',shuf:'shuffle',eTheme:'Màu theme',eSec:'Màu phụ',m3:'3 trận',m5:'5 trận',clr:'xoá lịch sử',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLB',nations:'QUỐC GIA',same:'Hai bên không thể chọn cùng một đội',needScore:'Nhập tỉ số hai bên',saved:'Đã lưu tỉ số',none:'chưa có trận nào',rand:'Random (mỗi CLB một font)',gHand:'Script',gSans:'Grotesk',mode:'Chế độ',themeSec:'Màu theme · màu phụ',usedBy:'Mục dùng màu nào',light:'White',dark:'Black',rBg:'Nền',rName:'Màu pagename',rSub:'Màu khẩu hiệu',save:'Lưu làm mặc định',reset:'Reset',theme:'Theme',sec:'Phụ'}
 };
 let LANG = store.get('ef9_lang', 'en'); if (!T[LANG]) LANG = 'en';
 const t = k => T[LANG][k];
@@ -515,7 +527,7 @@ const S = {
   fx: {n:Object.assign({}, FXD.n, fx0.n), s:Object.assign({}, FXD.s, fx0.s), c:Object.assign({}, FXD.c, fx0.c), d:Object.assign({}, FXD.d, fx0.d)}, tgt:'n',
   seed: store.get('ef5_seed', 1), sub: store.get('ef5_sub', 'Champion of NTF'),
   hist: store.get('ef5_hist', []), zf: Object.assign({t:'zoom', a:35, c:55, v:60, o:85}, store.get('ef20_zf', {})), wd: 0, hmax: 3, mins: store.get('ef9_mins', 10),
-  stars: store.get('ef22_stars', 3.5), ec: store.get('ef10_ec', 'theme'), es: store.get('ef14_es', 210), pace: store.get('ef11_pace', 3), tl: store.get('ef10_tl', 86), nl: store.get('ef18_nl', 2),
+  stars: store.get('ef22_stars', 3.5), zmp: store.get('ef23_zmp', 3), ec: store.get('ef10_ec', 'theme'), es: store.get('ef14_es', 210), pace: store.get('ef11_pace', 3), tl: store.get('ef10_tl', 86), nl: store.get('ef18_nl', 2),
   hl: store.get('ef13_hl', 'row'), phase: 'idle', sa: '', sb: ''
 };
 if (!Array.isArray(S.hist)) S.hist = [];
@@ -588,6 +600,7 @@ function applyStars(min){      // rebuild groups + flat lists in place (same arr
   }
 }
 applyStars(S.stars);
+const ZM = {on:false, a:null, raf:0, last:0, t0:0, cost:30, shown:0};      // zoom-blur motion demo (animated amount overrides the slider while on)
 const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 };
 const fontOf = t => S.fx.s.f === 'random' ? FONTS[hash(t.n + ':' + S.seed) % FONTS.length] : S.fx.s.f;
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -1027,10 +1040,11 @@ function zsImg(src, cb){ let im = IMGC.get(src); if (!im){ im = new Image(); IMG
 function zsDraw(cv){      // radial zoom / spin blur of the crest (like imageonline.io/zoom-blur): amount, sharp centre
   if (!cv || !cv.dataset.src) return;
   zsImg(cv.dataset.src, im => {
+    const tm0 = performance.now();
     const N = 896, w = N / 3.4, c = cv.getContext('2d'); cv.width = cv.height = N; c.clearRect(0, 0, N, N);
     const f = Math.min(w / im.naturalWidth, w / im.naturalHeight), dw = im.naturalWidth * f, dh = im.naturalHeight * f;
     const draw = (g, sc, rot) => { g.save(); g.translate(N / 2, N / 2); g.rotate(rot); g.scale(sc, sc); g.drawImage(im, -dw / 2, -dh / 2, dw, dh); g.restore() };
-    const a = S.zf.a / 100, M = 36;
+    const a = (ZM.a == null ? S.zf.a : ZM.a) / 100, M = 36;
     let cum = 0; const ex = S.zf.v / 22;
     for (let i = 0; i < M && a > 0; i++){ const k = i / (M - 1), wt = Math.pow(1 - k * .97, ex); cum += wt; c.globalAlpha = wt / cum; draw(c, 1 + a * 1.5 * k, 0) }
     cv.style.opacity = S.zf.o / 100;
@@ -1038,6 +1052,7 @@ function zsDraw(cv){      // radial zoom / spin blur of the crest (like imageonl
     const o = document.createElement('canvas'); o.width = o.height = N; const g = o.getContext('2d'); draw(g, 1, 0);
     const R = w / 2, r0 = R * S.zf.c / 100, gr = g.createRadialGradient(N / 2, N / 2, r0, N / 2, N / 2, r0 + R * .35); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'transparent');
     g.globalCompositeOperation = 'destination-in'; g.fillStyle = gr; g.fillRect(0, 0, N, N); c.drawImage(o, 0, 0);
+    ZM.cost = ZM.cost * .8 + (performance.now() - tm0) * .2;
   });
 }
 const zsAll = () => ['bgL', 'bgR'].forEach(id => zsDraw($(id).querySelector('canvas')));
@@ -1304,6 +1319,28 @@ $('shuf').onclick = () => { S.seed = Math.floor(Math.random() * 1e6); store.set(
 $('subin').oninput = e => { S.sub = e.target.value.trim() || 'Champion of NTF'; store.set('ef5_sub', S.sub); applySub() };
 $('tlr').oninput = e => { S.tl = +e.target.value; store.set('ef10_tl', S.tl); $('tlv').textContent = S.tl + '%'; fit() };
 for (const [id, key] of [['zfa', 'a'], ['zfc', 'c'], ['zfv', 'v'], ['zfo', 'o']]) $(id).oninput = e => { S.zf[key] = +e.target.value; $(id + 'v').textContent = S.zf[key]; store.set('ef20_zf', S.zf); zsAll() };
+function zmSet(on){
+  ZM.on = on; $('zmb').classList.toggle('on', on); cancelAnimationFrame(ZM.raf);
+  if (on){ ZM.t0 = performance.now(); ZM.last = 0; ZM.raf = requestAnimationFrame(zmStep) } else { ZM.a = null; zsAll() }
+}
+function zmStep(now){
+  if (!ZM.on) return;
+  ZM.raf = requestAnimationFrame(zmStep);
+  if (document.body.dataset.ph !== 'idle'){ zmSet(false); return }
+  if (now - ZM.last < Math.max(33, ZM.cost * 1.4)) return;      // adapt to how long one frame takes on this machine
+  ZM.last = now;
+  const per = S.zmp * 1000, k = (1 - Math.cos(2 * Math.PI * ((now - ZM.t0) % per) / per)) / 2;
+  ZM.a = S.zf.a * k; zsAll();
+  if (now - ZM.shown > 500){ ZM.shown = now; $('zmpv').textContent = S.zmp + ' s \u00b7 ' + Math.round(ZM.cost) + ' ms' }
+}
+$('zmb').onclick = () => zmSet(!ZM.on);
+$('zmp').value = S.zmp; $('zmpv').textContent = S.zmp + ' s';
+$('zmp').oninput = e => { S.zmp = +e.target.value; store.set('ef23_zmp', S.zmp); $('zmpv').textContent = S.zmp + ' s'; ZM.t0 = performance.now() };
+document.querySelectorAll('.fxh').forEach(b => b.onclick = () => {
+  const g = b.parentElement, open = !g.classList.contains('on');
+  document.querySelectorAll('.fxg').forEach(x => x.classList.remove('on')); g.classList.toggle('on', open);
+  if (!(open && b.dataset.g === 'z') && ZM.on) zmSet(false);
+});
 $('ecr').onclick = e => { const b = e.target.closest('.pill'); if (!b) return; S.ec = b.dataset.v; store.set('ef10_ec', S.ec); pillSet('ecr', S.ec); echoDraw() };
 $('esp').oninput = e => { S.es = S.esEff = +e.target.value; store.set('ef14_es', S.es); $('espv').textContent = S.es + ' px'; if (ECHO.args) buildEcho(...ECHO.args) };
 $('pace').oninput = e => { S.pace = +e.target.value; store.set('ef11_pace', S.pace); $('pcv').textContent = S.pace + ' s' };
