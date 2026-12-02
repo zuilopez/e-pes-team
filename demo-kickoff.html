@@ -1403,7 +1403,8 @@ body.a2pre #hist,body.a2pre #hbg,body.a2pre footer,body.a25[data-ph=match]:not([
 body:not(.a2pre):not(.a25) #hist,body:not(.a2pre):not(.a25) footer{transition:opacity .6s}
 /* echo background disappears once the swirl starts: only team names + score board remain */
 #echoW{transition:opacity .4s}
-body.a2pre #echoW,body.a2fin[data-ph=match] #echoW{opacity:0!important}
+body.a2gone #echoW,body.a2fin[data-ph=match] #echoW{opacity:0!important}
+.vxback{animation:a2in .5s ease both}
 #dmode{position:fixed;left:12px;bottom:12px;z-index:99;display:flex;gap:6px;font:600 13px Inter,sans-serif}
 #dmode button{padding:8px 14px;border-radius:999px;border:0;background:#333;color:#fff;cursor:pointer}
 #dmode button.on{background:#d6f33a;color:#000}
@@ -1411,7 +1412,7 @@ body.a2pre #echoW,body.a2fin[data-ph=match] #echoW{opacity:0!important}
 <script>
 /* DEMO kick-off animation: 1 = current (dim), 2 = vortex, 2.5 = vortex + hide score board and footer until END MATCH */
 (function(){
-  const T1 = 1000, T2 = 500, HOLD = 4000, T3 = 1000, TURNS = 1.6;   // suck-in, emerge, hold, suck-in again (ms)
+  const T1 = 3000, T2 = 500, HOLD = 4000, T3 = 1000, TURNS = 2.6;   // suck-in, emerge, hold, suck-in again (ms)
   let mode = 2, tok = 0, ghosts = [], layer = null, cv = null;
   const $b = document.body, cl = s => $b.classList;
   const ease = k => k * k * (3 - 2 * k), easeIn = k => Math.pow(k, 2.2), easeOut = k => 1 - Math.pow(1 - k, 3);
@@ -1456,22 +1457,26 @@ body.a2pre #echoW,body.a2fin[data-ph=match] #echoW{opacity:0!important}
   }
   function hold(sd, C, w){ const s = sd === 'L' ? -1 : 1, d = Math.SQRT1_2 * C.rc * .95; return {x: C.x + s * (d + w * .575 + 16), y: C.y + s * (d + 6)} }     // home: upper-left of the centre circle, away: lower-right
   function cleanup(){ if (layer){ layer.remove(); layer = null } ghosts = []; document.querySelectorAll('.roll:not(.kg),.arw').forEach(e => e.style.visibility = ''); cl().remove('a2pre') }
+  let vx = [];
+  function vxStart(){ vx = ['echoW', 'bgL', 'bgR'].map(id => $(id)).concat([...document.querySelectorAll('.pitch .stem')]).map(el => { const r = el.getBoundingClientRect(); return {el, cx: r.left + r.width / 2, cy: r.top + r.height / 2, tr: el.style.transform, op: el.style.opacity, dir: (r.left + r.width / 2 < innerWidth / 2) ? 1 : -1} }) }
+  function vxPose(C, k){ const e = easeIn(k); vx.forEach(v => { v.el.style.transform = `translate(${(C.x - v.cx) * e}px,${(C.y - v.cy) * e}px) rotate(${v.dir * 540 * e}deg) scale(${Math.max(.001, 1 - e)})`; v.el.style.transformOrigin = '50% 50%'; v.el.style.opacity = String(1 - Math.pow(e, 3)) }) }
+  function vxEnd(){ vx.forEach(v => { v.el.style.transform = v.tr; v.el.style.opacity = v.op; if (v.el.id !== 'echoW'){ v.el.classList.remove('vxback'); void v.el.offsetWidth; v.el.classList.add('vxback') } }); vx = [] }
   function run(){
     const my = ++tok, C = centre(), t0 = performance.now(), sel = ghosts.filter(g => g.sel);
-    cl().add('a2pre'); if (mode === 2.5) cl().add('a25');
+    cl().add('a2pre'); if (mode === 2.5) cl().add('a25'); vxStart();
     sel.forEach(g => { const h = hold(g.sd, C, g.w); g.hx = h.x; g.hy = h.y });
     (function f(now){
       if (my !== tok) return;
       const ms = now - t0;
-      if (ms < T1){ const k = ms / T1; hole(C, k, 1, Math.min(innerWidth * .42, 560)); ghosts.forEach(g => spiralIn(g, C, g.x, g.y, g.sc, g.rot, k)) }
-      else if (ms < T1 + T2){ const k = (ms - T1) / T2; hole(C, -1); ghosts.forEach(g => { if (!g.sel) g.el.style.opacity = 0 }); sel.forEach(g => pose(g, g.hx, g.hy, easeOut(k) * 1.15, 0, k)) }
+      if (ms < T1){ const k = ms / T1; vxPose(C, k); hole(C, k, 1, Math.min(innerWidth * .42, 560)); ghosts.forEach(g => spiralIn(g, C, g.x, g.y, g.sc, g.rot, k)) }
+      else if (ms < T1 + T2){ const k = (ms - T1) / T2; if (vx.length){ cl().add('a2gone'); vxEnd() } hole(C, -1); ghosts.forEach(g => { if (!g.sel) g.el.style.opacity = 0 }); sel.forEach(g => pose(g, g.hx, g.hy, easeOut(k) * 1.15, 0, k)) }
       else if (ms < T1 + T2 + HOLD){ sel.forEach(g => pose(g, g.hx, g.hy, 1.15, 0, 1)) }
       else if (ms < T1 + T2 + HOLD + T3){ const k = (ms - T1 - T2 - HOLD) / T3; hole(C, k, .8, Math.min(innerWidth * .3, 380)); sel.forEach(g => spiralIn(g, C, g.hx, g.hy, 1.15, 0, k)) }
       else { cleanup(); cl().add('a2fin'); return }
       requestAnimationFrame(f);
     })(t0);
   }
-  function cancel(){ tok++; cleanup(); cl().remove('a2fin', 'a25') }
+  function cancel(){ tok++; cleanup(); if (vx.length) vxEnd(); cl().remove('a2fin', 'a25', 'a2gone') }
   const _ko = $('ko').onclick;
   $('ko').onclick = () => {
     if (!team.L || !team.R || S.phase !== 'idle') return;
