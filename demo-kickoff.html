@@ -1401,6 +1401,9 @@ body.a2fin[data-ph=match] .r.tm.sel{animation:a2in .5s ease both}
 /* score board (history) and footer: hidden while the swirl plays (anim 2) / for the whole match (anim 2.5) */
 body.a2pre #hist,body.a2pre #hbg,body.a2pre footer,body.a25[data-ph=match]:not([data-sc='1']) #hist,body.a25[data-ph=match]:not([data-sc='1']) #hbg,body.a25[data-ph=match]:not([data-sc='1']) footer{opacity:0!important;pointer-events:none;transition:opacity .35s}
 body:not(.a2pre):not(.a25) #hist,body:not(.a2pre):not(.a25) footer{transition:opacity .6s}
+/* echo background disappears once the swirl starts: only team names + score board remain */
+#echoW{transition:opacity .4s}
+body.a2pre #echoW,body.a2fin[data-ph=match] #echoW{opacity:0!important}
 #dmode{position:fixed;left:12px;bottom:12px;z-index:99;display:flex;gap:6px;font:600 13px Inter,sans-serif}
 #dmode button{padding:8px 14px;border-radius:999px;border:0;background:#333;color:#fff;cursor:pointer}
 #dmode button.on{background:#d6f33a;color:#000}
