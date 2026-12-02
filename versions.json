@@ -196,5 +196,11 @@
   "label": "v.1.4b",
   "date": "02/12/2026",
   "note": "Bỏ mục Matches shown ở tab Trận trước; lịch sử luôn hiện 3 trận"
+ },
+ {
+  "id": "v1.4c",
+  "label": "v.1.4c",
+  "date": "02/12/2026",
+  "note": "Thêm nút re-pick trong đồng hồ (dưới số, trên END MATCH): bấm để quay lại chọn đội, hai đội đang chọn được giữ nguyên"
  }
 ]
