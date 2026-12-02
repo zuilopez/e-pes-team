@@ -1420,21 +1420,32 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
    Compare the previous path (mode > group > team) with the new one, go back to the deepest common level (the departing arc recedes behind),
    scroll that arc (fast start, long heavy ease-out) to the new item, then bring the next arcs forward one layer at a time. */
 (function(){
-  const DM = 700, DG = 1700, DT = 1900, STEP = 480, N = 12;       // mode / group / team scroll (ms), layer move (ms), names that run past
+  const DM = 500, DG = 1100, DT = 1200, STEP = 480, N = 12;       // mode / group / team scroll (ms), layer move (ms), names that run past
   const ease = k => 1 - Math.pow(1 - k, 4.2);
   const EZ = 'cubic-bezier(.22,.8,.2,1)';
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const LOG = (sd, m) => { (window.__pl = window.__pl || []).push([Math.round(performance.now()), sd, m]) };
   const from = (to, len) => len < 3 ? to : (to >= N ? to - N : Math.min(len - 1, to + N));
   const snap = sd => { const s = SD[sd], c = s.cols; return {has: !!team[sd], depth: s.depth, mode: s.mode, gi: s.gi, i0: c[0].hi, i1: c[1].hi, i2: c[2].hi} };
+  const mbF = {};                                     // vertical-only gaussian blur per arc, strength follows the scroll speed (motion blur)
+  function mb(side, c, std){
+    const id = 'mb' + side.sd + c.k; let f = mbF[id];
+    if (!f){ const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.style.cssText = 'position:absolute;pointer-events:none';
+      svg.innerHTML = `<filter id="${id}" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0 0"/></filter>`; document.body.appendChild(svg); f = mbF[id] = svg.querySelector('feGaussianBlur') }
+    if (std < .35){ c.list_.style.filter = ''; return }
+    f.setAttribute('stdDeviation', '0 ' + std.toFixed(2)); c.list_.style.filter = `url(#${id})`;
+  }
   function spin(side, c, a, b, dur, tok){
     return new Promise(res => {
       if (c.raf){ cancelAnimationFrame(c.raf); c.raf = 0 }
-      c.target = b; const t0 = performance.now();
+      c.target = b; const t0 = performance.now(); let pv = a, pt = t0; LOG(side.sd, 'scroll L' + c.k + ' start');
       (function f(now){
-        if (side._tok !== tok) return res(false);
+        if (side._tok !== tok){ c.list_.style.filter = ''; return res(false) }
         const k = Math.min(1, (now - t0) / dur);
         c.cur = a + (b - a) * ease(k); c.place(); side.updArrow();
-        if (k < 1) requestAnimationFrame(f); else { c.cur = c.target = b; c.place(); side.updArrow(); res(true) }
+        const v = Math.abs(c.cur - pv) / Math.max(1, now - pt) * 1000 * (c.geo.ROW || 50);      // px per second
+        mb(side, c, Math.min(14, v * .0105)); pv = c.cur; pt = now;
+        if (k < 1) requestAnimationFrame(f); else { c.cur = c.target = b; c.place(); side.updArrow(); c.list_.style.filter = ''; LOG(side.sd, 'scroll L' + c.k + ' end'); res(true) }
       })(t0);
     });
   }
@@ -1464,7 +1475,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
   }
   async function grab(c){                              // rasterise one arc (real pixels of the names)
     const el = c.el, r = el.getBoundingClientRect(), pad = 220;
-    const cv = await html2canvas(el, {backgroundColor: null, scale: 1, logging: false, x: -pad, y: -60, width: r.width + pad * 2, height: r.height + 120, scrollX: 0, scrollY: 0});
+    const cv = await html2canvas(el, {backgroundColor: null, scale: 1, logging: false, x: -pad, y: -60, width: r.width + pad * 2, height: r.height + 120, scrollX: 0, scrollY: 0, onclone: doc => doc.querySelectorAll('[data-mg]').forEach(e => e.style.visibility = 'visible')});
     return {cv, ctx: cv.getContext('2d', {willReadFrequently: true}), ox: r.left - pad, oy: r.top - 60, used: new Uint8Array(cv.width * cv.height)};
   }
   function build(g, node, A, mode, delay){             // one particle per sampled pixel of this name
@@ -1490,7 +1501,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
   function pulse(side, delay){ side.ar.animate([{scale: 1}, {scale: 1.8}, {scale: 1}], {duration: PER * .9, delay, easing: 'ease-in-out'}) }
   const byDist = (items, A) => items.sort((a, b) => Math.hypot(a.r.left + a.r.width / 2 - A.x, a.r.top + a.r.height / 2 - A.y) - Math.hypot(b.r.left + b.r.width / 2 - A.x, b.r.top + b.r.height / 2 - A.y));
   async function morph(side, cols, tok, mode){
-    pinit(); const A = arrowPt(side), grabs = await Promise.all(cols.map(grab));
+    pinit(); const A = arrowPt(side); LOG(side.sd, mode === 'in' ? 'suck start' : 'release start');
+    if (mode === 'out') cols.forEach(c => { c.el.style.visibility = 'hidden'; c.el.dataset.mg = '1' });      // keep the real names hidden while their pixels are captured (no flash)
+    const grabs = await Promise.all(cols.map(grab));
+    if (mode === 'out') cols.forEach(c => { c.el.style.visibility = ''; delete c.el.dataset.mg });
     if (side._tok !== tok) return false;
     const items = byDist(cols.flatMap((c, k) => c.nodes.filter(n => n.style.display !== 'none' && n.isConnected).map(n => ({n, g: grabs[k], r: n.getBoundingClientRect()}))), A);
     items.forEach((o, q) => {
@@ -1498,9 +1512,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
       if (mode === 'in') o.n.animate([{opacity: 0}, {opacity: 0}], {duration: 1, fill: 'forwards', delay: 0});                // the real name is replaced by its own pixels
       else o.n.animate([{opacity: 0}, {offset: .86, opacity: 0}, {opacity: 1}], {duration: PER * 1.12, delay: d, fill: 'backwards'});
     });
-    if (!praf) praf = requestAnimationFrame(pdraw);
+    if (!praf) pdraw(performance.now());                // first frame of particles in the same tick the names are hidden
     pulse(side, mode === 'in' ? PER * .3 : 0);
-    await sleep(items.length ? (items.length - 1) * GAP + PER * 1.12 : 0); return side._tok === tok;
+    await sleep(items.length ? (items.length - 1) * GAP + PER * 1.12 : 0); LOG(side.sd, (mode === 'in' ? 'suck' : 'release') + ' end'); return side._tok === tok;
   }
   const suck = (side, cols, tok) => morph(side, cols, tok, 'in');
   const release = (side, cols, tok) => morph(side, cols, tok, 'out');
