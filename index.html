@@ -497,7 +497,7 @@ const VERSIONS = [
  {id:'v1.4c',label:'v.1.4c',date:'02/12/2026',note:'Thêm nút re-pick trong đồng hồ (dưới số, trên END MATCH): bấm để quay lại chọn đội, hai đội đang chọn được giữ nguyên'},
  {id:'v1.4d',label:'v.1.4d',date:'02/12/2026',note:'Bỏ hẳn việc vòng echo bị ngắt quãng khi gặp chữ/logo/PM; thay bằng làm vạch echo nền tối đi 50%'},
  {id:'v1.4e',label:'v.1.4e',date:'02/12/2026',note:'Layout dọc: hiện lại cột chỉnh font (độ đậm/cỡ/giãn chữ, chọn đối tượng, typeface), thu/mở được như FX. FX: mặc định mở cả hai nhóm, bấm tiêu đề để thu/mở độc lập, bỏ dấu +, hover hiện gợi ý nhỏ'},
- {id:'v1.4f',label:'v.1.4f',date:'02/12/2026',note:'Hiệu ứng pick mới: đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)'}
+ {id:'v1.4f',label:'v.1.4f',date:'02/12/2026',note:'Hiệu ứng pick mới (mũi tên xoay theo: lùi hướng ra, tiến hướng vào): đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)'}
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -825,7 +825,9 @@ class Side {
     const st = $('stage').getBoundingClientRect(), inward = d === 0;
     const vw = innerWidth, x = d > 0 ? (L ? (ro.right + ri.left) / 2 : (ri.right + ro.left) / 2) : vw / 2 + (L ? -(GEO.d[0] + GEO.rw / 2 + 18) : (GEO.d[0] + GEO.rw / 2 + 18));
     a.style.display = ''; a.style.left = (x - st.left) + 'px'; a.style.top = (GEO.cy) + 'px';
-    a.classList.toggle('in', inward); a.dataset.dir = (inward ? L : !L) ? 'r' : 'l';
+    const ao = this._ao, nd = ao ? (ao > 0 === L ? 'r' : 'l') : (inward ? L : !L) ? 'r' : 'l';      // _ao: pick animation override (+1 inward, -1 outward)
+    a.classList.toggle('in', inward && !ao); if (a.dataset.dir && a.dataset.dir !== nd) a.firstChild.animate([{rotate: '180deg'}, {rotate: '0deg'}], {duration: 260 * (window.PKF ? PKF() : 1), easing: 'cubic-bezier(.2,.8,.2,1)'});
+    a.dataset.dir = nd;
   }
   activate(k, i){
     const it = this.cols[k].items[i]; if (!it) return;
@@ -1404,7 +1406,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
 
 /* pick animation (v1.4f): layered navigation with elastic push between inner/outer arcs; scroll with motion blur. Pace: FX > Pick animation (S.pkp = seconds for a full change, 5.5 = default). */
 (function(){
-  const PK = () => (S.pkp || 5.5) / 5.5, SPR = () => 800 * PK();
+  const PK = window.PKF = () => (S.pkp || 5.5) / 5.5, SPR = () => 800 * PK();
   const DM = () => 400 * PK(), DG = () => 800 * PK(), DT = () => 900 * PK(), N = 12;
   const ease = k => 1 - Math.pow(1 - k, 4.2);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1437,11 +1439,11 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
   }
   const AMP = 64, NB = 20;                 // push of the moving arc, shove of its neighbour, spring duration (ms)
   async function kick(side, moving, neighbours, tok, dir){   // dir +1 = going deeper (pushed inward), -1 = going back (pushed outward)
-    const s = side.sd === 'L' ? 1 : -1;
+    const s = side.sd === 'L' ? 1 : -1; side._ao = dir; side.updArrow();
     const put = (c, amp, d) => c.nodes.forEach((n, q) => { if (n.style.display !== 'none' && n.isConnected) n.animate(springKF(-dir * s * amp), {duration: SPR(), delay: d + q * 8, easing: 'linear', fill: 'backwards'}) });
     neighbours.forEach(c => put(c, NB, 40)); put(moving, AMP, 0);
     side.ar.animate([{scale: 1}, {scale: 1.5}, {scale: 1}], {duration: 450 * PK(), easing: 'ease-in-out'});
-    await sleep(SPR() * .8); return side._tok === tok;
+    await sleep(SPR() * .8); if (side._tok === tok){ side._ao = dir < 0 ? 1 : 0; side.updArrow() } return side._tok === tok;
   }
   async function back(side, tok){                    // inner arc is pushed back out: the outer slot takes over with an elastic shove
     side.depth--; side.layoutCols(); const C = side.cols;
@@ -1459,7 +1461,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     side.layoutCols();
   }
   async function anim(sd, pre, nw, delay){
-    const side = SD[sd], tok = side._tok = (side._tok || 0) + 1, C = side.cols; if (!team[sd]) return;
+    const side = SD[sd], tok = side._tok = (side._tok || 0) + 1, C = side.cols; side._ao = 0; if (!team[sd]) return;
     const fin = {mode: side.mode, gi: side.gi, i0: C[0].hi, i1: C[1].hi, i2: C[2].hi};
     const old = pre.has && pre.depth >= 1 ? pre : null;
     let k = 0;                                                   // deepest arc that has to scroll
@@ -1489,7 +1491,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
     } else {
       await go(2, fin.i2, DT(), old.i2 === fin.i2 || old.i2 < 0 ? from(fin.i2, len(2)) : old.i2);
     }
-    side.mode = fin.mode; side.gi = fin.gi; C[0].hi = fin.i0; C[1].hi = fin.i1; C[2].hi = fin.i2;
+    side.mode = fin.mode; side.gi = fin.gi; C[0].hi = fin.i0; C[1].hi = fin.i1; C[2].hi = fin.i2; side._ao = 0; side.updArrow();
   }
   window.animBoth = pre => { pre = pre || {L: snap('L'), R: snap('R')}; anim('L', pre.L, 0, 0); anim('R', pre.R, 0, 150 * PK()) };
   const _rb = window.randomBoth;
