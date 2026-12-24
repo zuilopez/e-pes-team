@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4l</title>
+<title>e-pes-team v.1.4m</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -466,7 +466,7 @@ body.wv #echoW,body.wv #vig{opacity:0!important}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4l</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4m</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -479,7 +479,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4l';
+const CUR = 'v1.4m';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -524,6 +524,7 @@ const VERSIONS = [
  {id:'v1.4j',label:'v.1.4j',date:'02/12/2026',note:'Logo nhỏ hai bên sân: bỏ viền sticker, dùng drop-shadow trắng để tách logo tối màu khỏi nền đen (glow màu vẫn tắt)'},
  {id:'v1.4k',label:'v.1.4k',date:'02/12/2026',note:'Bỏ toàn bộ viền/bóng trắng. Chỉ logo tối màu (Al Hilal, Juventus, Nottingham Forest, Tottenham, PSG, Everton, Lecce, Le Mans, Milan, Bournemouth, Inter, và logo giải Eredivisie, Liga Portugal, Ligue 1, Bundesliga, Süper Lig) có nền sticker trắng liền khối, các khoảng trống được nối lại'},
  {id:'v1.4l',label:'v.1.4l',date:'24/12/2026',note:'Nền mới khi vào trận: vòng màu mềm nở từ vòng tròn giữa sân, màu lấy từ palette, hạt nhẹ (thay vạch echo lúc đang đá; hết trận hoặc chọn lại thì nền cũ trở lại). Tab FX thêm mục Match background: Pace (mặc định 8 s) và gradient kéo được cho từng màu nền'},
+ {id:'v1.4m',label:'v.1.4m',date:'24/12/2026',note:'Nền vào trận, palette đen: gradient mới đen → xanh (47%) → hồng (75%) → trắng'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -1627,7 +1628,7 @@ void main(){
   WV.gl = gl; WV.cv = cv;
 })();
 /* gradient per background: stops at 0..1 of ring brightness; c = palette index (0 white, 1 black, 2 theme, 3 sec) or a hex */
-const WVG0 = [[{p:0, c:0}, {p:.5, c:2}, {p:.75, c:3}], [{p:0, c:1}, {p:.5, c:3}, {p:.75, c:2}, {p:1, c:0}], [{p:0, c:2}, {p:.5, c:3}, {p:1, c:0}], [{p:0, c:3}, {p:.5, c:2}, {p:1, c:0}]];
+const WVG0 = [[{p:0, c:0}, {p:.5, c:2}, {p:.75, c:3}], [{p:0, c:1}, {p:.466, c:2}, {p:.752, c:3}, {p:1, c:0}], [{p:0, c:2}, {p:.5, c:3}, {p:1, c:0}], [{p:0, c:3}, {p:.5, c:2}, {p:1, c:0}]];
 S.wvg = store.get('ef26_wvg', {});
 const wvStops = () => (S.wvg[P.roles.bg] || WVG0[P.roles.bg]).map(x => ({...x}));
 function wvDraw(){

@@ -256,5 +256,11 @@
   "label": "v.1.4l",
   "date": "24/12/2026",
   "note": "Nền mới khi vào trận: vòng màu mềm nở từ vòng tròn giữa sân, màu lấy từ palette, hạt nhẹ (thay vạch echo lúc đang đá; hết trận hoặc chọn lại thì nền cũ trở lại). Tab FX thêm mục Match background: Pace (mặc định 8 s) và gradient kéo được cho từng màu nền"
+ },
+ {
+  "id": "v1.4m",
+  "label": "v.1.4m",
+  "date": "24/12/2026",
+  "note": "Nền vào trận, palette đen: gradient mới đen → xanh (47%) → hồng (75%) → trắng"
  }
 ]
