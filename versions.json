@@ -250,5 +250,11 @@
   "label": "v.1.4k",
   "date": "02/12/2026",
   "note": "Bỏ toàn bộ viền/bóng trắng. Chỉ logo tối màu (Al Hilal, Juventus, Nottingham Forest, Tottenham, PSG, Everton, Lecce, Le Mans, Milan, Bournemouth, Inter, và logo giải Eredivisie, Liga Portugal, Ligue 1, Bundesliga, Süper Lig) có nền sticker trắng liền khối, các khoảng trống được nối lại"
+ },
+ {
+  "id": "v1.4l",
+  "label": "v.1.4l",
+  "date": "24/12/2026",
+  "note": "Nền mới khi vào trận: vòng màu mềm nở từ vòng tròn giữa sân, màu lấy từ palette, hạt nhẹ (thay vạch echo lúc đang đá; hết trận hoặc chọn lại thì nền cũ trở lại). Tab FX thêm mục Match background: Pace (mặc định 8 s) và gradient kéo được cho từng màu nền"
  }
 ]
