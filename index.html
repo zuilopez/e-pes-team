@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4m</title>
+<title>e-pes-team v.1.4n</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -73,9 +73,8 @@ body[data-port="1"][data-ph=match] .stage{top:var(--shy,0px);bottom:calc(var(--s
 .pitch{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:600px;container-type:inline-size;z-index:3}
 #echoW{position:absolute;inset:0;pointer-events:none;overflow:visible;clip-path:inset(0);transition:clip-path 5s cubic-bezier(.65,0,.25,1)}
 body[data-ph=match] #echoW{clip-path:inset(calc(var(--hh,100px)*-1) 0 0 0)}
-#echoSvg,#echoLit{position:absolute;inset:0;width:100%;height:100%;fill:none;overflow:visible}
+#echoSvg{position:absolute;inset:0;width:100%;height:100%;fill:none;overflow:visible}
 #echoSvg{stroke:var(--ink);stroke-width:1.5;opacity:.5}
-#echoLit{display:none}#echoLit circle{stroke-width:3;fill:none}
 .stem{position:absolute;left:50%;top:0;height:min(calc(var(--cy)*2),100%);width:1.5px;margin-left:-.75px;background:var(--ink);opacity:.35}
 .ring{position:absolute;left:50%;top:var(--cy);width:calc(45cqw + 3px);height:calc(45cqw + 3px);transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--ink) 42%,transparent)}
 body[data-port="1"] .bgl{z-index:4}
@@ -377,7 +376,7 @@ body.wv #echoW,body.wv #vig{opacity:0!important}
 <main id="main">
   <div class="stage" id="stage">
     <div id="stf" aria-label="min stars"><div class="trk"><i class="kb"></i><b class="lbl"></b></div></div>
-    <div id="echoW"><svg id="echoSvg" aria-hidden="true"></svg><svg id="echoLit" aria-hidden="true"><circle id="lit" cx="0" cy="0" r="0"/></svg></div>
+    <div id="echoW"><svg id="echoSvg" aria-hidden="true"></svg></div>
     <div class="bgl" id="bgL"></div><div class="bgl" id="bgR"></div>
     <div id="mv"></div>
     <div id="vig"></div>
@@ -422,10 +421,6 @@ body.wv #echoW,body.wv #vig{opacity:0!important}
     </div></div><div id="flist"></div></section></div></div>
   <div class="vp" data-s="e"><div class="vh" data-i="tEcho">FX</div><div class="pbody"><section data-s="e">
       <div class="fxg on" id="fxg-r"><button class="fxh" data-g="r"><span data-i="gRip">Ripple</span><small data-i="fxTip">click to collapse / expand</small></button><div class="fxb"><div class="in">
-      <h4 data-i="ec">Ripple colour</h4>
-      <div class="row" id="ecr"><button class="pill" data-v="theme" data-i="eTheme">Theme colour</button><button class="pill" data-v="sec" data-i="eSec">Secondary colour</button></div>
-      <h4><span data-i="pace">Pace</span><b id="pcv"></b></h4>
-      <input type="range" id="pace" min="1" max="60" step="1">
       <h4><span data-i="esp">Ring spacing</span><b id="espv"></b></h4>
       <input type="range" id="esp" min="30" max="300" step="5">
       </div></div></div>
@@ -466,7 +461,7 @@ body.wv #echoW,body.wv #vig{opacity:0!important}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4m</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4n</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -479,7 +474,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4m';
+const CUR = 'v1.4n';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -488,49 +483,13 @@ const VERSIONS = [
  {id:'v100',label:'v.1.0',date:'10/11/2026',note:'Bản chính thức đầu tiên — gom v.16–v.19e: nền trắng, Lv A–D, since, VAR 5 cột, chọn đội 2 cung, ripple, Previous matches ẩn/hiện, mobile'},
  {id:'v1.1',label:'v.1.1',date:'10/11/2026',note:'Random + gợi ý chọn đội vào trong vòng tròn tâm, 4 màu nền chọn nhanh phía trên Previous matches, tiêu đề PM bold'},
  {id:'v1.2',label:'v.1.2',date:'10/11/2026',note:'Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang'},
- {id:'v1.3c',label:'v.1.3c',date:'11/11/2026',note:'Bảng màu mặc định: nền đen (chữ tên trắng)'},
- {id:'v1.3d',label:'v.1.3d',date:'13/11/2026',note:'Random tối đa 3 cặp liền kề cùng kiểu (CLB–CLB / QG–QG / QG–CLB), bỏ Bayern, chỉ giữ đội ≥ 4 sao (overall TB 11 đá chính, efootballdb), hiện overall + sao trên tên'},
- {id:'v1.3e',label:'v.1.3e',date:'13/11/2026',note:'Ngưỡng lọc ≥ 3.5 sao (thêm lại các đội 3.5–4 sao), bỏ số overall chỉ hiện sao, sửa logo QG chồng lên sao/tên'},
- {id:'v1.3f',label:'v.1.3f',date:'13/11/2026',note:'Ký hiệu CLB/QG theo màu theme; layout trắng đổi chỗ màu chính và phụ'},
- {id:'v1.3g',label:'v.1.3g',date:'13/11/2026',note:'QG hiện quốc kỳ (bỏ logo liên đoàn), bỏ logo trên sao; giao diện xanh: since trắng; giao diện hồng: slogan xanh'},
- {id:'v1.3h',label:'v.1.3h',date:'13/11/2026',note:'Ngưỡng ≥ 3 sao; thêm 22 CLB (Süper Lig, Eredivisie, Bồ Đào Nha, Brasil, Argentina, AFC...) và 12 QG; hiện số đội dưới tên giải/khu vực; icon giải CLB x2'},
- {id:'v1.3i',label:'v.1.3i',date:'13/11/2026',note:'Số đội thu nhỏ ở góc trên phải tên (thêm cho Club/Nation), icon Club/Nation x2, trắng xuống cuối bảng màu, since 4/5, PM luôn hiện 3 trận, làm mờ khi vào trận x2'},
- {id:'v1.3j',label:'v.1.3j',date:'13/11/2026',note:'Số đội căn giữa dưới tên giải (nhỏ 2/3); xoay cung chọn đội tự hiện logo ở 2 vị trí (click chỉ để chọn); zoom blur logo chạy 35 → 100 khi vào trận và ngược lại'},
- {id:'v1.3k',label:'v.1.3k',date:'13/11/2026',note:'Sửa triệt để vạch mờ ở footer khi vào trận: vòng echo bị cắt đúng theo đáy sân (trước đây vùng cắt mở thêm 82px xuống footer)'},
- {id:'v1.3l',label:'v.1.3l',date:'13/11/2026',note:'Footer không còn nền sáng hơn đáy sân khi vào trận: lớp vignette không phủ xuống footer nữa (trước đây tạo đường biên mờ ngang)'},
- {id:'v1.3m',label:'v.1.3m',date:'13/11/2026',note:'Khung chữ T thành chữ H nằm ngang (thêm vạch ngang dưới khung); vào trận 2 vạch ngang co trước (5s), rồi vạch giữa sân co từ 2 đầu vào tâm, tổng 15s'},
- {id:'v1.3n',label:'v.1.3n',date:'13/11/2026',note:'Vạch ngang dưới đối xứng vạch trên qua tâm vòng tròn giữa sân (chữ PM hiện thì đè lên vạch)'},
- {id:'v1.3o',label:'v.1.3o',date:'13/11/2026',note:'Vạch giữa sân đối xứng tâm (từ vạch trên tới vạch dưới), 2 vạch ngang + vạch giữa rút vào bằng nhau; vạch dưới/vạch giữa đứt 1 khoảng khi gặp PM (PM là 1 khối), ngoài ra liền nét'},
- {id:'v1.3p',label:'v.1.3p',date:'13/11/2026',note:'Tên đội giảm 20%, cung logo trong dịch ra 10%; vạch echo đứt một khoảng khi gặp chữ/logo/PM (khoảng đứt = vật + 1/4 chiều rộng mỗi bên)'},
- {id:'v1.3q',label:'v.1.3q',date:'13/11/2026',note:'Thêm chọn hiệu ứng ở tab FX: 1 gợn sóng (như cũ), 2 nhịp tim (echo dồn vào tâm rồi giãn, chu kỳ chỉnh bằng thanh kéo)'},
- {id:'v1.3r',label:'v.1.3r',date:'13/11/2026',note:'Layout dọc: vào trận các vòng sân xoay 90° từ vòng giữa lan ra ngoài; layout + nền sân dịch để vòng tròn giữa sân nằm đúng tâm màn hình (header/footer co giãn theo)'},
- {id:'v1.3s',label:'v.1.3s',date:'13/11/2026',note:'Bỏ FX 3; sửa lỗi trang tự trượt xuống (transition hàng grid chỉ còn áp dụng khi vào/ra trận ở layout dọc); ẩn vòng ripple vàng khi chưa chạy đồng hồ'},
- {id:'v1.3t',label:'v.1.3t',date:'13/11/2026',note:'Sửa: bỏ đổi chiều cao header ở layout dọc (tiêu đề không tụt khỏi since, dịch sân bằng offset stage+footer); ripple liền nét như cũ; zoom blur lúc vào trận chỉnh được trong VAR (mức + thời gian), bớt tối ở mức cao'},
- {id:'v1.3u',label:'v.1.3u',date:'13/11/2026',note:'Footer/VAR không dịch khi dời sân ở layout dọc; Heartbeat đổi thành Beat: mỗi nhịp vòng zoom vào 1 lần rồi giãn ra, xong thì ripple nhảy 1 vòng; zoom blur nhẹ hơn khi chạy anim, chỉnh mức vào trận có hiệu lực ngay'},
- {id:'v1.3v',label:'v.1.3v',date:'13/11/2026',note:'PM đứng yên khi khung giữa dịch ở layout dọc (không đè lên VAR nữa); bỏ anim zoom blur khi vào trận, trả zoom blur về chỉnh bằng thanh kéo như cũ'},
- {id:'v1.3w',label:'v.1.3w',date:'17/11/2026',note:'Thanh kéo lọc sao ở mép ngoài cùng (rê chuột tới mới hiện, chỉnh xong tự ẩn): trên = 3 sao, dưới = 5 sao, kéo xuống bỏ dần đội yếu; mặc định ≥ 3.5 sao'},
- {id:'v1.3x',label:'v.1.3x',date:'17/11/2026',note:'Hiệu ứng echo về như ban đầu: chỉ còn ripple liền nét; bỏ tab chọn hiệu ứng, Beat, vòng echo xoay 90° và mã thừa của anim zoom blur; giữ nguyên việc dịch khung ở layout dọc'},
- {id:'v1.3y',label:'v.1.3y',date:'17/11/2026',note:'Thanh lọc sao xoay ngang, đặt giữa sân dưới PICK TEAMS, dài bằng chữ đó (trái = 3 sao, phải = 5 sao); vẫn rê chuột mới hiện, chỉnh xong tự ẩn'},
- {id:'v1.3z',label:'v.1.3z',date:'02/12/2026',note:'Thêm 4 font vào thư viện (Zalando Sans Expanded, Firjar, Xmind, Geomini); thư viện font xếp theo ngày ra mắt trên Google Fonts, mới nhất lên đầu'},
- {id:'v1.4a',label:'v.1.4a',date:'02/12/2026',note:'Tab FX gom thành 2 nhóm Ripple và Zoom blur bấm để mở/đóng; thêm công tắc Chuyển động cho Zoom blur (nhòe lên xuống liên tục tới mức Cường độ, chỉnh chu kỳ 1–10s, hiện ms mỗi khung)'},
- {id:'v1.4b',label:'v.1.4b',date:'02/12/2026',note:'Bỏ mục Matches shown ở tab Trận trước; lịch sử luôn hiện 3 trận'},
- {id:'v1.4c',label:'v.1.4c',date:'02/12/2026',note:'Thêm nút re-pick trong đồng hồ (dưới số, trên END MATCH): bấm để quay lại chọn đội, hai đội đang chọn được giữ nguyên'},
- {id:'v1.4d',label:'v.1.4d',date:'02/12/2026',note:'Bỏ hẳn việc vòng echo bị ngắt quãng khi gặp chữ/logo/PM; thay bằng làm vạch echo nền tối đi 50%'},
- {id:'v1.4e',label:'v.1.4e',date:'02/12/2026',note:'Layout dọc: hiện lại cột chỉnh font (độ đậm/cỡ/giãn chữ, chọn đối tượng, typeface), thu/mở được như FX. FX: mặc định mở cả hai nhóm, bấm tiêu đề để thu/mở độc lập, bỏ dấu +, hover hiện gợi ý nhỏ'},
- {id:'v1.4f',label:'v.1.4f',date:'02/12/2026',note:'Crest độ phân giải cao 512px cho 99 đội (nguồn football-logos.cc, có ghi nguồn trong FX). Hiệu ứng pick mới (logo đội chạy theo khi cuộn, lùi ra hiện emblem giải/khu vực, mũi tên xoay theo: lùi hướng ra, tiến hướng vào): đổi lớp có chuyển cấp (lùi, cuộn, tiến), cuộn có motion blur, vòng trong/ngoài bị đẩy đàn hồi theo quán tính. FX: thêm nhóm Pick animation chỉnh nhịp (mặc định 5.5 s)'},
- {id:'v1.4g',label:'v.1.4g',date:'02/12/2026',note:'Crest hi-res thêm Deportivo Alavés, Club América, Al Sadd (tổng 102 đội) và logo 12 giải (Premier League, Serie A, La Liga, Ligue 1, Bundesliga, Süper Lig, Eredivisie, Liga Portugal, Brasileirão, Liga Argentina, Liga MX, AFC Champions League Elite), nền trong suốt. Logo đội và logo giải có drop-shadow trắng nên đọc được trên mọi nền'},
- {id:'v1.4h',label:'v.1.4h',date:'02/12/2026',note:'Zoom blur: Motion bật mặc định (ô tick để tắt/bật, nhớ lại lần sau). Amount và Convergence cùng chạy từ 0 lên mức trên thanh trượt rồi về 0, chu kỳ mặc định 30 s (chỉnh 1–30 s). Tạm dừng khi đang pick/trận, tự chạy lại khi về màn chờ; thu gọn nhóm FX không còn tắt Motion'},
- {id:'v1.4i',label:'v.1.4i',date:'02/12/2026',note:'Cung chọn giải chỉ hiện tên giải, bỏ ảnh logo giải (logo giải vẫn hiện lớn khi lùi ra). Logo nhỏ hai bên sân: tắt glow mờ, thay bằng viền trắng dày kiểu sticker'},
- {id:'v1.4j',label:'v.1.4j',date:'02/12/2026',note:'Logo nhỏ hai bên sân: bỏ viền sticker, dùng drop-shadow trắng để tách logo tối màu khỏi nền đen (glow màu vẫn tắt)'},
- {id:'v1.4k',label:'v.1.4k',date:'02/12/2026',note:'Bỏ toàn bộ viền/bóng trắng. Chỉ logo tối màu (Al Hilal, Juventus, Nottingham Forest, Tottenham, PSG, Everton, Lecce, Le Mans, Milan, Bournemouth, Inter, và logo giải Eredivisie, Liga Portugal, Ligue 1, Bundesliga, Süper Lig) có nền sticker trắng liền khối, các khoảng trống được nối lại'},
- {id:'v1.4l',label:'v.1.4l',date:'24/12/2026',note:'Nền mới khi vào trận: vòng màu mềm nở từ vòng tròn giữa sân, màu lấy từ palette, hạt nhẹ (thay vạch echo lúc đang đá; hết trận hoặc chọn lại thì nền cũ trở lại). Tab FX thêm mục Match background: Pace (mặc định 8 s) và gradient kéo được cho từng màu nền'},
- {id:'v1.4m',label:'v.1.4m',date:'24/12/2026',note:'Nền vào trận, palette đen: gradient mới đen → xanh (47%) → hồng (75%) → trắng'},
+ {id:'v1.4n',label:'v.1.4n',date:'24/12/2026',note:'Nền mới khi vào trận: vòng màu mềm nở từ vòng tròn giữa sân (Pace 8 s, gradient theo palette, chỉnh ở FX > Match background). FX: bỏ màu và tốc độ của Ripple cùng vạch sáng cũ. Danh sách bản chỉ giữ bản chữ cái mới nhất'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* BAKED = the interface defaults for first-time visitors / other devices (filled from 'Copy settings') */
-const BAKED = {"ef10_fx": {"n": {"f": "Stack Sans Notch", "w": 900, "s": 102, "l": -5.5, "k": 0}, "s": {"f": "Rock Salt", "w": 400, "s": 114, "l": -9.5, "k": 0}, "c": {"f": "Akt", "w": 500, "s": 100, "l": 2, "k": 0}, "d": {"f": "Hubot Sans", "w": 500, "s": 100, "l": 2, "k": 0}}, "ef13_hl": "col", "ef18_nl": 2, "ef9_mins": 20, "ef11_pace": 10, "ef5_sub": "We are The Champions", "ef10_tl": 86, "ef14_es": 210, "ef7_hmax": 3, "ef10_ec": "theme"};
+const BAKED = {"ef10_fx": {"n": {"f": "Stack Sans Notch", "w": 900, "s": 102, "l": -5.5, "k": 0}, "s": {"f": "Rock Salt", "w": 400, "s": 114, "l": -9.5, "k": 0}, "c": {"f": "Akt", "w": 500, "s": 100, "l": 2, "k": 0}, "d": {"f": "Hubot Sans", "w": 500, "s": 100, "l": 2, "k": 0}}, "ef13_hl": "col", "ef18_nl": 2, "ef9_mins": 20, "ef5_sub": "We are The Champions", "ef10_tl": 86, "ef14_es": 210, "ef7_hmax": 3};
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? (k in BAKED ? BAKED[k] : d) : JSON.parse(v) }catch(e){ return (k in BAKED ? BAKED[k] : d) } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
@@ -551,8 +510,8 @@ function eff(){      // accent colours must never equal the background
 const saved = store.get('ef8_def', null);
 const P = {white:(saved && saved.white) || FACT.white, black:(saved && saved.black) || FACT.black, theme:(saved && saved.theme) || FACT.theme, sec:(saved && saved.sec) || FACT.sec, roles:Object.assign({}, (saved && saved.roles) || FACT.roles)};
 const T = {
- en:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'pick teams',spc:'space to play',tEcho:'FX',rep:'re-pick',gRip:'Ripple',zm:'Motion',zmp:'Motion period',gPick:'Pick animation',pkd:'Pace (full change)',gWv:'Match background',wvp:'Pace (one ring)',wvg:'Gradient (drag the stops)',wvd:'Remove stop',wvr:'Reset',tHist:'Previous matches',tPal:'Palette',esp:'Ring spacing',zf:'Zoom blur',fxTip:'click to collapse / expand',tAdj:'Weight · size · spacing',zfa:'Amount',zfc:'Sharp centre',wtone:'Darken white',zfv:'Convergence',zfo:'Opacity',spp:'space to pause',endm:'end match',newm:'new match',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · real club names',caps:'Slogan · in-game names · kick-off · VAR · history score',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · date/time · tabs · this panel · history title + date',fam:'Typeface',wt:'Weight',sz:'Size',ls:'Letter spacing',sh:'Tilt',hlh:'Header layout',hlr:'Side by side',hlc:'Stacked',green:'Green',pink:'Pink',slt:'Slogan text',tline:'T-line height',ec:'Ripple colour',pace:'Pace',h7:'Match time limit (minutes)',h8:'Score history',shuf:'shuffle',eTheme:'Theme colour',eSec:'Secondary colour',clr:'clear history',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLUBS',nations:'NATIONS',same:'Both sides cannot pick the same team',needScore:'Enter both scores',saved:'Score saved',none:'no matches yet',rand:'Random (one font per club)',gHand:'Script',gSans:'Grotesk',mode:'Mode',themeSec:'Theme · secondary colour',usedBy:'Colour used by',light:'White',dark:'Black',rBg:'Background',rName:'Page-name colour',rSub:'Slogan colour',save:'Save as default',reset:'Reset',theme:'Theme',sec:'Secondary'},
- vi:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'chọn đội',spc:'space để chơi',tEcho:'FX',rep:'chọn lại',gRip:'Ripple',zm:'Chuyển động',zmp:'Chu kỳ chuyển động',gPick:'Hiệu ứng pick',pkd:'Nhịp (một lần đổi đầy đủ)',gWv:'Nền vào trận',wvp:'Nhịp (một vòng)',wvg:'Gradient (kéo mốc màu)',wvd:'Bỏ mốc',wvr:'Về gốc',tHist:'Trận trước',tPal:'Bảng màu',esp:'Khoảng cách vòng',zf:'Zoom blur',fxTip:'bấm để thu gọn / mở',tAdj:'Độ đậm · cỡ · giãn chữ',zfa:'Cường độ',zfc:'Tâm nét',wtone:'Làm tối nền trắng',zfv:'Điểm tụ',zfo:'Độ mờ',spp:'space để dừng',endm:'kết thúc trận',newm:'trận mới',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · tên thật CLB',caps:'Khẩu hiệu · tên fake · kick-off · VAR · tỉ số lịch sử',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · ngày giờ · tab · bảng VAR này · tiêu đề + ngày lịch sử',fam:'Typeface',wt:'Độ đậm',sz:'Kích thước',ls:'Giãn chữ',sh:'Xoay (tilt)',hlh:'Bố cục header',hlr:'Ngang trái – phải',hlc:'Dọc trên – dưới',green:'Green',pink:'Pink',slt:'Dòng khẩu hiệu',tline:'Độ cao vạch T',ec:'Màu loang',pace:'Tốc độ',h7:'Giới hạn thời gian trận (phút)',h8:'Lịch sử tỉ số',shuf:'shuffle',eTheme:'Màu theme',eSec:'Màu phụ',clr:'xoá lịch sử',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLB',nations:'QUỐC GIA',same:'Hai bên không thể chọn cùng một đội',needScore:'Nhập tỉ số hai bên',saved:'Đã lưu tỉ số',none:'chưa có trận nào',rand:'Random (mỗi CLB một font)',gHand:'Script',gSans:'Grotesk',mode:'Chế độ',themeSec:'Màu theme · màu phụ',usedBy:'Mục dùng màu nào',light:'White',dark:'Black',rBg:'Nền',rName:'Màu pagename',rSub:'Màu khẩu hiệu',save:'Lưu làm mặc định',reset:'Reset',theme:'Theme',sec:'Phụ'}
+ en:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'pick teams',spc:'space to play',tEcho:'FX',rep:'re-pick',gRip:'Ripple',zm:'Motion',zmp:'Motion period',gPick:'Pick animation',pkd:'Pace (full change)',gWv:'Match background',wvp:'Pace (one ring)',wvg:'Gradient (drag the stops)',wvd:'Remove stop',wvr:'Reset',tHist:'Previous matches',tPal:'Palette',esp:'Ring spacing',zf:'Zoom blur',fxTip:'click to collapse / expand',tAdj:'Weight · size · spacing',zfa:'Amount',zfc:'Sharp centre',wtone:'Darken white',zfv:'Convergence',zfo:'Opacity',spp:'space to pause',endm:'end match',newm:'new match',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · real club names',caps:'Slogan · in-game names · kick-off · VAR · history score',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · date/time · tabs · this panel · history title + date',fam:'Typeface',wt:'Weight',sz:'Size',ls:'Letter spacing',sh:'Tilt',hlh:'Header layout',hlr:'Side by side',hlc:'Stacked',green:'Green',pink:'Pink',slt:'Slogan text',tline:'T-line height',h7:'Match time limit (minutes)',h8:'Score history',shuf:'shuffle',clr:'clear history',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLUBS',nations:'NATIONS',same:'Both sides cannot pick the same team',needScore:'Enter both scores',saved:'Score saved',none:'no matches yet',rand:'Random (one font per club)',gHand:'Script',gSans:'Grotesk',mode:'Mode',themeSec:'Theme · secondary colour',usedBy:'Colour used by',light:'White',dark:'Black',rBg:'Background',rName:'Page-name colour',rSub:'Slogan colour',save:'Save as default',reset:'Reset',theme:'Theme',sec:'Secondary'},
+ vi:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'chọn đội',spc:'space để chơi',tEcho:'FX',rep:'chọn lại',gRip:'Ripple',zm:'Chuyển động',zmp:'Chu kỳ chuyển động',gPick:'Hiệu ứng pick',pkd:'Nhịp (một lần đổi đầy đủ)',gWv:'Nền vào trận',wvp:'Nhịp (một vòng)',wvg:'Gradient (kéo mốc màu)',wvd:'Bỏ mốc',wvr:'Về gốc',tHist:'Trận trước',tPal:'Bảng màu',esp:'Khoảng cách vòng',zf:'Zoom blur',fxTip:'bấm để thu gọn / mở',tAdj:'Độ đậm · cỡ · giãn chữ',zfa:'Cường độ',zfc:'Tâm nét',wtone:'Làm tối nền trắng',zfv:'Điểm tụ',zfo:'Độ mờ',spp:'space để dừng',endm:'kết thúc trận',newm:'trận mới',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · tên thật CLB',caps:'Khẩu hiệu · tên fake · kick-off · VAR · tỉ số lịch sử',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · ngày giờ · tab · bảng VAR này · tiêu đề + ngày lịch sử',fam:'Typeface',wt:'Độ đậm',sz:'Kích thước',ls:'Giãn chữ',sh:'Xoay (tilt)',hlh:'Bố cục header',hlr:'Ngang trái – phải',hlc:'Dọc trên – dưới',green:'Green',pink:'Pink',slt:'Dòng khẩu hiệu',tline:'Độ cao vạch T',h7:'Giới hạn thời gian trận (phút)',h8:'Lịch sử tỉ số',shuf:'shuffle',clr:'xoá lịch sử',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLB',nations:'QUỐC GIA',same:'Hai bên không thể chọn cùng một đội',needScore:'Nhập tỉ số hai bên',saved:'Đã lưu tỉ số',none:'chưa có trận nào',rand:'Random (mỗi CLB một font)',gHand:'Script',gSans:'Grotesk',mode:'Chế độ',themeSec:'Màu theme · màu phụ',usedBy:'Mục dùng màu nào',light:'White',dark:'Black',rBg:'Nền',rName:'Màu pagename',rSub:'Màu khẩu hiệu',save:'Lưu làm mặc định',reset:'Reset',theme:'Theme',sec:'Phụ'}
 };
 let LANG = store.get('ef9_lang', 'en'); if (!T[LANG]) LANG = 'en';
 const t = k => T[LANG][k];
@@ -566,7 +525,7 @@ const S = {
   fx: {n:Object.assign({}, FXD.n, fx0.n), s:Object.assign({}, FXD.s, fx0.s), c:Object.assign({}, FXD.c, fx0.c), d:Object.assign({}, FXD.d, fx0.d)}, tgt:'n',
   seed: store.get('ef5_seed', 1), sub: store.get('ef5_sub', 'Champion of NTF'),
   hist: store.get('ef5_hist', []), zf: Object.assign({t:'zoom', a:35, c:55, v:60, o:85}, store.get('ef20_zf', {})), wd: 0, hmax: 3, mins: store.get('ef9_mins', 10),
-  stars: store.get('ef22_stars', 3.5), zmp: store.get('ef25_zmp', 30), zmon: store.get('ef25_zmon', true), pkp: store.get('ef24_pkp', 5.5), ec: store.get('ef10_ec', 'theme'), es: store.get('ef14_es', 210), pace: store.get('ef11_pace', 3), tl: store.get('ef10_tl', 86), nl: store.get('ef18_nl', 2),
+  stars: store.get('ef22_stars', 3.5), zmp: store.get('ef25_zmp', 30), zmon: store.get('ef25_zmon', true), pkp: store.get('ef24_pkp', 5.5), es: store.get('ef14_es', 210), tl: store.get('ef10_tl', 86), nl: store.get('ef18_nl', 2),
   hl: store.get('ef13_hl', 'row'), phase: 'idle', sa: '', sb: ''
 };
 if (!Array.isArray(S.hist)) S.hist = [];
@@ -606,7 +565,7 @@ document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.pre){ usePre(b.dataset.pre) }
     else if (b.dataset.r){ P.roles[b.dataset.r] = +b.dataset.i; applyPal() }
-    else if (b.id === 'pcopy'){ const o = {}; for (const k of ['ef10_ec','ef10_fx','ef10_tl','ef11_pace','ef26_wvp','ef26_wvg','ef13_hl','ef14_es','ef20_zf','ef20_wd','ef18_nl','ef5_sub','ef5_font','ef7_hmax','ef9_fn','ef9_mins']) o[k] = store.get(k, null); o.ef8_def = {white:P.white, black:P.black, theme:P.theme, sec:P.sec, roles:P.roles}; const j = JSON.stringify(o); (navigator.clipboard ? navigator.clipboard.writeText(j) : Promise.reject()).then(() => { $('pp').querySelector('.ok').textContent = 'copied ✓' }).catch(() => { prompt('Copy:', j) }) }
+    else if (b.id === 'pcopy'){ const o = {}; for (const k of ['ef10_fx','ef10_tl','ef26_wvp','ef26_wvg','ef13_hl','ef14_es','ef20_zf','ef20_wd','ef18_nl','ef5_sub','ef5_font','ef7_hmax','ef9_fn','ef9_mins']) o[k] = store.get(k, null); o.ef8_def = {white:P.white, black:P.black, theme:P.theme, sec:P.sec, roles:P.roles}; const j = JSON.stringify(o); (navigator.clipboard ? navigator.clipboard.writeText(j) : Promise.reject()).then(() => { $('pp').querySelector('.ok').textContent = 'copied ✓' }).catch(() => { prompt('Copy:', j) }) }
     else if (b.id === 'psave'){ store.set('ef8_def', {white:P.white, black:P.black, theme:P.theme, sec:P.sec, roles:P.roles}); applyPal(); $('pp').querySelector('.ok').textContent = 'đã lưu ✓' }
     else if (b.id === 'preset'){ P.white = FACT.white; P.black = FACT.black; P.theme = FACT.theme; P.sec = FACT.sec; P.roles = Object.assign({}, FACT.roles); S.wd = 0; applyPal() }
   }
@@ -1129,29 +1088,15 @@ function buildEcho(lx, rw, cw, cy){
   const st = $('stage'), w = st.clientWidth, h = st.clientHeight; if (!w || !h) return;
   const cx = w / 2, rc = cw * .225, rmax = Math.hypot(Math.max(cx, w - cx), Math.max(cy + 140, h - cy + 100)), sp = Math.max(8, (S.esEff || S.es));
   const L = Math.max(1, rmax - rc), rs = []; for (let u = 0; u <= L + sp; u += sp) rs.push(rc + u);
-  const svg = $('echoSvg'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); $('echoLit').setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const svg = $('echoSvg'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   svg.innerHTML = rs.map(r => `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" stroke-opacity="${(.42 * Math.max(.12, 1 - (r - rc) / (rmax - rc + 1) * .9)).toFixed(3)}"/>`).join('');
-  const lit = $('lit'); lit.setAttribute('cx', cx); lit.setAttribute('cy', cy);
   ECHO = {w, h, cx, cy, rc, rs, args:[lx, rw, cw, cy]};
   $('echoW').style.webkitMaskImage = 'none'; $('echoW').style.maskImage = 'none';
   ECHO.circ = [...svg.children]; ECHO.nb = Math.floor(L / Math.max(8, S.esEff || S.es)) + 1;
-  echoDraw();
 }
 
 
 
-/* ripple: one lit ring that jumps ring to ring, one full outward pass takes "pace" seconds */
-const EA = {p:0, raf:0, last:0};
-function echoDraw(){
-  const c = $('lit'), n = ECHO.rs ? ECHO.rs.length : 0; if (!c || !n) return;
-  const i = Math.max(0, Math.min(n - 1, Math.floor(EA.p * n)));
-  c.setAttribute('r', ECHO.rs[i].toFixed(1));
-  c.style.opacity = Math.max(.15, 1 - .85 * i / n).toFixed(3); c.style.stroke = S.ec === 'sec' ? 'var(--sec)' : 'var(--theme)';
-}
-function echoFrame(now){
-  EA.p = Math.max(0, EA.p + Math.max(0, now - EA.last) / 1000 / S.pace); EA.last = now; if (EA.p >= 1) EA.p -= 1;
-  echoDraw(); EA.raf = requestAnimationFrame(echoFrame);
-}
 let ESG = 0;
 function esGrow(){      // after the match: ring spacing opens back up from where it got to (≥30px) to the setting over 5s
   const from = S.esEff || 30, t0 = performance.now(); cancelAnimationFrame(ESG);
@@ -1166,11 +1111,6 @@ function esShrink(){      // ring spacing closes in from the setting down to 30 
 }
 function echoSync(){
   esShrink();
-  const show = CLK.started && CLK.left > 0 && !CLK.ended;
-  $('echoLit').style.display = show ? 'block' : 'none';
-  if (CLK.run){ if (!EA.raf){ EA.last = performance.now(); EA.raf = requestAnimationFrame(echoFrame) } }
-  else if (EA.raf){ cancelAnimationFrame(EA.raf); EA.raf = 0 }
-  if (!show){ EA.p = 0; echoDraw() }
 }
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.k; if (k === 'sa' || k === 'sb'){ e.target.value = e.target.value.replace(/\D/g, '').slice(0, 2); S[k] = e.target.value } });
 document.addEventListener('keydown', e => { const k = e.target.dataset && e.target.dataset.k; if (!(k === 'sa' || k === 'sb') || S.phase !== 'match') return; if (e.key === 'Enter'){ k === 'sa' ? document.querySelector('.score input[data-k=sb]').focus() : endMatch() } else if (e.key === 'Escape'){ document.body.dataset.sc = ''; S.scoring = false; e.target.blur() } });
@@ -1301,8 +1241,8 @@ function applyLang(){
   renderHist();
 }
 $('lg').onclick = () => { LANG = LANG === 'en' ? 'vi' : 'en'; store.set('ef9_lang', LANG); applyLang() };
-$('subin').value = S.sub; $('mins').value = S.mins; $('pace').value = S.pace; $('pcv').textContent = S.pace + ' s'; $('esp').value = S.es; $('espv').textContent = S.es + ' px'; $('tlr').value = S.tl; $('tlv').textContent = S.tl + '%';
-rall(); pillSet('nlt', S.nl); pillSet('ecr', S.ec); $('zfa').value = S.zf.a; $('zfav').textContent = S.zf.a; $('zfc').value = S.zf.c; $('zfcv').textContent = S.zf.c; $('zfv').value = S.zf.v; $('zfvv').textContent = S.zf.v; $('zfo').value = S.zf.o; $('zfov').textContent = S.zf.o; pillSet('hlt', S.hl);
+$('subin').value = S.sub; $('mins').value = S.mins; $('esp').value = S.es; $('espv').textContent = S.es + ' px'; $('tlr').value = S.tl; $('tlv').textContent = S.tl + '%';
+rall(); pillSet('nlt', S.nl); $('zfa').value = S.zf.a; $('zfav').textContent = S.zf.a; $('zfc').value = S.zf.c; $('zfcv').textContent = S.zf.c; $('zfv').value = S.zf.v; $('zfvv').textContent = S.zf.v; $('zfo').value = S.zf.o; $('zfov').textContent = S.zf.o; pillSet('hlt', S.hl);
 $('nlt').onclick = e => { const b = e.target.closest('.pill'); if (!b) return; S.nl = +b.dataset.v; store.set('ef18_nl', S.nl); pillSet('nlt', S.nl); for (const k of ['L','R']) SD[k].rebuild() };
 $('hlt').onclick = e => { const b = e.target.closest('.pill'); if (!b) return; S.hl = b.dataset.v; store.set('ef13_hl', S.hl); pillSet('hlt', S.hl); fit() };
 applyLang();
@@ -1352,9 +1292,7 @@ document.querySelectorAll('.fxh').forEach(b => b.onclick = () => {
   const g = b.parentElement, open = !g.classList.contains('on');
   g.classList.toggle('on', open);
 });
-$('ecr').onclick = e => { const b = e.target.closest('.pill'); if (!b) return; S.ec = b.dataset.v; store.set('ef10_ec', S.ec); pillSet('ecr', S.ec); echoDraw() };
 $('esp').oninput = e => { S.es = S.esEff = +e.target.value; store.set('ef14_es', S.es); $('espv').textContent = S.es + ' px'; if (ECHO.args) buildEcho(...ECHO.args) };
-$('pace').oninput = e => { S.pace = +e.target.value; store.set('ef11_pace', S.pace); $('pcv').textContent = S.pace + ' s' };
 $('mins').oninput = e => { const v = Math.max(1, Math.min(120, Math.round(+e.target.value) || 10)); S.mins = v; store.set('ef9_mins', v) };
 $('hl').addEventListener('click', e => { const b = e.target.closest('.hx'); if (!b) return; S.hist.splice(+b.dataset.k, 1); persist(); renderHist() });
 function editScore(el){
