@@ -42,9 +42,9 @@
   "note": "Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang"
  },
  {
-  "id": "v1.4q",
-  "label": "v.1.4q",
+  "id": "v1.4r",
+  "label": "v.1.4r",
   "date": "24/12/2026",
-  "note": "Bấm End match: vòng màu co lại về tâm (ngược với lúc hiện ra) và tự tắt chế độ trắng đen. Nút tròn dưới VAR: chuyển riêng nền sang trắng đen. Bỏ theme hồng và trắng, còn đen và xanh"
+  "note": "Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh"
  }
 ]
