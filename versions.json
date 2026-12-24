@@ -42,9 +42,9 @@
   "note": "Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang"
  },
  {
-  "id": "v1.4x",
-  "label": "v.1.4x",
+  "id": "v1.4y",
+  "label": "v.1.4y",
   "date": "24/12/2026",
-  "note": "Vòng tròn giữa sân lúc vào trận: viền nét liền thay bằng dải sóng nhiệt, End match thì nét liền trở lại. Ver ngang: sóng qua logo và khoảng hở nền theo số mới, pace nền riêng cho từng layout (ngang 7.5 s). Vào trận: sóng mở trong 9 s, vạch giữa và slogan xong ở giây thứ 6, các phần mờ đi còn lại 3 s. Ver dọc: chữ HOME/AWAY bỏ khung nền. Nút re-pick đổi thành icon mũi tên quay lại, cùng màu với tam giác play. Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh"
+  "note": "Bỏ khung tối sau bảng tỉ số lúc trong trận, thay bằng bóng tối ôm chữ. Vòng tròn giữa sân lúc vào trận: viền nét liền thay bằng dải sóng nhiệt, End match thì nét liền trở lại. Ver ngang: sóng qua logo và khoảng hở nền theo số mới, pace nền riêng cho từng layout (ngang 4.5 s). Vào trận: sóng mở trong 9 s, vạch giữa và slogan xong ở giây thứ 6, các phần mờ đi còn lại 3 s. Ver dọc: chữ HOME/AWAY bỏ khung nền. Nút re-pick đổi thành icon mũi tên quay lại, cùng màu với tam giác play. Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh"
  }
 ]
