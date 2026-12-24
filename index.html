@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4t</title>
+<title>e-pes-team v.1.4u</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -159,7 +159,7 @@ body[data-face=ko] #rnd:hover::after,body[data-face=ko] #rnd:focus-visible::afte
 #hist .h .a,#hist .h .b{font-family:var(--fN);font-weight:500;white-space:nowrap;min-width:0;text-align:center;grid-row:1 / span 2;align-self:center}
 #hist .h .a{grid-column:1}#hist .h .b{grid-column:3}#hist .h .a i,#hist .h .b i{font-style:normal;display:inline-block}
 #hist .h .s{grid-column:2;grid-row:1;font-family:var(--hw);font-weight:var(--wS);text-align:center;white-space:nowrap;color:var(--sec);display:grid;justify-items:center;align-items:center;pointer-events:auto}
-#hist .h .s>b{grid-area:1/1;font:inherit;transition:opacity .15s}#hist .h .s .st{opacity:0;color:var(--ink)}
+#hist .h .s>b{grid-area:1/1;font:inherit;font-size:calc(1em*var(--sHs,1));line-height:1;transition:opacity .15s}#hist .h .s .st{opacity:0;color:var(--ink)}
 #hist .h .s.u{cursor:pointer}#hist .h .s.u .sc{opacity:.55}#hist .h .s.u:hover .sc{opacity:0}#hist .h .s.u:hover .st{opacity:1}
 #hist .h small{margin-top:.55em;grid-column:2;grid-row:2;text-align:center;font-family:var(--fD);font-weight:var(--wD);font-size:calc(.497em*var(--sD));font-weight:100;letter-spacing:var(--lsD);transform:rotate(calc(var(--kD)*-1deg));white-space:nowrap;line-height:1;color:color-mix(in srgb,var(--ink) 66%,transparent)}
 #hist .hr{position:relative;flex:none;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;will-change:transform,opacity}
@@ -472,7 +472,7 @@ body:not([data-ph=match]) #bw,body[data-sc="1"] #bw{opacity:0!important;pointer-
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4t</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4u</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <button id="bw" aria-pressed="false" title="Black &amp; white" aria-label="Black &amp; white background"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z" fill-rule="evenodd"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
@@ -486,7 +486,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4t';
+const CUR = 'v1.4u';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -495,7 +495,7 @@ const VERSIONS = [
  {id:'v100',label:'v.1.0',date:'10/11/2026',note:'Bản chính thức đầu tiên — gom v.16–v.19e: nền trắng, Lv A–D, since, VAR 5 cột, chọn đội 2 cung, ripple, Previous matches ẩn/hiện, mobile'},
  {id:'v1.1',label:'v.1.1',date:'10/11/2026',note:'Random + gợi ý chọn đội vào trong vòng tròn tâm, 4 màu nền chọn nhanh phía trên Previous matches, tiêu đề PM bold'},
  {id:'v1.2',label:'v.1.2',date:'10/11/2026',note:'Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang'},
- {id:'v1.4t',label:'v.1.4t',date:'24/12/2026',note:'Vào trận nhanh hơn: chuyển động ngắn xong trong 3 s, vạch giữa và slogan xong ở giây thứ 5. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
+ {id:'v1.4u',label:'v.1.4u',date:'24/12/2026',note:'Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Vào trận nhanh hơn: chuyển động ngắn xong trong 3 s, vạch giữa và slogan xong ở giây thứ 5. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -634,9 +634,10 @@ const SANS = ['Inter','Familjen Grotesk','Archivo','Space Grotesk','Bebas Neue',
 const stackOf = n => FONTS.includes(n) ? `'${n}',cursive` : `'${n}','Helvetica Neue',Arial,sans-serif`;
 function applyFonts(){
   const r = document.documentElement.style, n = S.fx.n, s = S.fx.s, c = S.fx.c;
-  r.setProperty('--fC', stackOf(c.f)); r.setProperty('--wC', fwClamp(c.f, c.w)); r.setProperty('--sC', c.s / 100); r.setProperty('--lsC', (c.l / 100) + 'em'); r.setProperty('--kC', c.k);
+  r.setProperty('--fC', stackOf(c.f)); r.setProperty('--wC', fwClamp(c.f, c.w)); r.setProperty('--sC', c.s / 100); r.setProperty('--lsC', (c.l / 100) + 'em'); r.setProperty('--kC', c.k); requestAnimationFrame(() => clkFit());
   { const d = S.fx.d; r.setProperty('--fD', stackOf(d.f)); r.setProperty('--wD', fwClamp(d.f, d.w)); r.setProperty('--sD', d.s / 100); r.setProperty('--lsD', (d.l / 100) + 'em'); r.setProperty('--kD', d.k) }
   r.setProperty('--fN', stackOf(n.f)); r.setProperty('--wN', fwClamp(n.f, n.w));
+  r.setProperty('--sHs', s.s / 114);      // history score: 114% (the factory Lv B size) = its normal size
   r.setProperty('--hw', stackOf(s.f === 'random' ? 'Nothing You Could Do' : s.f)); r.setProperty('--wS', fwClamp(s.f === 'random' ? 'Nothing You Could Do' : s.f, s.w));
 }
 
@@ -1134,13 +1135,18 @@ const pad2 = n => String(n).padStart(2, '0');
 const CLK = {left: 600000, run: false, started: false, ended: false, last: 0, iv: 0};
 const IC_PLAY = '<svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg>', IC_PAUSE = '<svg viewBox="0 0 24 24"><path d="M5.5 3.5h4.5v17H5.5zM14 3.5h4.5v17H14z"/></svg>';
 const fmt = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return pad2(Math.floor(t / 60)) + ':' + pad2(t % 60) };
+function clkFit(){      // 100% = fills the circle nicely (86%); the Lv C size then scales from there, never wider than the circle
+  const k = $('clk'), d = $('clock').clientWidth; if (!d) return; k.style.fontSize = '15.6cqw'; const w = k.scrollWidth, f = parseFloat(getComputedStyle(k).fontSize); if (!w) return;
+  k.style.fontSize = f * Math.min(Math.min(1, d * .86 / w) * S.fx.c.s / 100, d * .97 / w) + 'px';
+}
+addEventListener('resize', () => requestAnimationFrame(clkFit)); document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => clkFit());
 function clkRender(){
   const c = $('clock'); $('clk').textContent = fmt(CLK.left);
   c.classList.toggle('run', CLK.run);
   c.classList.toggle('pause', CLK.started && !CLK.run && CLK.left > 0);
   c.classList.toggle('done', CLK.started && CLK.left <= 0);
   c.classList.toggle('ended', CLK.ended);
-  { const k = $('clk'); k.style.fontSize = ''; const w = k.scrollWidth, cap = c.clientWidth * .86; if (w > cap && w) k.style.fontSize = (parseFloat(getComputedStyle(k).fontSize) * cap / w) + 'px' }
+  clkFit();
   const ht = $('clkt'); ht.dataset.i = CLK.run ? 'spp' : 'spc'; ht.textContent = t(ht.dataset.i); $('clkico').innerHTML = CLK.run ? IC_PAUSE : IC_PLAY;
   const eb = $('endm'); eb.dataset.i = CLK.ended ? 'newm' : 'endm'; eb.textContent = t(eb.dataset.i);
   echoSync();
