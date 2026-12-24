@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4w</title>
+<title>e-pes-team v.1.4x</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -373,6 +373,9 @@ body.wv #echoW,body.wv #vig{opacity:0!important}
 body:not([data-ph=match]) #bw,body[data-sc="1"] #bw{opacity:0!important;pointer-events:none}
 #bw{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:flex;padding:3px 14px;color:var(--ink);opacity:.6;transition:opacity .15s}
 #bw svg{width:14px;height:14px;fill:currentColor;transition:transform .4s}#bw:hover,html.bw #bw{opacity:1}html.bw #bw svg{transform:rotate(180deg)}
+/* thermal rim: while the rings run, the centre circle has no line; a band of heat in the shader wraps it and the disc edge fades into it. The line is back at END MATCH / re-pick */
+@property --rim{syntax:'<number>';inherits:true;initial-value:0}
+.ring{--rim:0;transition:--rim 1s ease;border-color:color-mix(in srgb,var(--ink) calc(42%*(1 - var(--rim))),transparent);-webkit-mask-image:radial-gradient(closest-side,#000 calc(100% - 26%*var(--rim)),rgb(0 0 0/calc(1 - var(--rim))) 100%);mask-image:radial-gradient(closest-side,#000 calc(100% - 26%*var(--rim)),rgb(0 0 0/calc(1 - var(--rim))) 100%)}body.rim .ring{--rim:1;transition:--rim 3s ease .5s}
 /* symbols react to the rings */
 #symcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:none}body.symfx #symcv{display:block}body.symfx .bgl .zc,body.symfx .side .pl{opacity:0!important}
 </style>
@@ -473,7 +476,7 @@ body:not([data-ph=match]) #bw,body[data-sc="1"] #bw{opacity:0!important;pointer-
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4w</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4x</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <button id="bw" aria-pressed="false" title="Black &amp; white" aria-label="Black &amp; white background"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z" fill-rule="evenodd"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
@@ -487,7 +490,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4w';
+const CUR = 'v1.4x';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -496,7 +499,7 @@ const VERSIONS = [
  {id:'v100',label:'v.1.0',date:'10/11/2026',note:'Bản chính thức đầu tiên — gom v.16–v.19e: nền trắng, Lv A–D, since, VAR 5 cột, chọn đội 2 cung, ripple, Previous matches ẩn/hiện, mobile'},
  {id:'v1.1',label:'v.1.1',date:'10/11/2026',note:'Random + gợi ý chọn đội vào trong vòng tròn tâm, 4 màu nền chọn nhanh phía trên Previous matches, tiêu đề PM bold'},
  {id:'v1.2',label:'v.1.2',date:'10/11/2026',note:'Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang'},
- {id:'v1.4w',label:'v.1.4w',date:'24/12/2026',note:'Ver ngang: sóng qua logo và khoảng hở nền theo số mới, pace nền riêng cho từng layout (ngang 7.5 s). Vào trận: sóng mở trong 9 s, vạch giữa và slogan xong ở giây thứ 6, các phần mờ đi còn lại 3 s. Ver dọc: chữ HOME/AWAY bỏ khung nền. Nút re-pick đổi thành icon mũi tên quay lại, cùng màu với tam giác play. Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
+ {id:'v1.4x',label:'v.1.4x',date:'24/12/2026',note:'Vòng tròn giữa sân lúc vào trận: viền nét liền thay bằng dải sóng nhiệt, End match thì nét liền trở lại. Ver ngang: sóng qua logo và khoảng hở nền theo số mới, pace nền riêng cho từng layout (ngang 7.5 s). Vào trận: sóng mở trong 9 s, vạch giữa và slogan xong ở giây thứ 6, các phần mờ đi còn lại 3 s. Ver dọc: chữ HOME/AWAY bỏ khung nền. Nút re-pick đổi thành icon mũi tên quay lại, cùng màu với tam giác play. Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -1555,13 +1558,16 @@ function gradLut(stops, cols){
 }
 /* ---------- match background: colour rings (soft rings + side masks + 5-tone palette ramp + moving grain) ---------- */
 S.wvp = Object.assign({land:7.5, port:Math.max(3, Math.min(9, store.get('ef28_wvp', 5)))}, store.get('ef29_wvp', {}));      // per layout: seconds for one ring to travel to the next ring's place (one seamless loop)
+S.rim = {land:{width:34, wobble:36, licks:4, light:80, speed:35}, port:{width:34, wobble:36, licks:4, light:80, speed:35}};      // thermal rim of the centre circle
 const WV = {gl:null, u:{}, ph:0, k:0, sp:1, raf:0, last:0};
 (() => {
   const cv = document.createElement('canvas'); cv.id = 'wv'; document.body.prepend(cv);
   const gl = cv.getContext('webgl', {alpha:true, premultipliedAlpha:false, antialias:false}); if (!gl) return;      // no WebGL: the old echo stays
   const FS = `precision highp float;
 uniform vec2 res,c;uniform float rc,ph,k,seed;uniform vec4 z[4];uniform float za[4];uniform vec4 cut[8];uniform float cn,fe;uniform sampler2D lut;
+uniform float rT,rA,rW,rG,rN,rL;                         // rim: time, on 0..1, width, wobble, number of licks, brightness
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 a=vec4(h(i.xy+i.z*17.3),h(i.xy+vec2(1.,0.)+i.z*17.3),h(i.xy+vec2(0.,1.)+i.z*17.3),h(i.xy+1.+i.z*17.3)),b=vec4(h(i.xy+(i.z+1.)*17.3),h(i.xy+vec2(1.,0.)+(i.z+1.)*17.3),h(i.xy+vec2(0.,1.)+(i.z+1.)*17.3),h(i.xy+1.+(i.z+1.)*17.3));vec4 m=mix(a,b,f.z);return mix(mix(m.x,m.y,f.x),mix(m.z,m.w,f.x),f.y);}
 float sg(float x){return 1./(1.+exp(-1.7*x));}
 float side(vec2 p,vec4 e){vec2 d=(p-e.xy)/e.zw;float l=length(d);float g=length(d/e.zw)/max(l,1e-4);return smoothstep(-fe*.5,fe*.5,(l-1.)/max(g,1e-5));}
 float qz(vec2 q,vec4 b,float f){vec2 d=max(abs(q-b.xy)-b.zw,0.);return 1.-smoothstep(0.,f,length(d));}
@@ -1574,6 +1580,15 @@ void main(){
   v=clamp(v,0.,1.);for(int i=0;i<8;i++)if(float(i)<cn)v*=side(p,cut[i]);
   v*=1.-smoothstep(0.,320.,r-150.-k*2600.);              // entrance: opens from the circle outwards
   for(int i=0;i<4;i++)v*=mix(1.,za[i],qz(px,z[i],res.y*.09));      // calmer behind text so it stays readable
+  if(rA>0.){
+    float R=rc*s,q=(length(p)-R)/R;vec2 a=p/max(length(p),1.);          // q: distance from the edge, in circle radii
+    float n1=vn(vec3(a*rN*.5+40.,rT)),n2=vn(vec3(a*rN+80.-q*1.5,rT*1.6+9.)),n3=vn(vec3(a*rN*.35+20.,rT*.6+30.));
+    float e=(n1*.65+n2*.35-.5)*rG,d=q-e,w=rW*(.55+.9*n3);               // the edge breathes in and out, thick in places and thin in others
+    float b=exp(-d*d/(d<0.?w*w*.22:w*w*1.7));                           // short fall inwards, long tail outwards
+    b*=mix(1.,.4,qz(px,z[2],res.y*.035));                               // thinner where the score list sits, so it stays readable
+    float t=smoothstep(-.3*rW-.02,.0,d);                                // rings never reach into the disc
+    v=mix(v,1.-(1.-v*t)*(1.-clamp(b*rL*(.55+.75*n2),0.,1.)),rA);
+  }
   v=clamp(v+(h(px*1.3+seed*3.1)-.5)*.05*step(.004,v),0.,1.);
   gl_FragColor=vec4(texture2D(lut,vec2((v*255.+.5)/256.,.5)).rgb,1.);
 }`;
@@ -1581,7 +1596,7 @@ void main(){
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr); gl.useProgram(pr); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  for (const n of ['res', 'c', 'rc', 'ph', 'k', 'seed', 'z', 'za', 'cut', 'cn', 'fe']) WV.u[n] = gl.getUniformLocation(pr, n);
+  for (const n of ['res', 'c', 'rc', 'ph', 'k', 'seed', 'z', 'za', 'cut', 'cn', 'fe', 'rT', 'rA', 'rW', 'rG', 'rN', 'rL']) WV.u[n] = gl.getUniformLocation(pr, n);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   WV.gl = gl; WV.cv = cv;
 })();
@@ -1608,6 +1623,8 @@ function wvDraw(){
   const ly = wvLay(), hw = w / 2 * 1920 / h, ks = S.wvc[ly] / 100, cs = WVC[ly].cuts.flatMap(c => [[1, 1], ...(c.mx ? [[-1, 1]] : []), ...(c.my ? [[1, -1]] : []), ...(c.mx && c.my ? [[-1, -1]] : [])].map(([a, b]) => [c.x * a * hw, c.y * b * 1920, c.rx * ks * hw, c.ry * ks * 1920])).slice(0, 8);
   const ca = new Float32Array(32); ca.set(cs.flat()); gl.uniform4fv(u.cut, ca); gl.uniform1f(u.cn, cs.length); gl.uniform1f(u.fe, WVC[ly].fe);
   gl.uniform4fv(u.z, zv); gl.uniform1fv(u.za, za);
+  const q = S.rim[wvLay()], now = performance.now(), rt = Math.min(.1, (now - (WV.rl || now)) / 1000); WV.rl = now; WV.rt = ((WV.rt || 0) + rt * q.speed / 100 * 1.6 * WV.sp) % 900;
+  gl.uniform1f(u.rT, WV.rt); gl.uniform1f(u.rA, parseFloat(getComputedStyle(document.querySelector('.ring')).getPropertyValue('--rim')) || 0); gl.uniform1f(u.rW, q.width / 200); gl.uniform1f(u.rG, q.wobble / 160); gl.uniform1f(u.rN, q.licks); gl.uniform1f(u.rL, q.light / 100);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, WV.lut = wvGrey(gradLut(wvStops(), cols()))); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 /* WV.F = how far out the rings show, from the circle. Kick-off: opens outwards. END MATCH (or re-pick): runs back into the circle and the rings are pulled in with it */
@@ -1616,6 +1633,7 @@ function wvReach(){ const b = document.querySelector('.ring').getBoundingClientR
 function wvStep(now){
   const dt = Math.min(.1, (now - WV.last) / 1000), on = document.body.dataset.ph === 'match' && !S.scoring; WV.last = now;
   if (on !== WV.on){ const F = WV.F == null ? -320 : WV.F; WV.on = on; WV.R = on ? wvReach() + 60 : Math.max(200, wvReach()); WV.k = wvInv((F + 320) / (WV.R + 320)); WV.T = on && WV.keep == null ? 9 : on || document.body.dataset.ph !== 'idle' ? 3 : 1.2; if (on){ wvBw(WV.keep == null ? true : WV.keep); if (F <= -300) WV.bw = WV.bwOn ? 1 : 0 } else { WV.keep = document.body.dataset.ph === 'match' ? WV.bwOn : null; wvBw(false) } }      // black & white is on at every kick-off and goes off at END MATCH; cancelling the score brings back what it was
+  document.body.classList.toggle('rim', on && S.rimOn !== false);
   WV.k = Math.max(0, Math.min(1, WV.k + (on ? dt : -dt) / WV.T)); const F0 = WV.F == null ? -320 : WV.F; WV.F = on && WV.k === 1 ? 2600 : -320 + wvEase(WV.k) * (WV.R + 320);
   WV.sp += ((CLK.started && !CLK.run ? 0 : 1) - WV.sp) * Math.min(1, dt * 4);      // clock paused: the rings glide to a stop, like the old ripple
   WV.bw = Math.max(0, Math.min(1, (WV.bw || 0) + (WV.bwOn && on ? dt : -dt) / .6));
