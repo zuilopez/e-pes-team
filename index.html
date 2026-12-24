@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4r</title>
+<title>e-pes-team v.1.4s</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -449,7 +449,7 @@ body:not([data-ph=match]) #bw,body[data-sc="1"] #bw{opacity:0!important;pointer-
       </div></div></div>
       <div class="fxg on" id="fxg-m"><button class="fxh" data-g="m"><span data-i="gWv">Match background</span><small data-i="fxTip">click to collapse / expand</small></button><div class="fxb"><div class="in">
       <h4><span data-i="wvp">Pace (one ring)</span><b id="wvpv"></b></h4>
-      <input type="range" id="wvp" min="1" max="16" step=".5">
+      <input type="range" id="wvp" min="3" max="9" step=".1">
       <h4><span data-i="wvc">Cut size</span><b id="wvcv"></b></h4>
       <input type="range" id="wvc" min="30" max="160" step="1">
       <h4 data-i="wvg">Gradient (drag the stops)</h4>
@@ -469,7 +469,7 @@ body:not([data-ph=match]) #bw,body[data-sc="1"] #bw{opacity:0!important;pointer-
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4r</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4s</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <button id="bw" aria-pressed="false" title="Black &amp; white" aria-label="Black &amp; white background"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z" fill-rule="evenodd"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
@@ -483,7 +483,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4r';
+const CUR = 'v1.4s';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -492,7 +492,7 @@ const VERSIONS = [
  {id:'v100',label:'v.1.0',date:'10/11/2026',note:'Bản chính thức đầu tiên — gom v.16–v.19e: nền trắng, Lv A–D, since, VAR 5 cột, chọn đội 2 cung, ripple, Previous matches ẩn/hiện, mobile'},
  {id:'v1.1',label:'v.1.1',date:'10/11/2026',note:'Random + gợi ý chọn đội vào trong vòng tròn tâm, 4 màu nền chọn nhanh phía trên Previous matches, tiêu đề PM bold'},
  {id:'v1.2',label:'v.1.2',date:'10/11/2026',note:'Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang'},
- {id:'v1.4r',label:'v.1.4r',date:'24/12/2026',note:'Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
+ {id:'v1.4s',label:'v.1.4s',date:'24/12/2026',note:'Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -1544,7 +1544,7 @@ function gradLut(stops, cols){
   return d;
 }
 /* ---------- match background: colour rings (soft rings + side masks + 5-tone palette ramp + moving grain) ---------- */
-S.wvp = store.get('ef28_wvp', 5);      // seconds for one ring to travel to the next ring's place (one seamless loop)
+S.wvp = Math.max(3, Math.min(9, store.get('ef28_wvp', 5)));      // seconds for one ring to travel to the next ring's place (one seamless loop)
 const WV = {gl:null, u:{}, ph:0, k:0, sp:1, raf:0, last:0};
 (() => {
   const cv = document.createElement('canvas'); cv.id = 'wv'; document.body.prepend(cv);
