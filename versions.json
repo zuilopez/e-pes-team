@@ -42,9 +42,9 @@
   "note": "Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang"
  },
  {
-  "id": "v1.4n",
-  "label": "v.1.4n",
+  "id": "v1.4o",
+  "label": "v.1.4o",
   "date": "24/12/2026",
-  "note": "Nền mới khi vào trận: vòng màu mềm nở từ vòng tròn giữa sân (Pace 8 s, gradient theo palette, chỉnh ở FX > Match background). FX: bỏ màu và tốc độ của Ripple cùng vạch sáng cũ. Danh sách bản chỉ giữ bản chữ cái mới nhất"
+  "note": "Nền vào trận: vết khoét mới do Luiz chỉnh, riêng cho layout ngang và dọc. FX > Match background thêm Cut size (mỗi layout nhớ một số). Nền vòng màu, Pace và gradient giữ nguyên từ v.1.4n"
  }
 ]

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4n</title>
+<title>e-pes-team v.1.4o</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -444,6 +444,8 @@ body.wv #echoW,body.wv #vig{opacity:0!important}
       <div class="fxg on" id="fxg-m"><button class="fxh" data-g="m"><span data-i="gWv">Match background</span><small data-i="fxTip">click to collapse / expand</small></button><div class="fxb"><div class="in">
       <h4><span data-i="wvp">Pace (one ring)</span><b id="wvpv"></b></h4>
       <input type="range" id="wvp" min="1" max="16" step=".5">
+      <h4><span data-i="wvc">Cut size</span><b id="wvcv"></b></h4>
+      <input type="range" id="wvc" min="30" max="160" step="1">
       <h4 data-i="wvg">Gradient (drag the stops)</h4>
       <div id="dgr"></div>
       </div></div></div>
@@ -461,7 +463,7 @@ body.wv #echoW,body.wv #vig{opacity:0!important}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4n</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4o</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
@@ -474,7 +476,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4n';
+const CUR = 'v1.4o';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -483,7 +485,7 @@ const VERSIONS = [
  {id:'v100',label:'v.1.0',date:'10/11/2026',note:'Bản chính thức đầu tiên — gom v.16–v.19e: nền trắng, Lv A–D, since, VAR 5 cột, chọn đội 2 cung, ripple, Previous matches ẩn/hiện, mobile'},
  {id:'v1.1',label:'v.1.1',date:'10/11/2026',note:'Random + gợi ý chọn đội vào trong vòng tròn tâm, 4 màu nền chọn nhanh phía trên Previous matches, tiêu đề PM bold'},
  {id:'v1.2',label:'v.1.2',date:'10/11/2026',note:'Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang'},
- {id:'v1.4n',label:'v.1.4n',date:'24/12/2026',note:'Nền mới khi vào trận: vòng màu mềm nở từ vòng tròn giữa sân (Pace 8 s, gradient theo palette, chỉnh ở FX > Match background). FX: bỏ màu và tốc độ của Ripple cùng vạch sáng cũ. Danh sách bản chỉ giữ bản chữ cái mới nhất'},
+ {id:'v1.4o',label:'v.1.4o',date:'24/12/2026',note:'Nền vào trận: vết khoét mới do Luiz chỉnh, riêng cho layout ngang và dọc. FX > Match background thêm Cut size (mỗi layout nhớ một số). Nền vòng màu, Pace và gradient giữ nguyên từ v.1.4n'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -510,8 +512,8 @@ function eff(){      // accent colours must never equal the background
 const saved = store.get('ef8_def', null);
 const P = {white:(saved && saved.white) || FACT.white, black:(saved && saved.black) || FACT.black, theme:(saved && saved.theme) || FACT.theme, sec:(saved && saved.sec) || FACT.sec, roles:Object.assign({}, (saved && saved.roles) || FACT.roles)};
 const T = {
- en:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'pick teams',spc:'space to play',tEcho:'FX',rep:'re-pick',gRip:'Ripple',zm:'Motion',zmp:'Motion period',gPick:'Pick animation',pkd:'Pace (full change)',gWv:'Match background',wvp:'Pace (one ring)',wvg:'Gradient (drag the stops)',wvd:'Remove stop',wvr:'Reset',tHist:'Previous matches',tPal:'Palette',esp:'Ring spacing',zf:'Zoom blur',fxTip:'click to collapse / expand',tAdj:'Weight · size · spacing',zfa:'Amount',zfc:'Sharp centre',wtone:'Darken white',zfv:'Convergence',zfo:'Opacity',spp:'space to pause',endm:'end match',newm:'new match',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · real club names',caps:'Slogan · in-game names · kick-off · VAR · history score',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · date/time · tabs · this panel · history title + date',fam:'Typeface',wt:'Weight',sz:'Size',ls:'Letter spacing',sh:'Tilt',hlh:'Header layout',hlr:'Side by side',hlc:'Stacked',green:'Green',pink:'Pink',slt:'Slogan text',tline:'T-line height',h7:'Match time limit (minutes)',h8:'Score history',shuf:'shuffle',clr:'clear history',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLUBS',nations:'NATIONS',same:'Both sides cannot pick the same team',needScore:'Enter both scores',saved:'Score saved',none:'no matches yet',rand:'Random (one font per club)',gHand:'Script',gSans:'Grotesk',mode:'Mode',themeSec:'Theme · secondary colour',usedBy:'Colour used by',light:'White',dark:'Black',rBg:'Background',rName:'Page-name colour',rSub:'Slogan colour',save:'Save as default',reset:'Reset',theme:'Theme',sec:'Secondary'},
- vi:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'chọn đội',spc:'space để chơi',tEcho:'FX',rep:'chọn lại',gRip:'Ripple',zm:'Chuyển động',zmp:'Chu kỳ chuyển động',gPick:'Hiệu ứng pick',pkd:'Nhịp (một lần đổi đầy đủ)',gWv:'Nền vào trận',wvp:'Nhịp (một vòng)',wvg:'Gradient (kéo mốc màu)',wvd:'Bỏ mốc',wvr:'Về gốc',tHist:'Trận trước',tPal:'Bảng màu',esp:'Khoảng cách vòng',zf:'Zoom blur',fxTip:'bấm để thu gọn / mở',tAdj:'Độ đậm · cỡ · giãn chữ',zfa:'Cường độ',zfc:'Tâm nét',wtone:'Làm tối nền trắng',zfv:'Điểm tụ',zfo:'Độ mờ',spp:'space để dừng',endm:'kết thúc trận',newm:'trận mới',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · tên thật CLB',caps:'Khẩu hiệu · tên fake · kick-off · VAR · tỉ số lịch sử',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · ngày giờ · tab · bảng VAR này · tiêu đề + ngày lịch sử',fam:'Typeface',wt:'Độ đậm',sz:'Kích thước',ls:'Giãn chữ',sh:'Xoay (tilt)',hlh:'Bố cục header',hlr:'Ngang trái – phải',hlc:'Dọc trên – dưới',green:'Green',pink:'Pink',slt:'Dòng khẩu hiệu',tline:'Độ cao vạch T',h7:'Giới hạn thời gian trận (phút)',h8:'Lịch sử tỉ số',shuf:'shuffle',clr:'xoá lịch sử',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLB',nations:'QUỐC GIA',same:'Hai bên không thể chọn cùng một đội',needScore:'Nhập tỉ số hai bên',saved:'Đã lưu tỉ số',none:'chưa có trận nào',rand:'Random (mỗi CLB một font)',gHand:'Script',gSans:'Grotesk',mode:'Chế độ',themeSec:'Màu theme · màu phụ',usedBy:'Mục dùng màu nào',light:'White',dark:'Black',rBg:'Nền',rName:'Màu pagename',rSub:'Màu khẩu hiệu',save:'Lưu làm mặc định',reset:'Reset',theme:'Theme',sec:'Phụ'}
+ en:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'pick teams',spc:'space to play',tEcho:'FX',rep:'re-pick',gRip:'Ripple',zm:'Motion',zmp:'Motion period',gPick:'Pick animation',pkd:'Pace (full change)',gWv:'Match background',wvp:'Pace (one ring)',wvc:'Cut size',wvg:'Gradient (drag the stops)',wvd:'Remove stop',wvr:'Reset',tHist:'Previous matches',tPal:'Palette',esp:'Ring spacing',zf:'Zoom blur',fxTip:'click to collapse / expand',tAdj:'Weight · size · spacing',zfa:'Amount',zfc:'Sharp centre',wtone:'Darken white',zfv:'Convergence',zfo:'Opacity',spp:'space to pause',endm:'end match',newm:'new match',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · real club names',caps:'Slogan · in-game names · kick-off · VAR · history score',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · date/time · tabs · this panel · history title + date',fam:'Typeface',wt:'Weight',sz:'Size',ls:'Letter spacing',sh:'Tilt',hlh:'Header layout',hlr:'Side by side',hlc:'Stacked',green:'Green',pink:'Pink',slt:'Slogan text',tline:'T-line height',h7:'Match time limit (minutes)',h8:'Score history',shuf:'shuffle',clr:'clear history',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLUBS',nations:'NATIONS',same:'Both sides cannot pick the same team',needScore:'Enter both scores',saved:'Score saved',none:'no matches yet',rand:'Random (one font per club)',gHand:'Script',gSans:'Grotesk',mode:'Mode',themeSec:'Theme · secondary colour',usedBy:'Colour used by',light:'White',dark:'Black',rBg:'Background',rName:'Page-name colour',rSub:'Slogan colour',save:'Save as default',reset:'Reset',theme:'Theme',sec:'Secondary'},
+ vi:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'chọn đội',spc:'space để chơi',tEcho:'FX',rep:'chọn lại',gRip:'Ripple',zm:'Chuyển động',zmp:'Chu kỳ chuyển động',gPick:'Hiệu ứng pick',pkd:'Nhịp (một lần đổi đầy đủ)',gWv:'Nền vào trận',wvp:'Nhịp (một vòng)',wvc:'Cỡ vết khoét',wvg:'Gradient (kéo mốc màu)',wvd:'Bỏ mốc',wvr:'Về gốc',tHist:'Trận trước',tPal:'Bảng màu',esp:'Khoảng cách vòng',zf:'Zoom blur',fxTip:'bấm để thu gọn / mở',tAdj:'Độ đậm · cỡ · giãn chữ',zfa:'Cường độ',zfc:'Tâm nét',wtone:'Làm tối nền trắng',zfv:'Điểm tụ',zfo:'Độ mờ',spp:'space để dừng',endm:'kết thúc trận',newm:'trận mới',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · tên thật CLB',caps:'Khẩu hiệu · tên fake · kick-off · VAR · tỉ số lịch sử',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · ngày giờ · tab · bảng VAR này · tiêu đề + ngày lịch sử',fam:'Typeface',wt:'Độ đậm',sz:'Kích thước',ls:'Giãn chữ',sh:'Xoay (tilt)',hlh:'Bố cục header',hlr:'Ngang trái – phải',hlc:'Dọc trên – dưới',green:'Green',pink:'Pink',slt:'Dòng khẩu hiệu',tline:'Độ cao vạch T',h7:'Giới hạn thời gian trận (phút)',h8:'Lịch sử tỉ số',shuf:'shuffle',clr:'xoá lịch sử',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLB',nations:'QUỐC GIA',same:'Hai bên không thể chọn cùng một đội',needScore:'Nhập tỉ số hai bên',saved:'Đã lưu tỉ số',none:'chưa có trận nào',rand:'Random (mỗi CLB một font)',gHand:'Script',gSans:'Grotesk',mode:'Chế độ',themeSec:'Màu theme · màu phụ',usedBy:'Mục dùng màu nào',light:'White',dark:'Black',rBg:'Nền',rName:'Màu pagename',rSub:'Màu khẩu hiệu',save:'Lưu làm mặc định',reset:'Reset',theme:'Theme',sec:'Phụ'}
 };
 let LANG = store.get('ef9_lang', 'en'); if (!T[LANG]) LANG = 'en';
 const t = k => T[LANG][k];
@@ -565,7 +567,7 @@ document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.pre){ usePre(b.dataset.pre) }
     else if (b.dataset.r){ P.roles[b.dataset.r] = +b.dataset.i; applyPal() }
-    else if (b.id === 'pcopy'){ const o = {}; for (const k of ['ef10_fx','ef10_tl','ef26_wvp','ef26_wvg','ef13_hl','ef14_es','ef20_zf','ef20_wd','ef18_nl','ef5_sub','ef5_font','ef7_hmax','ef9_fn','ef9_mins']) o[k] = store.get(k, null); o.ef8_def = {white:P.white, black:P.black, theme:P.theme, sec:P.sec, roles:P.roles}; const j = JSON.stringify(o); (navigator.clipboard ? navigator.clipboard.writeText(j) : Promise.reject()).then(() => { $('pp').querySelector('.ok').textContent = 'copied ✓' }).catch(() => { prompt('Copy:', j) }) }
+    else if (b.id === 'pcopy'){ const o = {}; for (const k of ['ef10_fx','ef10_tl','ef26_wvp','ef26_wvc','ef26_wvg','ef13_hl','ef14_es','ef20_zf','ef20_wd','ef18_nl','ef5_sub','ef5_font','ef7_hmax','ef9_fn','ef9_mins']) o[k] = store.get(k, null); o.ef8_def = {white:P.white, black:P.black, theme:P.theme, sec:P.sec, roles:P.roles}; const j = JSON.stringify(o); (navigator.clipboard ? navigator.clipboard.writeText(j) : Promise.reject()).then(() => { $('pp').querySelector('.ok').textContent = 'copied ✓' }).catch(() => { prompt('Copy:', j) }) }
     else if (b.id === 'psave'){ store.set('ef8_def', {white:P.white, black:P.black, theme:P.theme, sec:P.sec, roles:P.roles}); applyPal(); $('pp').querySelector('.ok').textContent = 'đã lưu ✓' }
     else if (b.id === 'preset'){ P.white = FACT.white; P.black = FACT.black; P.theme = FACT.theme; P.sec = FACT.sec; P.roles = Object.assign({}, FACT.roles); S.wd = 0; applyPal() }
   }
@@ -1540,10 +1542,10 @@ const WV = {gl:null, u:{}, ph:0, k:0, sp:1, raf:0, last:0};
   const cv = document.createElement('canvas'); cv.id = 'wv'; document.body.prepend(cv);
   const gl = cv.getContext('webgl', {alpha:true, premultipliedAlpha:false, antialias:false}); if (!gl) return;      // no WebGL: the old echo stays
   const FS = `precision highp float;
-uniform vec2 res,c;uniform float rc,ph,k,seed,hw;uniform vec4 z[4];uniform float za[4];uniform sampler2D lut;
+uniform vec2 res,c;uniform float rc,ph,k,seed;uniform vec4 z[4];uniform float za[4];uniform vec4 cut[8];uniform float cn,fe;uniform sampler2D lut;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float sg(float x){return 1./(1.+exp(-1.7*x));}
-float side(vec2 p,float cx){vec2 d=vec2((p.x-cx)/(hw*.926),p.y/800.);float l=length(d);float g=length(vec2(d.x/(hw*.926),d.y/800.))/max(l,1e-4);return smoothstep(-100.,100.,(l-1.)/max(g,1e-5));}
+float side(vec2 p,vec4 e){vec2 d=(p-e.xy)/e.zw;float l=length(d);float g=length(d/e.zw)/max(l,1e-4);return smoothstep(-fe*.5,fe*.5,(l-1.)/max(g,1e-5));}
 float qz(vec2 q,vec4 b,float f){vec2 d=max(abs(q-b.xy)-b.zw,0.);return 1.-smoothstep(0.,f,length(d));}
 void main(){
   vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
@@ -1551,7 +1553,7 @@ void main(){
   vec2 p=(px-c)*s;
   float r=length(p)-rc*s+150.,v=0.;
   for(int i=0;i<20;i++){float R=(float(i)+ph)*180.,w=R*.06;v+=sg((r-R+w)/28.)-sg((r-R-w)/28.);}
-  v=clamp(v,0.,1.)*side(p,-hw)*side(p,hw);
+  v=clamp(v,0.,1.);for(int i=0;i<8;i++)if(float(i)<cn)v*=side(p,cut[i]);
   v*=1.-smoothstep(0.,320.,r-150.-k*2600.);              // entrance: opens from the circle outwards
   for(int i=0;i<4;i++)v*=mix(1.,za[i],qz(px,z[i],res.y*.09));      // calmer behind text so it stays readable
   v=clamp(v+(h(px*1.3+seed*3.1)-.5)*.05*step(.004,v),0.,1.);
@@ -1561,21 +1563,27 @@ void main(){
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr); gl.useProgram(pr); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  for (const n of ['res', 'c', 'rc', 'ph', 'k', 'seed', 'hw', 'z', 'za']) WV.u[n] = gl.getUniformLocation(pr, n);
+  for (const n of ['res', 'c', 'rc', 'ph', 'k', 'seed', 'z', 'za', 'cut', 'cn', 'fe']) WV.u[n] = gl.getUniformLocation(pr, n);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   WV.gl = gl; WV.cv = cv;
 })();
 /* gradient per background: stops at 0..1 of ring brightness; c = palette index (0 white, 1 black, 2 theme, 3 sec) or a hex */
 const WVG0 = [[{p:0, c:0}, {p:.5, c:2}, {p:.75, c:3}], [{p:0, c:1}, {p:.466, c:2}, {p:.752, c:3}, {p:1, c:0}], [{p:0, c:2}, {p:.5, c:3}, {p:1, c:0}], [{p:0, c:3}, {p:.5, c:2}, {p:1, c:0}]];
 S.wvg = store.get('ef26_wvg', {});
+/* soft holes cut out of the rings, one set per layout. x, rx: of half the width; y, ry: of the height; from the centre circle. mx / my: mirrored left-right / top-bottom. fe: edge softness */
+const WVC = {land:{fe:200, cuts:[{x:1, y:0, rx:.859, ry:.512, mx:true, my:false}]}, port:{fe:410, cuts:[{x:1, y:0, rx:.79, ry:.258, mx:true, my:true}]}};
+S.wvc = Object.assign({land:100, port:98}, store.get('ef26_wvc', {}));      // size of all holes, %
+const wvLay = () => document.body.dataset.port === '1' ? 'port' : 'land';
 const wvStops = () => (S.wvg[P.roles.bg] || WVG0[P.roles.bg]).map(x => ({...x}));
 function wvDraw(){
   const {gl, u, cv} = WV, w = innerWidth, h = innerHeight; if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0, 0, w, h) }
   const r = document.querySelector('.ring').getBoundingClientRect();
-  gl.uniform2f(u.res, w, h); gl.uniform2f(u.c, r.left + r.width / 2, r.top + r.height / 2); gl.uniform1f(u.rc, r.width / 2); gl.uniform1f(u.hw, w / 2 * 1920 / h);
+  gl.uniform2f(u.res, w, h); gl.uniform2f(u.c, r.left + r.width / 2, r.top + r.height / 2); gl.uniform1f(u.rc, r.width / 2);
   gl.uniform1f(u.ph, WV.ph); gl.uniform1f(u.k, WV.k * WV.k * (3 - 2 * WV.k)); gl.uniform1f(u.seed, Math.floor(performance.now() / 33) % 97);
   const Z = [['t1', .4], ['since', .55], ['hist', .1], ['fsl', .3]], zv = [], za = [];
   Z.forEach(([id, a]) => { const e = $(id), f = id === 'fsl' && e.querySelectorAll('i'), b = f && f.length ? {left:f[0].getBoundingClientRect().left, right:f[f.length - 1].getBoundingClientRect().right, top:h - 58, bottom:h - 22} : e.getBoundingClientRect(); zv.push((b.left + b.right) / 2, (b.top + b.bottom) / 2, Math.max(0, (b.right - b.left) / 2), Math.max(0, (b.bottom - b.top) / 2)); za.push(a) });
+  const ly = wvLay(), hw = w / 2 * 1920 / h, ks = S.wvc[ly] / 100, cs = WVC[ly].cuts.flatMap(c => [[1, 1], ...(c.mx ? [[-1, 1]] : []), ...(c.my ? [[1, -1]] : []), ...(c.mx && c.my ? [[-1, -1]] : [])].map(([a, b]) => [c.x * a * hw, c.y * b * 1920, c.rx * ks * hw, c.ry * ks * 1920])).slice(0, 8);
+  const ca = new Float32Array(32); ca.set(cs.flat()); gl.uniform4fv(u.cut, ca); gl.uniform1f(u.cn, cs.length); gl.uniform1f(u.fe, WVC[ly].fe);
   gl.uniform4fv(u.z, zv); gl.uniform1fv(u.za, za);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, gradLut(wvStops(), cols())); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
@@ -1594,6 +1602,8 @@ if (WV.gl) WV.cv.style.display = 'none';
 new MutationObserver(wvSync).observe(document.body, {attributes:true, attributeFilter:['data-ph']}); wvSync();
 /* FX tab: pace + gradient of the match background */
 $('wvp').value = S.wvp; $('wvpv').textContent = S.wvp + ' s';
+const wvcShow = () => { const v = S.wvc[wvLay()]; $('wvc').value = v; $('wvcv').textContent = v + '%' };      // each layout keeps its own size
+$('wvc').oninput = e => { S.wvc[wvLay()] = +e.target.value; store.set('ef26_wvc', S.wvc); wvcShow() }; wvcShow(); new MutationObserver(wvcShow).observe(document.body, {attributes:true, attributeFilter:['data-port']});
 $('wvp').oninput = e => { S.wvp = +e.target.value; store.set('ef26_wvp', S.wvp); $('wvpv').textContent = S.wvp + ' s' };
 {
   const redraw = gradUI($('dgr'), {cols, get:wvStops, set:x => { S.wvg[P.roles.bg] = x; store.set('ef26_wvg', S.wvg) }, reset:() => { delete S.wvg[P.roles.bg]; store.set('ef26_wvg', S.wvg) }});
