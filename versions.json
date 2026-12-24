@@ -42,9 +42,9 @@
   "note": "Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang"
  },
  {
-  "id": "v1.4p",
-  "label": "v.1.4p",
+  "id": "v1.4q",
+  "label": "v.1.4q",
   "date": "24/12/2026",
-  "note": "Nút tròn dưới VAR lúc trong trận: chuyển riêng nền sang trắng đen, logo, cờ và chữ giữ màu. Nền vòng màu, vết khoét và Cut size giữ nguyên từ v.1.4o"
+  "note": "Bấm End match: vòng màu co lại về tâm (ngược với lúc hiện ra) và tự tắt chế độ trắng đen. Nút tròn dưới VAR: chuyển riêng nền sang trắng đen. Bỏ theme hồng và trắng, còn đen và xanh"
  }
 ]

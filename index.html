@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4p</title>
+<title>e-pes-team v.1.4q</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -366,7 +366,7 @@ body.wv #echoW,body.wv #vig{opacity:0!important}
 .gr .gt{display:flex;gap:12px;justify-content:space-between;margin-top:8px;font-size:13px}.gr .gt button{background:none;border:0;padding:4px 0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}.gr .gt button:disabled{opacity:.35}
 #dgr{margin:4px 0 6px;text-align:left}
 /* black & white mode: match background only */
-body:not([data-ph=match]) #bw{opacity:0!important;pointer-events:none}
+body:not([data-ph=match]) #bw,body[data-sc="1"] #bw{opacity:0!important;pointer-events:none}
 #bw{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:flex;padding:3px 14px;color:var(--ink);opacity:.6;transition:opacity .15s}
 #bw svg{width:14px;height:14px;fill:currentColor;transition:transform .4s}#bw:hover,html.bw #bw{opacity:1}html.bw #bw svg{transform:rotate(180deg)}
 </style>
@@ -467,7 +467,7 @@ body:not([data-ph=match]) #bw{opacity:0!important;pointer-events:none}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4p</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4q</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <button id="bw" aria-pressed="false" title="Black &amp; white" aria-label="Black &amp; white background"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z" fill-rule="evenodd"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
@@ -481,7 +481,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4p';
+const CUR = 'v1.4q';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -490,7 +490,7 @@ const VERSIONS = [
  {id:'v100',label:'v.1.0',date:'10/11/2026',note:'Bản chính thức đầu tiên — gom v.16–v.19e: nền trắng, Lv A–D, since, VAR 5 cột, chọn đội 2 cung, ripple, Previous matches ẩn/hiện, mobile'},
  {id:'v1.1',label:'v.1.1',date:'10/11/2026',note:'Random + gợi ý chọn đội vào trong vòng tròn tâm, 4 màu nền chọn nhanh phía trên Previous matches, tiêu đề PM bold'},
  {id:'v1.2',label:'v.1.2',date:'10/11/2026',note:'Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang'},
- {id:'v1.4p',label:'v.1.4p',date:'24/12/2026',note:'Nút tròn dưới VAR lúc trong trận: chuyển riêng nền sang trắng đen, logo, cờ và chữ giữ màu. Nền vòng màu, vết khoét và Cut size giữ nguyên từ v.1.4o'},
+ {id:'v1.4q',label:'v.1.4q',date:'24/12/2026',note:'Bấm End match: vòng màu co lại về tâm (ngược với lúc hiện ra) và tự tắt chế độ trắng đen. Nút tròn dưới VAR: chuyển riêng nền sang trắng đen. Bỏ theme hồng và trắng, còn đen và xanh'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -504,7 +504,7 @@ const store = {
 /* ---------- palette: white + black fixed, theme + secondary editable ---------- */
 const FACT = {white:'#ffffff', black:'#0a0a0a', theme:'#d6f04a', sec:'#ff5fae', roles:{bg:1, name:0, sub:2}};   // index: 0 white, 1 black, 2 theme, 3 sec
 const PKEYS = ['light', 'dark', 'green', 'pink'];            // named after the background colour
-const PRESETS = {light:{bg:0, name:1, sub:2}, dark:{bg:1, name:0, sub:2}, green:{bg:2, name:1, sub:3}, pink:{bg:3, name:1, sub:2}};
+const PRESETS = {dark:{bg:1, name:0, sub:2}, green:{bg:2, name:1, sub:3}};      // the pink and white backgrounds were removed
 const curPre = () => PKEYS[P.roles.bg];
 function usePre(k){ Object.assign(P.roles, PRESETS[k]); applyPal() }
 function eff(){      // accent colours must never equal the background
@@ -516,6 +516,7 @@ function eff(){      // accent colours must never equal the background
 }
 const saved = store.get('ef8_def', null);
 const P = {white:(saved && saved.white) || FACT.white, black:(saved && saved.black) || FACT.black, theme:(saved && saved.theme) || FACT.theme, sec:(saved && saved.sec) || FACT.sec, roles:Object.assign({}, (saved && saved.roles) || FACT.roles)};
+if (P.roles.bg !== 1 && P.roles.bg !== 2) Object.assign(P.roles, PRESETS.dark);      // an old saved default on pink / white falls back to black
 const T = {
  en:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'pick teams',spc:'space to play',tEcho:'FX',rep:'re-pick',gRip:'Ripple',zm:'Motion',zmp:'Motion period',gPick:'Pick animation',pkd:'Pace (full change)',gWv:'Match background',wvp:'Pace (one ring)',wvc:'Cut size',wvg:'Gradient (drag the stops)',wvd:'Remove stop',wvr:'Reset',tHist:'Previous matches',tPal:'Palette',esp:'Ring spacing',zf:'Zoom blur',fxTip:'click to collapse / expand',tAdj:'Weight · size · spacing',zfa:'Amount',zfc:'Sharp centre',wtone:'Darken white',zfv:'Convergence',zfo:'Opacity',spp:'space to pause',endm:'end match',newm:'new match',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · real club names',caps:'Slogan · in-game names · kick-off · VAR · history score',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · date/time · tabs · this panel · history title + date',fam:'Typeface',wt:'Weight',sz:'Size',ls:'Letter spacing',sh:'Tilt',hlh:'Header layout',hlr:'Side by side',hlc:'Stacked',green:'Green',pink:'Pink',slt:'Slogan text',tline:'T-line height',h7:'Match time limit (minutes)',h8:'Score history',shuf:'shuffle',clr:'clear history',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLUBS',nations:'NATIONS',same:'Both sides cannot pick the same team',needScore:'Enter both scores',saved:'Score saved',none:'no matches yet',rand:'Random (one font per club)',gHand:'Script',gSans:'Grotesk',mode:'Mode',themeSec:'Theme · secondary colour',usedBy:'Colour used by',light:'White',dark:'Black',rBg:'Background',rName:'Page-name colour',rSub:'Slogan colour',save:'Save as default',reset:'Reset',theme:'Theme',sec:'Secondary'},
  vi:{tFont:'Font',nlh:'Long names',n1:'1 line',n2:'2 lines',hint:'chọn đội',spc:'space để chơi',tEcho:'FX',rep:'chọn lại',gRip:'Ripple',zm:'Chuyển động',zmp:'Chu kỳ chuyển động',gPick:'Hiệu ứng pick',pkd:'Nhịp (một lần đổi đầy đủ)',gWv:'Nền vào trận',wvp:'Nhịp (một vòng)',wvc:'Cỡ vết khoét',wvg:'Gradient (kéo mốc màu)',wvd:'Bỏ mốc',wvr:'Về gốc',tHist:'Trận trước',tPal:'Bảng màu',esp:'Khoảng cách vòng',zf:'Zoom blur',fxTip:'bấm để thu gọn / mở',tAdj:'Độ đậm · cỡ · giãn chữ',zfa:'Cường độ',zfc:'Tâm nét',wtone:'Làm tối nền trắng',zfv:'Điểm tụ',zfo:'Độ mờ',spp:'space để dừng',endm:'kết thúc trận',newm:'trận mới',pn:'Lv A',sl:'Lv B',lc:'Lv C',ld:'Lv D',capn:'Page name · tên thật CLB',caps:'Khẩu hiệu · tên fake · kick-off · VAR · tỉ số lịch sử',capc:'Since (created date) · Home/Away · match clock',capd:'Random · back · ngày giờ · tab · bảng VAR này · tiêu đề + ngày lịch sử',fam:'Typeface',wt:'Độ đậm',sz:'Kích thước',ls:'Giãn chữ',sh:'Xoay (tilt)',hlh:'Bố cục header',hlr:'Ngang trái – phải',hlc:'Dọc trên – dưới',green:'Green',pink:'Pink',slt:'Dòng khẩu hiệu',tline:'Độ cao vạch T',h7:'Giới hạn thời gian trận (phút)',h8:'Lịch sử tỉ số',shuf:'shuffle',clr:'xoá lịch sử',ko:'Kick-off',rnd:'random',back:'back',menu:'menu',clubs:'CLB',nations:'QUỐC GIA',same:'Hai bên không thể chọn cùng một đội',needScore:'Nhập tỉ số hai bên',saved:'Đã lưu tỉ số',none:'chưa có trận nào',rand:'Random (mỗi CLB một font)',gHand:'Script',gSans:'Grotesk',mode:'Chế độ',themeSec:'Màu theme · màu phụ',usedBy:'Mục dùng màu nào',light:'White',dark:'Black',rBg:'Nền',rName:'Màu pagename',rSub:'Màu khẩu hiệu',save:'Lưu làm mặc định',reset:'Reset',theme:'Theme',sec:'Phụ'}
@@ -558,12 +559,12 @@ function renderPP(){
   const keep = $('pp').querySelector('.ok') ? $('pp').querySelector('.ok').textContent : '';
   $('pp').innerHTML = `
     <h5>${t('mode')}</h5>
-    <div class="row">${['dark', 'green', 'pink', 'light'].map(k => `<button class="b ${curPre() === k ? 'on' : ''}" data-pre="${k}">${t(k)}</button>`).join('')}</div>
+    <div class="row">${['dark', 'green'].map(k => `<button class="b ${curPre() === k ? 'on' : ''}" data-pre="${k}">${t(k)}</button>`).join('')}</div>
     <h5>${t('themeSec')}</h5>
     <div class="row lr"><label>${t('dark')} <input type="color" id="cb" value="${P.black}"></label><label>${t('theme')} <input type="color" id="ct" value="${P.theme}"></label></div>
     <div class="row lr"><label>${t('sec')} <input type="color" id="cs2" value="${P.sec}"></label><label>${t('light')} <input type="color" id="cw" value="${P.white}"></label></div>
     <h5>${t('usedBy')}</h5>
-    ${roles.map(([k, n]) => `<div class="el"><span>${n}</span><div class="chips">${[1, 2, 3, 0].map(i => { const x = c[i]; return `<button data-r="${k}" data-i="${i}" class="${P.roles[k] === i ? 'on' : ''}" style="background:${x}" aria-label="${x}"></button>` }).join('')}</div></div>`).join('')}
+    ${roles.map(([k, n]) => `<div class="el"><span>${n}</span><div class="chips">${(k === 'bg' ? [1, 2] : [1, 2, 3, 0]).map(i => { const x = c[i]; return `<button data-r="${k}" data-i="${i}" class="${P.roles[k] === i ? 'on' : ''}" style="background:${x}" aria-label="${x}"></button>` }).join('')}</div></div>`).join('')}
     <div class="row"><button class="b" id="psave">${t('save')}</button><button class="b" id="pcopy">Copy settings</button><button class="b" id="preset">${t('reset')}</button><span class="ok">${esc(keep)}</span></div>`;
 }
 document.addEventListener('click', e => {
@@ -1188,7 +1189,7 @@ function lens(){      // rows scale + fade by distance from the top of the windo
 }
 document.body.classList.add('hopen');
 $('hist').addEventListener('click', e => { if (false && e.target.closest('.ht')){ const o = document.body.classList.toggle('hopen'); if (o){ document.body.classList.add('hfx'); clearTimeout(window._hfx); window._hfx = setTimeout(() => document.body.classList.remove('hfx'), 600) } } });
-function pqHtml(){ const c = cols(); return `<div id="pq">${['dark', 'green', 'pink', 'light'].map(k => `<button data-pq="${k}" class="${curPre() === k ? 'on' : ''}" style="background:${c[PRESETS[k].bg]}" aria-label="${k}"></button>`).join('')}</div>` }
+function pqHtml(){ const c = cols(); return `<div id="pq">${['dark', 'green'].map(k => `<button data-pq="${k}" class="${curPre() === k ? 'on' : ''}" style="background:${c[PRESETS[k].bg]}" aria-label="${k}"></button>`).join('')}</div>` }
 $('hist').addEventListener('click', e => { const b = e.target.closest('[data-pq]'); if (b) usePre(b.dataset.pq) });
 const nm2 = l => { if (!(S.nl === 2 && l.length > 12 && l.includes(' '))) return esc(l); const w = l.split(' '); let best = 1, bd = 1e9; for (let c = 1; c < w.length; c++){ const d = Math.abs(w.slice(0, c).join(' ').length - w.slice(c).join(' ').length); if (d < bd){ bd = d; best = c } } return esc(w.slice(0, best).join(' ')) + '<br>' + esc(w.slice(best).join(' ')) };
 const persist = () => store.set('ef5_hist', S.hist.filter(h => h.sv));
@@ -1589,7 +1590,7 @@ function wvDraw(){
   const {gl, u, cv} = WV, w = innerWidth, h = innerHeight; if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0, 0, w, h) }
   const r = document.querySelector('.ring').getBoundingClientRect();
   gl.uniform2f(u.res, w, h); gl.uniform2f(u.c, r.left + r.width / 2, r.top + r.height / 2); gl.uniform1f(u.rc, r.width / 2);
-  gl.uniform1f(u.ph, WV.ph); gl.uniform1f(u.k, WV.k * WV.k * (3 - 2 * WV.k)); gl.uniform1f(u.seed, Math.floor(performance.now() / 33) % 97);
+  gl.uniform1f(u.ph, WV.ph); gl.uniform1f(u.k, WV.F / 2600); gl.uniform1f(u.seed, Math.floor(performance.now() / 33) % 97);
   const Z = [['t1', .4], ['since', .55], ['hist', .1], ['fsl', .3]], zv = [], za = [];
   Z.forEach(([id, a]) => { const e = $(id), f = id === 'fsl' && e.querySelectorAll('i'), b = f && f.length ? {left:f[0].getBoundingClientRect().left, right:f[f.length - 1].getBoundingClientRect().right, top:h - 58, bottom:h - 22} : e.getBoundingClientRect(); zv.push((b.left + b.right) / 2, (b.top + b.bottom) / 2, Math.max(0, (b.right - b.left) / 2), Math.max(0, (b.bottom - b.top) / 2)); za.push(a) });
   const ly = wvLay(), hw = w / 2 * 1920 / h, ks = S.wvc[ly] / 100, cs = WVC[ly].cuts.flatMap(c => [[1, 1], ...(c.mx ? [[-1, 1]] : []), ...(c.my ? [[1, -1]] : []), ...(c.mx && c.my ? [[-1, -1]] : [])].map(([a, b]) => [c.x * a * hw, c.y * b * 1920, c.rx * ks * hw, c.ry * ks * 1920])).slice(0, 8);
@@ -1597,20 +1598,24 @@ function wvDraw(){
   gl.uniform4fv(u.z, zv); gl.uniform1fv(u.za, za);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, wvGrey(gradLut(wvStops(), cols()))); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
+/* WV.F = how far out the rings show, from the circle. Kick-off: opens outwards. END MATCH (or re-pick): runs back into the circle and the rings are pulled in with it */
+const wvEase = x => x * x * (3 - 2 * x), wvInv = y => .5 - Math.sin(Math.asin(1 - 2 * Math.max(0, Math.min(1, y))) / 3);
+function wvReach(){ const b = document.querySelector('.ring').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; return Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1920 / innerHeight - b.width / 2 * 1920 / innerHeight }
 function wvStep(now){
-  const dt = Math.min(.1, (now - WV.last) / 1000), on = document.body.dataset.ph === 'match'; WV.last = now;
-  WV.k = Math.max(0, Math.min(1, WV.k + (on ? dt / 3 : -dt / 1.2)));
+  const dt = Math.min(.1, (now - WV.last) / 1000), on = document.body.dataset.ph === 'match' && !S.scoring; WV.last = now;
+  if (on !== WV.on){ const F = WV.F == null ? -320 : WV.F; WV.on = on; WV.R = on ? 2600 : Math.max(200, wvReach()); WV.k = wvInv((F + 320) / (WV.R + 320)); WV.T = on || document.body.dataset.ph !== 'idle' ? 3 : 1.2; if (!on && document.body.dataset.ph !== 'idle' && WV.bwOn) wvBw(false) }
+  WV.k = Math.max(0, Math.min(1, WV.k + (on ? dt : -dt) / WV.T)); const F0 = WV.F == null ? -320 : WV.F; WV.F = -320 + wvEase(WV.k) * (WV.R + 320);
   WV.sp += ((CLK.started && !CLK.run ? 0 : 1) - WV.sp) * Math.min(1, dt * 4);      // clock paused: the rings glide to a stop, like the old ripple
   WV.bw = Math.max(0, Math.min(1, (WV.bw || 0) + (WV.bwOn && on ? dt : -dt) / .6));
-  WV.ph = (WV.ph + dt * WV.sp / S.wvp) % 1; wvDraw();
+  WV.ph = (WV.ph + (on ? dt * WV.sp / S.wvp : Math.min(0, WV.F - F0) / 180 * .6) + 10) % 1; wvDraw();
   if (on || WV.k > 0) WV.raf = requestAnimationFrame(wvStep); else { WV.raf = 0; WV.cv.style.display = 'none' }
 }
 function wvSync(){
   const on = !!WV.gl && document.body.dataset.ph === 'match'; document.body.classList.toggle('wv', on);
-  if (on && !WV.raf){ WV.cv.style.display = 'block'; WV.last = performance.now(); WV.raf = requestAnimationFrame(wvStep) }
+  if (on && !S.scoring && !WV.raf){ WV.cv.style.display = 'block'; WV.last = performance.now(); WV.raf = requestAnimationFrame(wvStep) }
 }
 if (WV.gl) WV.cv.style.display = 'none';
-new MutationObserver(wvSync).observe(document.body, {attributes:true, attributeFilter:['data-ph']}); wvSync();
+new MutationObserver(wvSync).observe(document.body, {attributes:true, attributeFilter:['data-ph', 'data-sc']}); wvSync();
 /* FX tab: pace + gradient of the match background */
 $('wvp').value = S.wvp; $('wvpv').textContent = S.wvp + ' s';
 const wvcShow = () => { const v = S.wvc[wvLay()]; $('wvc').value = v; $('wvcv').textContent = v + '%' };      // each layout keeps its own size
@@ -1621,7 +1626,8 @@ $('wvp').oninput = e => { S.wvp = +e.target.value; store.set('ef26_wvp', S.wvp);
   let last = P.roles.bg + cols().join(); new MutationObserver(() => { const k = P.roles.bg + cols().join(); if (k !== last){ last = k; redraw() } }).observe(document.documentElement, {attributes:true, attributeFilter:['style']});
 }
 /* black & white mode: only the match background (rings + the plain ground behind them); crests, flags and text keep their colour */
-{ const set = v => { WV.bwOn = v; document.documentElement.classList.toggle('bw', v); $('bw').setAttribute('aria-pressed', v) }; set(store.get('ef27_bw', false)); WV.bw = 0; $('bw').onclick = e => { e.stopPropagation(); set(!WV.bwOn); store.set('ef27_bw', WV.bwOn); $('bw').blur() } }
+function wvBw(v){ WV.bwOn = v; store.set('ef27_bw', v); document.documentElement.classList.toggle('bw', v); $('bw').setAttribute('aria-pressed', v) }      // END MATCH switches it off
+wvBw(store.get('ef27_bw', false)); WV.bw = 0; $('bw').onclick = e => { e.stopPropagation(); wvBw(!WV.bwOn); $('bw').blur() };
 </script>
 </body>
 </html>
