@@ -42,9 +42,9 @@
   "note": "Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang"
  },
  {
-  "id": "v1.4u",
-  "label": "v.1.4u",
+  "id": "v1.4v",
+  "label": "v.1.4v",
   "date": "24/12/2026",
-  "note": "Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Vào trận nhanh hơn: chuyển động ngắn xong trong 3 s, vạch giữa và slogan xong ở giây thứ 5. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh"
+  "note": "Ver dọc: chữ HOME/AWAY bỏ khung nền. Nút re-pick đổi thành icon mũi tên quay lại, cùng màu với tam giác play. Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Vào trận nhanh hơn: chuyển động ngắn xong trong 3 s, vạch giữa và slogan xong ở giây thứ 5. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh"
  }
 ]

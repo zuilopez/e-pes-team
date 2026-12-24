@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4u</title>
+<title>e-pes-team v.1.4v</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -78,7 +78,7 @@ body[data-ph=match] #echoW{clip-path:inset(calc(var(--hh,100px)*-1) 0 0 0)}
 .stem{position:absolute;left:50%;top:0;height:min(calc(var(--cy)*2),100%);width:1.5px;margin-left:-.75px;background:var(--ink);opacity:.35}
 .ring{position:absolute;left:50%;top:var(--cy);width:calc(45cqw + 3px);height:calc(45cqw + 3px);transform:translate(-50%,-50%);border-radius:50%;background:var(--gnd,var(--bg));border:1.5px solid color-mix(in srgb,var(--ink) 42%,transparent)}
 body[data-port="1"] .bgl{z-index:4}
-body[data-port="1"] .lab{z-index:3;background:var(--gnd,var(--bg));padding:.15em .4em}
+body[data-port="1"] .lab{z-index:3;padding:.15em .4em}
 .lab{position:absolute;top:calc(var(--rowH)/2);transform:translateY(-50%) rotate(calc(var(--kC)*-1deg));font-family:var(--fC);font-weight:var(--wC);letter-spacing:var(--lsC);text-transform:uppercase;font-size:calc(clamp(16px,2.1vw,32px)*var(--sC));line-height:1}
 #lh{left:2.5vw}#la{right:2.5vw}
 .side{position:absolute;top:var(--cy);width:var(--ls);height:var(--ls);transform:translate(-50%,-50%)}
@@ -148,8 +148,9 @@ body[data-face=ko] #rnd:hover::after,body[data-face=ko] #rnd:focus-visible::afte
 #clock.done #clk,#clock.ended #clk{color:var(--sec);opacity:1}
 #endm{position:absolute;left:50%;top:calc(50% + 16.6cqw);transform:translate(-50%,-50%);font-family:var(--fD);font-weight:var(--wD);font-size:2.9cqw;line-height:1;white-space:nowrap;padding:.8cqw 1.6cqw;color:var(--ink);opacity:1;text-transform:uppercase;border:0;background:none;cursor:pointer;z-index:2;transition:color .15s}
 #endm:hover,#endm:active{color:var(--sec)}
-#rep{position:absolute;left:50%;top:calc(50% + 10.9cqw);transform:translate(-50%,-50%);font-family:var(--fD);font-weight:var(--wD);font-size:2.9cqw;line-height:1;white-space:nowrap;padding:.8cqw 1.6cqw;color:var(--ink);opacity:.55;text-transform:uppercase;border:0;background:none;cursor:pointer;z-index:2;transition:color .15s,opacity .15s}
-#rep:hover,#rep:active{color:var(--sec);opacity:1}#clock.ended #rep,body[data-sc='1'] #rep{display:none}
+#rep{position:absolute;left:50%;top:calc(50% + 10.9cqw);transform:translate(-50%,-50%);padding:1.4cqw 3cqw;line-height:0;color:var(--sec);opacity:.225;border:0;background:none;outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent;cursor:pointer;z-index:2;transition:opacity .3s}
+#rep svg{width:4.2cqw;height:4.2cqw;display:block;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}#clock.run #rep{opacity:.145}
+#clock #rep:hover,#clock #rep:focus-visible{opacity:1}#clock.ended #rep,body[data-sc='1'] #rep{display:none}
 /* HM: history */
 #panel .vl,.vbg,body.vo .vbg{display:none!important}
 .roll{transition:opacity .3s,left .25s cubic-bezier(.05,.85,.2,1),width .25s cubic-bezier(.05,.85,.2,1)}
@@ -306,7 +307,7 @@ body.vo .vbg{display:block}
  .roll,.arw,.vl,.vbg,.bgl .cb{display:none!important}
  .bgl{opacity:.45}
  body[data-ph=match] #mv{opacity:0;pointer-events:none}#mv{transition:opacity .3s}
- #clkhint{font-size:3.3cqw;top:calc(50% - 18.25cqw);gap:1cqw}#endm{font-size:3.3cqw;top:calc(50% + 16.6cqw)}#clkico{width:4.6cqw;height:4.6cqw}
+ #clkhint{font-size:3.3cqw;top:calc(50% - 18.25cqw);gap:1cqw}#endm{font-size:3.3cqw;top:calc(50% + 16.6cqw)}#clkico,#rep svg{width:4.6cqw;height:4.6cqw}
  .lab{cursor:pointer;padding:4px 0;font-size:calc(24px*var(--sC))}
  body[data-face=ko]{--rs:.8}
  #hist,body.vo #hist{width:92vw}body.vo #hist,body.vo #hbg{display:none}
@@ -395,7 +396,7 @@ body:not([data-ph=match]) #bw,body[data-sc="1"] #bw{opacity:0!important;pointer-
       <div class="side" id="pb"></div>
       <button id="rnd" data-i="hint">pick teams</button>
       <div class="centre"><button id="ko" disabled><span data-i="ko">Kick-off</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button></div>
-      <div id="clock"><div id="clkhint"><button id="clkico" aria-label="play / pause"></button><span id="clkt" data-i="spc">space to play</span></div><b id="clk">10:00</b><button id="rep" data-i="rep">re-pick</button><button id="endm" data-i="endm">end match</button></div>
+      <div id="clock"><div id="clkhint"><button id="clkico" aria-label="play / pause"></button><span id="clkt" data-i="spc">space to play</span></div><b id="clk">10:00</b><button id="rep" title="Re-pick" aria-label="Re-pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5L3.5 8.5l5 5M3.5 8.5H14a6 6 0 0 1 0 12H8"/></svg></button><button id="endm" data-i="endm">end match</button></div>
     </div>
     <div id="hbg"></div><div id="hist"></div>
     <div class="lab" id="lh">HOME</div><div class="lab" id="la">AWAY</div>
@@ -472,7 +473,7 @@ body:not([data-ph=match]) #bw,body[data-sc="1"] #bw{opacity:0!important;pointer-
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4u</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4v</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <button id="bw" aria-pressed="false" title="Black &amp; white" aria-label="Black &amp; white background"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z" fill-rule="evenodd"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
@@ -486,7 +487,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4u';
+const CUR = 'v1.4v';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -495,7 +496,7 @@ const VERSIONS = [
  {id:'v100',label:'v.1.0',date:'10/11/2026',note:'Bản chính thức đầu tiên — gom v.16–v.19e: nền trắng, Lv A–D, since, VAR 5 cột, chọn đội 2 cung, ripple, Previous matches ẩn/hiện, mobile'},
  {id:'v1.1',label:'v.1.1',date:'10/11/2026',note:'Random + gợi ý chọn đội vào trong vòng tròn tâm, 4 màu nền chọn nhanh phía trên Previous matches, tiêu đề PM bold'},
  {id:'v1.2',label:'v.1.2',date:'10/11/2026',note:'Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang'},
- {id:'v1.4u',label:'v.1.4u',date:'24/12/2026',note:'Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Vào trận nhanh hơn: chuyển động ngắn xong trong 3 s, vạch giữa và slogan xong ở giây thứ 5. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
+ {id:'v1.4v',label:'v.1.4v',date:'24/12/2026',note:'Ver dọc: chữ HOME/AWAY bỏ khung nền. Nút re-pick đổi thành icon mũi tên quay lại, cùng màu với tam giác play. Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Vào trận nhanh hơn: chuyển động ngắn xong trong 3 s, vạch giữa và slogan xong ở giây thứ 5. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -1592,7 +1593,7 @@ const WVC = {land:{fe:200, cuts:[{x:1, y:0, rx:.859, ry:.512, mx:true, my:false}
 S.wvc = Object.assign({land:100, port:98}, store.get('ef26_wvc', {}));      // size of all holes, %
 const wvLay = () => document.body.dataset.port === '1' ? 'port' : 'land';
 const wvStops = () => (S.wvg[P.roles.bg] || WVG0[P.roles.bg]).map(x => ({...x}));
-function wvGrey(d){      // fade the gradient to grey; the centre circle and label boxes follow the ground colour
+function wvGrey(d){      // fade the gradient to grey; the centre circle follows the ground colour
   const m = WV.bw || 0; if (m) for (let i = 0; i < 1024; i += 4){ const y = .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; for (let q = 0; q < 3; q++) d[i + q] += (y - d[i + q]) * m }
   const c = m ? `rgb(${d[0]},${d[1]},${d[2]})` : ''; if (c !== WV.gnd){ WV.gnd = c; c ? document.body.style.setProperty('--gnd', c) : document.body.style.removeProperty('--gnd') }
   return d;
