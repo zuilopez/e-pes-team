@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4v</title>
+<title>e-pes-team v.1.4w</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -189,7 +189,7 @@ body[data-port="1"][data-ph=match] #hist,body[data-port="1"][data-ph=match] #hbg
 .r .re{position:relative;font-family:var(--fN);font-weight:var(--wN);text-transform:uppercase;line-height:.86;white-space:nowrap;font-size:calc(var(--fs)*1.1);display:inline-block}
 .r .ig{position:relative;font-style:normal;text-transform:capitalize;color:var(--sec);font-size:calc(var(--fs)*.5);line-height:1.1;margin-top:.14em;white-space:nowrap;font-weight:var(--wS)}
 
-body[data-ph=match] .r:not(.tm.sel),body[data-ph=match] .arw,body[data-ph=ended] .r:not(.tm.sel),body[data-ph=ended] .arw{opacity:.35!important;filter:blur(3.2px);transition:opacity .4s,filter .4s}
+body[data-ph=match] .r:not(.tm.sel),body[data-ph=match] .arw,body[data-ph=ended] .r:not(.tm.sel),body[data-ph=ended] .arw{opacity:.35!important;filter:blur(3.2px);transition:opacity 3s,filter 3s}
 .r.sel .re{background:var(--theme);color:var(--onTheme);padding:.07em .09em .05em;border-radius:3px}
 
 
@@ -306,7 +306,7 @@ body.vo .vbg{display:block}
  html,body{overflow:hidden;max-width:100vw}header{overflow:hidden}
  .roll,.arw,.vl,.vbg,.bgl .cb{display:none!important}
  .bgl{opacity:.45}
- body[data-ph=match] #mv{opacity:0;pointer-events:none}#mv{transition:opacity .3s}
+ #mv{transition:opacity .3s}body[data-ph=match] #mv{opacity:0;pointer-events:none;transition-duration:3s}
  #clkhint{font-size:3.3cqw;top:calc(50% - 18.25cqw);gap:1cqw}#endm{font-size:3.3cqw;top:calc(50% + 16.6cqw)}#clkico,#rep svg{width:4.6cqw;height:4.6cqw}
  .lab{cursor:pointer;padding:4px 0;font-size:calc(24px*var(--sC))}
  body[data-face=ko]{--rs:.8}
@@ -347,20 +347,20 @@ main::before,main::after{clip-path:inset(0 0 0 0);transition:clip-path 5s cubic-
 main::after{-webkit-mask-image:var(--bm,none);mask-image:var(--bm,none)}
 body[data-ph=match] main::before,body[data-ph=match] main::after{clip-path:inset(0 50% 0 50%);transition-delay:0s}
 .stem{clip-path:inset(0 0 0 0);transition:clip-path 3s cubic-bezier(.6,0,.4,1) 0s}
-body[data-ph=match] .stem{clip-path:inset(calc(var(--cy)) 0 calc(var(--cy)) 0);transition:clip-path 4s cubic-bezier(.6,0,.4,1) 1s}
+body[data-ph=match] .stem{clip-path:inset(calc(var(--cy)) 0 calc(var(--cy)) 0);transition:clip-path 5s cubic-bezier(.6,0,.4,1) 1s}
 #fsl{position:absolute;left:0;right:0;top:30px;height:0;pointer-events:none}
 #fsl div{position:absolute;top:0;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
 #fsl i{font-style:normal;font-family:var(--hw);font-weight:var(--wS);color:var(--subC);line-height:1;opacity:0;transition:opacity 1s ease 0s}
-body[data-ph=match] #fsl i{opacity:1;transition:opacity 1.5s ease var(--d,3s)}
+body[data-ph=match] #fsl i{opacity:1;transition:opacity 1.5s ease var(--d,4s)}
 #since{color:var(--sinC,var(--sec))}
-/* kick-off timing: the short moves take 3 s, the long ones (centre line, slogan) are done at 5 s. Going back keeps its own pace */
-body[data-ph=match] #t1,body[data-ph=match] #since{transition-duration:3s,3s,.25s}body[data-ph=match] .stage,body[data-ph=match] #hist{transition-duration:3s}body[data-ph=match] #vig{transition-duration:.5s,3s}
+/* kick-off timing: the short moves and fades take 3 s, the long ones (centre line, slogan) are done at 6 s, the rings open for 9 s. Going back keeps its own pace */
+body[data-ph=match] #t1,body[data-ph=match] #since{transition-duration:3s,3s,.25s}body[data-ph=match] .stage,body[data-ph=match] #hist{transition-duration:3s}body[data-ph=match] #vig{transition-duration:3s,3s}
 body[data-ph=match] #sub{transition-duration:.25s,3s}body[data-ph=match] main::before,body[data-ph=match] main::after{transition-duration:3s}
 /* match background: soft colour rings growing out of the centre circle (replaces the echo rings + vignette while a match runs) */
 #wv{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 body.wv #echoW,body.wv #vig{opacity:0!important}
-#echoW{transition:clip-path 5s cubic-bezier(.65,0,.25,1),opacity 1.2s}
-#hbg{transition:opacity .8s}body.wv #hbg{opacity:0!important}
+#echoW{transition:clip-path 5s cubic-bezier(.65,0,.25,1),opacity 1.2s}body[data-ph=match] #echoW{transition-duration:6s,3s}
+#hbg{transition:opacity .8s}body[data-ph=match] #hbg{transition-duration:3s}body.wv #hbg{opacity:0!important}
 .gr .gb{position:relative;height:26px;margin:14px 9px 0;border-radius:6px;cursor:copy;touch-action:none;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 35%,transparent)}
 .gr .gb button{position:absolute;top:-6px;width:18px;height:38px;margin-left:-9px;padding:0;border-radius:6px;border:2px solid #fff;box-shadow:0 0 0 1.5px #0a0a0a;cursor:ew-resize;touch-action:none}
 .gr .gb button.on{box-shadow:0 0 0 1.5px #0a0a0a,0 0 0 4px #ff5fae}
@@ -473,7 +473,7 @@ body:not([data-ph=match]) #bw,body[data-sc="1"] #bw{opacity:0!important;pointer-
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4v</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4w</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <button id="bw" aria-pressed="false" title="Black &amp; white" aria-label="Black &amp; white background"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z" fill-rule="evenodd"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
@@ -487,7 +487,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4v';
+const CUR = 'v1.4w';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -496,7 +496,7 @@ const VERSIONS = [
  {id:'v100',label:'v.1.0',date:'10/11/2026',note:'Bản chính thức đầu tiên — gom v.16–v.19e: nền trắng, Lv A–D, since, VAR 5 cột, chọn đội 2 cung, ripple, Previous matches ẩn/hiện, mobile'},
  {id:'v1.1',label:'v.1.1',date:'10/11/2026',note:'Random + gợi ý chọn đội vào trong vòng tròn tâm, 4 màu nền chọn nhanh phía trên Previous matches, tiêu đề PM bold'},
  {id:'v1.2',label:'v.1.2',date:'10/11/2026',note:'Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang'},
- {id:'v1.4v',label:'v.1.4v',date:'24/12/2026',note:'Ver dọc: chữ HOME/AWAY bỏ khung nền. Nút re-pick đổi thành icon mũi tên quay lại, cùng màu với tam giác play. Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Vào trận nhanh hơn: chuyển động ngắn xong trong 3 s, vạch giữa và slogan xong ở giây thứ 5. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
+ {id:'v1.4w',label:'v.1.4w',date:'24/12/2026',note:'Ver ngang: sóng qua logo và khoảng hở nền theo số mới, pace nền riêng cho từng layout (ngang 7.5 s). Vào trận: sóng mở trong 9 s, vạch giữa và slogan xong ở giây thứ 6, các phần mờ đi còn lại 3 s. Ver dọc: chữ HOME/AWAY bỏ khung nền. Nút re-pick đổi thành icon mũi tên quay lại, cùng màu với tam giác play. Sửa cỡ chữ: đồng hồ trận ăn theo Lv C, tỉ số lịch sử ăn theo Lv B. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -579,7 +579,7 @@ document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.pre){ usePre(b.dataset.pre) }
     else if (b.dataset.r){ P.roles[b.dataset.r] = +b.dataset.i; applyPal() }
-    else if (b.id === 'pcopy'){ const o = {}; for (const k of ['ef10_fx','ef10_tl','ef28_wvp','ef26_wvc','ef26_wvg','ef13_hl','ef14_es','ef20_zf','ef20_wd','ef18_nl','ef5_sub','ef5_font','ef7_hmax','ef9_fn','ef9_mins']) o[k] = store.get(k, null); o.ef8_def = {white:P.white, black:P.black, theme:P.theme, sec:P.sec, roles:P.roles}; const j = JSON.stringify(o); (navigator.clipboard ? navigator.clipboard.writeText(j) : Promise.reject()).then(() => { $('pp').querySelector('.ok').textContent = 'copied ✓' }).catch(() => { prompt('Copy:', j) }) }
+    else if (b.id === 'pcopy'){ const o = {}; for (const k of ['ef10_fx','ef10_tl','ef29_wvp','ef29_wvc','ef26_wvg','ef13_hl','ef14_es','ef20_zf','ef20_wd','ef18_nl','ef5_sub','ef5_font','ef7_hmax','ef9_fn','ef9_mins']) o[k] = store.get(k, null); o.ef8_def = {white:P.white, black:P.black, theme:P.theme, sec:P.sec, roles:P.roles}; const j = JSON.stringify(o); (navigator.clipboard ? navigator.clipboard.writeText(j) : Promise.reject()).then(() => { $('pp').querySelector('.ok').textContent = 'copied ✓' }).catch(() => { prompt('Copy:', j) }) }
     else if (b.id === 'psave'){ store.set('ef8_def', {white:P.white, black:P.black, theme:P.theme, sec:P.sec, roles:P.roles}); applyPal(); $('pp').querySelector('.ok').textContent = 'đã lưu ✓' }
     else if (b.id === 'preset'){ P.white = FACT.white; P.black = FACT.black; P.theme = FACT.theme; P.sec = FACT.sec; P.roles = Object.assign({}, FACT.roles); S.wd = 0; applyPal() }
   }
@@ -689,7 +689,7 @@ function fit(){
 function buildFsl(outer){
   const f = $('fsl'); if (!f) return; const w = S.sub.trim().split(/\s+/).filter(Boolean), n = w.length, vw = innerWidth, gap = Math.min(150, vw * .12), out = Math.max(gap + 80, Math.min(outer, vw / 2 - vw * .03)), h = Math.ceil(n / 2);
   f.style.fontSize = Math.max(14, Math.min(30, vw * .02)) + 'px';
-  const side = (ws, left) => { const m = ws.length; return `<div style="${left ? 'right' : 'left'}:calc(50% + ${gap}px);width:${out - gap}px">${ws.map((x, k) => `<i style="--d:${(3 + (left ? m - 1 - k : k) * .5 / Math.max(1, m - 1)).toFixed(2)}s">${esc(x)}</i>`).join('')}</div>` };
+  const side = (ws, left) => { const m = ws.length; return `<div style="${left ? 'right' : 'left'}:calc(50% + ${gap}px);width:${out - gap}px">${ws.map((x, k) => `<i style="--d:${(4 + (left ? m - 1 - k : k) * .5 / Math.max(1, m - 1)).toFixed(2)}s">${esc(x)}</i>`).join('')}</div>` };
   f.innerHTML = side(w.slice(0, h), true) + side(w.slice(h), false);
   const ds = [...f.children], g0s = ds.map(d => { const is = [...d.children], sum = is.reduce((a, e) => a + e.offsetWidth, 0); return is.length > 1 ? (d.offsetWidth - sum) / (is.length - 1) : 0 }).filter(x => x > 0);
   const G = Math.max(8, (g0s.length ? g0s.reduce((a, b) => a + b, 0) / g0s.length : 40) / 2), vr = $('verW').getBoundingClientRect(), lr = $('lg').getBoundingClientRect(), mwL = Math.max(40, innerWidth / 2 - vr.left), mwR = Math.max(40, lr.right - innerWidth / 2);      // word gap = half the old one, and the same distance to VAR
@@ -1554,7 +1554,7 @@ function gradLut(stops, cols){
   return d;
 }
 /* ---------- match background: colour rings (soft rings + side masks + 5-tone palette ramp + moving grain) ---------- */
-S.wvp = Math.max(3, Math.min(9, store.get('ef28_wvp', 5)));      // seconds for one ring to travel to the next ring's place (one seamless loop)
+S.wvp = Object.assign({land:7.5, port:Math.max(3, Math.min(9, store.get('ef28_wvp', 5)))}, store.get('ef29_wvp', {}));      // per layout: seconds for one ring to travel to the next ring's place (one seamless loop)
 const WV = {gl:null, u:{}, ph:0, k:0, sp:1, raf:0, last:0};
 (() => {
   const cv = document.createElement('canvas'); cv.id = 'wv'; document.body.prepend(cv);
@@ -1589,8 +1589,8 @@ void main(){
 const WVG0 = [[{p:0, c:0}, {p:.5, c:2}, {p:.75, c:3}], [{p:0, c:1}, {p:.466, c:2}, {p:.752, c:3}, {p:1, c:0}], [{p:0, c:2}, {p:.5, c:3}, {p:1, c:0}], [{p:0, c:3}, {p:.5, c:2}, {p:1, c:0}]];
 S.wvg = store.get('ef26_wvg', {});
 /* soft holes cut out of the rings, one set per layout. x, rx: of half the width; y, ry: of the height; from the centre circle. mx / my: mirrored left-right / top-bottom. fe: edge softness */
-const WVC = {land:{fe:200, cuts:[{x:1, y:0, rx:.859, ry:.512, mx:true, my:false}]}, port:{fe:410, cuts:[{x:1, y:0, rx:.79, ry:.258, mx:true, my:true}]}};
-S.wvc = Object.assign({land:100, port:98}, store.get('ef26_wvc', {}));      // size of all holes, %
+const WVC = {land:{fe:270, cuts:[{x:1, y:0, rx:.84, ry:.476, mx:true, my:false}]}, port:{fe:410, cuts:[{x:1, y:0, rx:.79, ry:.258, mx:true, my:true}]}};
+S.wvc = Object.assign({land:100, port:(store.get('ef26_wvc', {}) || {}).port || 98}, store.get('ef29_wvc', {}));      // size of all holes, %
 const wvLay = () => document.body.dataset.port === '1' ? 'port' : 'land';
 const wvStops = () => (S.wvg[P.roles.bg] || WVG0[P.roles.bg]).map(x => ({...x}));
 function wvGrey(d){      // fade the gradient to grey; the centre circle follows the ground colour
@@ -1615,19 +1615,19 @@ const wvEase = x => x * x * (3 - 2 * x), wvInv = y => .5 - Math.sin(Math.asin(1 
 function wvReach(){ const b = document.querySelector('.ring').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; return Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1920 / innerHeight - b.width / 2 * 1920 / innerHeight }
 function wvStep(now){
   const dt = Math.min(.1, (now - WV.last) / 1000), on = document.body.dataset.ph === 'match' && !S.scoring; WV.last = now;
-  if (on !== WV.on){ const F = WV.F == null ? -320 : WV.F; WV.on = on; WV.R = on ? 2600 : Math.max(200, wvReach()); WV.k = wvInv((F + 320) / (WV.R + 320)); WV.T = on || document.body.dataset.ph !== 'idle' ? 3 : 1.2; if (on){ wvBw(WV.keep == null ? true : WV.keep); if (F <= -300) WV.bw = WV.bwOn ? 1 : 0 } else { WV.keep = document.body.dataset.ph === 'match' ? WV.bwOn : null; wvBw(false) } }      // black & white is on at every kick-off and goes off at END MATCH; cancelling the score brings back what it was
-  WV.k = Math.max(0, Math.min(1, WV.k + (on ? dt : -dt) / WV.T)); const F0 = WV.F == null ? -320 : WV.F; WV.F = -320 + wvEase(WV.k) * (WV.R + 320);
+  if (on !== WV.on){ const F = WV.F == null ? -320 : WV.F; WV.on = on; WV.R = on ? wvReach() + 60 : Math.max(200, wvReach()); WV.k = wvInv((F + 320) / (WV.R + 320)); WV.T = on && WV.keep == null ? 9 : on || document.body.dataset.ph !== 'idle' ? 3 : 1.2; if (on){ wvBw(WV.keep == null ? true : WV.keep); if (F <= -300) WV.bw = WV.bwOn ? 1 : 0 } else { WV.keep = document.body.dataset.ph === 'match' ? WV.bwOn : null; wvBw(false) } }      // black & white is on at every kick-off and goes off at END MATCH; cancelling the score brings back what it was
+  WV.k = Math.max(0, Math.min(1, WV.k + (on ? dt : -dt) / WV.T)); const F0 = WV.F == null ? -320 : WV.F; WV.F = on && WV.k === 1 ? 2600 : -320 + wvEase(WV.k) * (WV.R + 320);
   WV.sp += ((CLK.started && !CLK.run ? 0 : 1) - WV.sp) * Math.min(1, dt * 4);      // clock paused: the rings glide to a stop, like the old ripple
   WV.bw = Math.max(0, Math.min(1, (WV.bw || 0) + (WV.bwOn && on ? dt : -dt) / .6));
-  WV.ph = (WV.ph + (on ? dt * WV.sp / S.wvp : Math.min(0, WV.F - F0) / 180 * .6) + 10) % 1; wvDraw(); syDraw(WV.lut);
+  WV.ph = (WV.ph + (on ? dt * WV.sp / S.wvp[wvLay()] : Math.min(0, WV.F - F0) / 180 * .6) + 10) % 1; wvDraw(); syDraw(WV.lut);
   if (on || WV.k > 0) WV.raf = requestAnimationFrame(wvStep); else { WV.raf = 0; WV.cv.style.display = 'none'; syOff() }
 }
 function wvSync(){
   const on = !!WV.gl && document.body.dataset.ph === 'match'; document.body.classList.toggle('wv', on); if (!on) WV.keep = null;
   if (on && !S.scoring && !WV.raf){ WV.cv.style.display = 'block'; WV.last = performance.now(); WV.raf = requestAnimationFrame(wvStep) }
 }
-/* ---------- symbols react to the rings (portrait): each crest / flag is redrawn in WebGL and bends, swells and lights up as a ring passes ---------- */
-S.sy = {bend:32, swell:13, light:29, split:34};      // set by Luiz
+/* ---------- symbols react to the rings (landscape and portrait, not on phones): each crest / flag is redrawn in WebGL and bends, swells and lights up as a ring passes ---------- */
+S.sy = {land:{bend:15, swell:15, light:30, split:51}, port:{bend:32, swell:13, light:29, split:34}};      // set by Luiz
 const SY = {gl:null, u:{}, tx:{}, on:false, t0:0};
 (() => {
   const cv = document.createElement('canvas'); cv.id = 'symcv'; document.body.append(cv);
@@ -1661,14 +1661,14 @@ function sySrc(id){      // big: the live zoom-blur canvas. small: crisp logo on
 }
 function syOff(){ if (SY.on){ SY.on = false; document.body.classList.remove('symfx') } }
 function syDraw(lut){
-  const {gl, u, cv} = SY; if (!gl || SY.bad) return; if (document.body.dataset.port !== '1' || document.body.dataset.ph === 'idle') return syOff();
+  const {gl, u, cv} = SY; if (!gl || SY.bad) return; if (MOB() || document.body.dataset.ph === 'idle') return syOff();
   if (!SY.on) SY.t0 = performance.now();
   const p = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; if (cv.width !== Math.round(W * p) || cv.height !== Math.round(H * p)){ cv.width = Math.round(W * p); cv.height = Math.round(H * p); gl.viewport(0, 0, cv.width, cv.height) }
 
   const r = document.querySelector('.ring').getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, s = 1920 / H;
   gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, SY.lut); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, lut); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.activeTexture(gl.TEXTURE0);
-  const set = (n, v) => gl.uniform1f(u[n], v), q = S.sy; gl.uniform2f(u.res, W, H); gl.uniform2f(u.c, cx, cy); set('rc', r.width / 2); set('ph', WV.ph); set('F', WV.F); set('pr', p); set('light', q.light / 60); set('split', q.split / 100); let n = 0;
+  const set = (n, v) => gl.uniform1f(u[n], v), q = S.sy[wvLay()]; gl.uniform2f(u.res, W, H); gl.uniform2f(u.c, cx, cy); set('rc', r.width / 2); set('ph', WV.ph); set('F', WV.F); set('pr', p); set('light', q.light / 60); set('split', q.split / 100); let n = 0;
   for (const id of ['bgL', 'bgR', 'pa', 'pb']){
     const o = sySrc(id); if (!o) continue; const t = SY.tx[id] || (SY.tx[id] = {}); if (!t.t) t.t = SY.mk(); gl.bindTexture(gl.TEXTURE_2D, t.t);
     if (t.key !== o.key){ try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, o.el); t.key = o.key } catch (e){ SY.bad = true; return syOff() } }
@@ -1682,10 +1682,10 @@ function syDraw(lut){
 if (WV.gl) WV.cv.style.display = 'none';
 new MutationObserver(wvSync).observe(document.body, {attributes:true, attributeFilter:['data-ph', 'data-sc']}); wvSync();
 /* FX tab: pace + gradient of the match background */
-$('wvp').value = S.wvp; $('wvpv').textContent = S.wvp + ' s';
+const wvpShow = () => { const v = S.wvp[wvLay()]; $('wvp').value = v; $('wvpv').textContent = v + ' s' }; wvpShow();
 const wvcShow = () => { const v = S.wvc[wvLay()]; $('wvc').value = v; $('wvcv').textContent = v + '%' };      // each layout keeps its own size
-$('wvc').oninput = e => { S.wvc[wvLay()] = +e.target.value; store.set('ef26_wvc', S.wvc); wvcShow() }; wvcShow(); new MutationObserver(wvcShow).observe(document.body, {attributes:true, attributeFilter:['data-port']});
-$('wvp').oninput = e => { S.wvp = +e.target.value; store.set('ef28_wvp', S.wvp); $('wvpv').textContent = S.wvp + ' s' };
+$('wvc').oninput = e => { S.wvc[wvLay()] = +e.target.value; store.set('ef29_wvc', S.wvc); wvcShow() }; wvcShow(); new MutationObserver(() => { wvcShow(); wvpShow() }).observe(document.body, {attributes:true, attributeFilter:['data-port']});
+$('wvp').oninput = e => { S.wvp[wvLay()] = +e.target.value; store.set('ef29_wvp', S.wvp); wvpShow() };
 {
   const redraw = gradUI($('dgr'), {cols, get:wvStops, set:x => { S.wvg[P.roles.bg] = x; store.set('ef26_wvg', S.wvg) }, reset:() => { delete S.wvg[P.roles.bg]; store.set('ef26_wvg', S.wvg) }});
   let last = P.roles.bg + cols().join(); new MutationObserver(() => { const k = P.roles.bg + cols().join(); if (k !== last){ last = k; redraw() } }).observe(document.documentElement, {attributes:true, attributeFilter:['style']});
