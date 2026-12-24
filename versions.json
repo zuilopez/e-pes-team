@@ -42,9 +42,9 @@
   "note": "Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang"
  },
  {
-  "id": "v1.4o",
-  "label": "v.1.4o",
+  "id": "v1.4p",
+  "label": "v.1.4p",
   "date": "24/12/2026",
-  "note": "Nền vào trận: vết khoét mới do Luiz chỉnh, riêng cho layout ngang và dọc. FX > Match background thêm Cut size (mỗi layout nhớ một số). Nền vòng màu, Pace và gradient giữ nguyên từ v.1.4n"
+  "note": "Nút tròn dưới VAR lúc trong trận: chuyển riêng nền sang trắng đen, logo, cờ và chữ giữ màu. Nền vòng màu, vết khoét và Cut size giữ nguyên từ v.1.4o"
  }
 ]

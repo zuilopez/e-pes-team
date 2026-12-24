@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4o</title>
+<title>e-pes-team v.1.4p</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -76,9 +76,9 @@ body[data-ph=match] #echoW{clip-path:inset(calc(var(--hh,100px)*-1) 0 0 0)}
 #echoSvg{position:absolute;inset:0;width:100%;height:100%;fill:none;overflow:visible}
 #echoSvg{stroke:var(--ink);stroke-width:1.5;opacity:.5}
 .stem{position:absolute;left:50%;top:0;height:min(calc(var(--cy)*2),100%);width:1.5px;margin-left:-.75px;background:var(--ink);opacity:.35}
-.ring{position:absolute;left:50%;top:var(--cy);width:calc(45cqw + 3px);height:calc(45cqw + 3px);transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--ink) 42%,transparent)}
+.ring{position:absolute;left:50%;top:var(--cy);width:calc(45cqw + 3px);height:calc(45cqw + 3px);transform:translate(-50%,-50%);border-radius:50%;background:var(--gnd,var(--bg));border:1.5px solid color-mix(in srgb,var(--ink) 42%,transparent)}
 body[data-port="1"] .bgl{z-index:4}
-body[data-port="1"] .lab{z-index:3;background:var(--bg);padding:.15em .4em}
+body[data-port="1"] .lab{z-index:3;background:var(--gnd,var(--bg));padding:.15em .4em}
 .lab{position:absolute;top:calc(var(--rowH)/2);transform:translateY(-50%) rotate(calc(var(--kC)*-1deg));font-family:var(--fC);font-weight:var(--wC);letter-spacing:var(--lsC);text-transform:uppercase;font-size:calc(clamp(16px,2.1vw,32px)*var(--sC));line-height:1}
 #lh{left:2.5vw}#la{right:2.5vw}
 .side{position:absolute;top:var(--cy);width:var(--ls);height:var(--ls);transform:translate(-50%,-50%)}
@@ -365,6 +365,10 @@ body.wv #echoW,body.wv #vig{opacity:0!important}
 .gr .gs button.on{outline:2px solid currentColor;outline-offset:2px}.gr .gs input{border-radius:6px;width:40px;min-height:0;margin-left:auto;background:none}
 .gr .gt{display:flex;gap:12px;justify-content:space-between;margin-top:8px;font-size:13px}.gr .gt button{background:none;border:0;padding:4px 0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}.gr .gt button:disabled{opacity:.35}
 #dgr{margin:4px 0 6px;text-align:left}
+/* black & white mode: match background only */
+body:not([data-ph=match]) #bw{opacity:0!important;pointer-events:none}
+#bw{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:flex;padding:3px 14px;color:var(--ink);opacity:.6;transition:opacity .15s}
+#bw svg{width:14px;height:14px;fill:currentColor;transition:transform .4s}#bw:hover,html.bw #bw{opacity:1}html.bw #bw svg{transform:rotate(180deg)}
 </style>
 </head>
 <body data-dm="light" data-ph="idle">
@@ -463,8 +467,9 @@ body.wv #echoW,body.wv #vig{opacity:0!important}
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4o</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4p</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
+  <button id="bw" aria-pressed="false" title="Black &amp; white" aria-label="Black &amp; white background"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z" fill-rule="evenodd"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
 </footer>
 <script>
@@ -476,7 +481,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4o';
+const CUR = 'v1.4p';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -485,7 +490,7 @@ const VERSIONS = [
  {id:'v100',label:'v.1.0',date:'10/11/2026',note:'Bản chính thức đầu tiên — gom v.16–v.19e: nền trắng, Lv A–D, since, VAR 5 cột, chọn đội 2 cung, ripple, Previous matches ẩn/hiện, mobile'},
  {id:'v1.1',label:'v.1.1',date:'10/11/2026',note:'Random + gợi ý chọn đội vào trong vòng tròn tâm, 4 màu nền chọn nhanh phía trên Previous matches, tiêu đề PM bold'},
  {id:'v1.2',label:'v.1.2',date:'10/11/2026',note:'Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang'},
- {id:'v1.4o',label:'v.1.4o',date:'24/12/2026',note:'Nền vào trận: vết khoét mới do Luiz chỉnh, riêng cho layout ngang và dọc. FX > Match background thêm Cut size (mỗi layout nhớ một số). Nền vòng màu, Pace và gradient giữ nguyên từ v.1.4n'},
+ {id:'v1.4p',label:'v.1.4p',date:'24/12/2026',note:'Nút tròn dưới VAR lúc trong trận: chuyển riêng nền sang trắng đen, logo, cờ và chữ giữ màu. Nền vòng màu, vết khoét và Cut size giữ nguyên từ v.1.4o'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -1575,6 +1580,11 @@ const WVC = {land:{fe:200, cuts:[{x:1, y:0, rx:.859, ry:.512, mx:true, my:false}
 S.wvc = Object.assign({land:100, port:98}, store.get('ef26_wvc', {}));      // size of all holes, %
 const wvLay = () => document.body.dataset.port === '1' ? 'port' : 'land';
 const wvStops = () => (S.wvg[P.roles.bg] || WVG0[P.roles.bg]).map(x => ({...x}));
+function wvGrey(d){      // fade the gradient to grey; the centre circle and label boxes follow the ground colour
+  const m = WV.bw || 0; if (m) for (let i = 0; i < 1024; i += 4){ const y = .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; for (let q = 0; q < 3; q++) d[i + q] += (y - d[i + q]) * m }
+  const c = m ? `rgb(${d[0]},${d[1]},${d[2]})` : ''; if (c !== WV.gnd){ WV.gnd = c; c ? document.body.style.setProperty('--gnd', c) : document.body.style.removeProperty('--gnd') }
+  return d;
+}
 function wvDraw(){
   const {gl, u, cv} = WV, w = innerWidth, h = innerHeight; if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0, 0, w, h) }
   const r = document.querySelector('.ring').getBoundingClientRect();
@@ -1585,12 +1595,13 @@ function wvDraw(){
   const ly = wvLay(), hw = w / 2 * 1920 / h, ks = S.wvc[ly] / 100, cs = WVC[ly].cuts.flatMap(c => [[1, 1], ...(c.mx ? [[-1, 1]] : []), ...(c.my ? [[1, -1]] : []), ...(c.mx && c.my ? [[-1, -1]] : [])].map(([a, b]) => [c.x * a * hw, c.y * b * 1920, c.rx * ks * hw, c.ry * ks * 1920])).slice(0, 8);
   const ca = new Float32Array(32); ca.set(cs.flat()); gl.uniform4fv(u.cut, ca); gl.uniform1f(u.cn, cs.length); gl.uniform1f(u.fe, WVC[ly].fe);
   gl.uniform4fv(u.z, zv); gl.uniform1fv(u.za, za);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, gradLut(wvStops(), cols())); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, wvGrey(gradLut(wvStops(), cols()))); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 function wvStep(now){
   const dt = Math.min(.1, (now - WV.last) / 1000), on = document.body.dataset.ph === 'match'; WV.last = now;
   WV.k = Math.max(0, Math.min(1, WV.k + (on ? dt / 3 : -dt / 1.2)));
   WV.sp += ((CLK.started && !CLK.run ? 0 : 1) - WV.sp) * Math.min(1, dt * 4);      // clock paused: the rings glide to a stop, like the old ripple
+  WV.bw = Math.max(0, Math.min(1, (WV.bw || 0) + (WV.bwOn && on ? dt : -dt) / .6));
   WV.ph = (WV.ph + dt * WV.sp / S.wvp) % 1; wvDraw();
   if (on || WV.k > 0) WV.raf = requestAnimationFrame(wvStep); else { WV.raf = 0; WV.cv.style.display = 'none' }
 }
@@ -1609,6 +1620,8 @@ $('wvp').oninput = e => { S.wvp = +e.target.value; store.set('ef26_wvp', S.wvp);
   const redraw = gradUI($('dgr'), {cols, get:wvStops, set:x => { S.wvg[P.roles.bg] = x; store.set('ef26_wvg', S.wvg) }, reset:() => { delete S.wvg[P.roles.bg]; store.set('ef26_wvg', S.wvg) }});
   let last = P.roles.bg + cols().join(); new MutationObserver(() => { const k = P.roles.bg + cols().join(); if (k !== last){ last = k; redraw() } }).observe(document.documentElement, {attributes:true, attributeFilter:['style']});
 }
+/* black & white mode: only the match background (rings + the plain ground behind them); crests, flags and text keep their colour */
+{ const set = v => { WV.bwOn = v; document.documentElement.classList.toggle('bw', v); $('bw').setAttribute('aria-pressed', v) }; set(store.get('ef27_bw', false)); WV.bw = 0; $('bw').onclick = e => { e.stopPropagation(); set(!WV.bwOn); store.set('ef27_bw', WV.bwOn); $('bw').blur() } }
 </script>
 </body>
 </html>
