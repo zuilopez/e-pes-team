@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-pes-team v.1.4s</title>
+<title>e-pes-team v.1.4t</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -346,12 +346,15 @@ main::before,main::after{clip-path:inset(0 0 0 0);transition:clip-path 5s cubic-
 main::after{-webkit-mask-image:var(--bm,none);mask-image:var(--bm,none)}
 body[data-ph=match] main::before,body[data-ph=match] main::after{clip-path:inset(0 50% 0 50%);transition-delay:0s}
 .stem{clip-path:inset(0 0 0 0);transition:clip-path 3s cubic-bezier(.6,0,.4,1) 0s}
-body[data-ph=match] .stem{clip-path:inset(calc(var(--cy)) 0 calc(var(--cy)) 0);transition:clip-path 10s cubic-bezier(.6,0,.4,1) 5s}
+body[data-ph=match] .stem{clip-path:inset(calc(var(--cy)) 0 calc(var(--cy)) 0);transition:clip-path 4s cubic-bezier(.6,0,.4,1) 1s}
 #fsl{position:absolute;left:0;right:0;top:30px;height:0;pointer-events:none}
 #fsl div{position:absolute;top:0;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
 #fsl i{font-style:normal;font-family:var(--hw);font-weight:var(--wS);color:var(--subC);line-height:1;opacity:0;transition:opacity 1s ease 0s}
-body[data-ph=match] #fsl i{opacity:1;transition:opacity 2s ease var(--d,5s)}
+body[data-ph=match] #fsl i{opacity:1;transition:opacity 1.5s ease var(--d,3s)}
 #since{color:var(--sinC,var(--sec))}
+/* kick-off timing: the short moves take 3 s, the long ones (centre line, slogan) are done at 5 s. Going back keeps its own pace */
+body[data-ph=match] #t1,body[data-ph=match] #since{transition-duration:3s,3s,.25s}body[data-ph=match] .stage,body[data-ph=match] #hist{transition-duration:3s}body[data-ph=match] #vig{transition-duration:.5s,3s}
+body[data-ph=match] #sub{transition-duration:.25s,3s}body[data-ph=match] main::before,body[data-ph=match] main::after{transition-duration:3s}
 /* match background: soft colour rings growing out of the centre circle (replaces the echo rings + vignette while a match runs) */
 #wv{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 body.wv #echoW,body.wv #vig{opacity:0!important}
@@ -469,7 +472,7 @@ body:not([data-ph=match]) #bw,body[data-sc="1"] #bw{opacity:0!important;pointer-
 </main>
 <div id="sheet"><div class="sbg"></div><div class="sbox"><div class="stop"><button id="shBack">‹</button><b id="shTitle"></b><button id="shX">✕</button></div><div id="shList"></div></div></div>
 <footer><div id="fsl"></div>
-  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4s</span></button><div class="vlist" id="vlist"></div></div></div>
+  <div class="fl2 L"><div class="ver" id="verW"><button class="vbtn" id="vbtn"><span class="vv">v.</span><span class="vn">1.4t</span></button><div class="vlist" id="vlist"></div></div></div>
   <button id="menu"><span>VAR</span><svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M62 52C36 55 8 44 7 28C6 11 38 3 68 4C100 5 117 16 113 33C110 49 90 57 66 57C54 57 44 52 40 42"/></svg></button>
   <button id="bw" aria-pressed="false" title="Black &amp; white" aria-label="Black &amp; white background"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z" fill-rule="evenodd"/></svg></button>
   <div class="fl2 R"><div class="lang" id="lg"><button id="lgb"></button></div></div>
@@ -483,7 +486,7 @@ const MIN_STARS = 3;
 for (const m of ['c', 'n']){ D[m].forEach(g => { g.t = g.t.filter(t => t.o != null && starsOf(t.o) >= MIN_STARS) }); D[m] = D[m].filter(g => g.t.length) }
 const POOL = {c: D.c, n: D.n};      // every team >= 3 stars; the star slider narrows it (applyStars)
 const starHTML = t => { if (t.o == null) return ''; const n = starsOf(t.o), f = Math.floor(n); return `<b class="st"><s>${'★'.repeat(f)}${n > f ? '½' : ''}</s></b>` };
-const CUR = 'v1.4s';
+const CUR = 'v1.4t';
 const VERSIONS = [
  {id:'v01',label:'v.01',date:'09/11/2026',note:'Bản đầu: nền trắng/hồng, 2 ô đội, chọn trong 1 màn, bóng → tỉ số'},
  {id:'v02',label:'v.02',date:'09/11/2026',note:'Nền chanh / đen, bánh xe chọn đội, sân bóng ở giữa, menu custom'},
@@ -492,7 +495,7 @@ const VERSIONS = [
  {id:'v100',label:'v.1.0',date:'10/11/2026',note:'Bản chính thức đầu tiên — gom v.16–v.19e: nền trắng, Lv A–D, since, VAR 5 cột, chọn đội 2 cung, ripple, Previous matches ẩn/hiện, mobile'},
  {id:'v1.1',label:'v.1.1',date:'10/11/2026',note:'Random + gợi ý chọn đội vào trong vòng tròn tâm, 4 màu nền chọn nhanh phía trên Previous matches, tiêu đề PM bold'},
  {id:'v1.2',label:'v.1.2',date:'10/11/2026',note:'Mobile: cung xoay dọc — HOME 2 hàng phía trên tâm, AWAY 2 hàng phía dưới tâm, hàng gần tâm lớn, hàng xa nhỏ, cuộn ngang'},
- {id:'v1.4s',label:'v.1.4s',date:'24/12/2026',note:'Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
+ {id:'v1.4t',label:'v.1.4t',date:'24/12/2026',note:'Vào trận nhanh hơn: chuyển động ngắn xong trong 3 s, vạch giữa và slogan xong ở giây thứ 5. Thanh Pace của nền vào trận (FX > Match background) kéo từ 3 đến 9 s, nhớ số đã chọn. Ver dọc: vòng màu chạy qua thì 4 logo bị bẻ cong, phồng, bắt sáng và tách màu. Nền trắng đen bật sẵn mỗi khi vào trận, tắt khi End match. Pace nền mặc định 5 s. Từ v.1.4q: End match co vòng về tâm, chỉ còn theme đen và xanh'},
 ];
 const FONTS = ['Square Peg','Mr De Haviland','Nothing You Could Do','Waiting for the Sunrise','Homemade Apple','Rock Salt','Seaweed Script','Yuji Boku'];
 const $ = id => document.getElementById(id);
@@ -684,7 +687,7 @@ function fit(){
 function buildFsl(outer){
   const f = $('fsl'); if (!f) return; const w = S.sub.trim().split(/\s+/).filter(Boolean), n = w.length, vw = innerWidth, gap = Math.min(150, vw * .12), out = Math.max(gap + 80, Math.min(outer, vw / 2 - vw * .03)), h = Math.ceil(n / 2);
   f.style.fontSize = Math.max(14, Math.min(30, vw * .02)) + 'px';
-  const side = (ws, left) => { const m = ws.length; return `<div style="${left ? 'right' : 'left'}:calc(50% + ${gap}px);width:${out - gap}px">${ws.map((x, k) => `<i style="--d:${(5 + (left ? m - 1 - k : k) * .5).toFixed(2)}s">${esc(x)}</i>`).join('')}</div>` };
+  const side = (ws, left) => { const m = ws.length; return `<div style="${left ? 'right' : 'left'}:calc(50% + ${gap}px);width:${out - gap}px">${ws.map((x, k) => `<i style="--d:${(3 + (left ? m - 1 - k : k) * .5 / Math.max(1, m - 1)).toFixed(2)}s">${esc(x)}</i>`).join('')}</div>` };
   f.innerHTML = side(w.slice(0, h), true) + side(w.slice(h), false);
   const ds = [...f.children], g0s = ds.map(d => { const is = [...d.children], sum = is.reduce((a, e) => a + e.offsetWidth, 0); return is.length > 1 ? (d.offsetWidth - sum) / (is.length - 1) : 0 }).filter(x => x > 0);
   const G = Math.max(8, (g0s.length ? g0s.reduce((a, b) => a + b, 0) / g0s.length : 40) / 2), vr = $('verW').getBoundingClientRect(), lr = $('lg').getBoundingClientRect(), mwL = Math.max(40, innerWidth / 2 - vr.left), mwR = Math.max(40, lr.right - innerWidth / 2);      // word gap = half the old one, and the same distance to VAR
